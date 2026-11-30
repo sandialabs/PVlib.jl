@@ -229,10 +229,12 @@ julia> w = WeatherSample{Float64}(
            1.0,       # dni
            1.0,       # dhi
            20.0,      # temp_air
+           missing,   # temp_dew
            1.0,       # relative_humidity
            101325.0,  # pressure
            1.0,       # wind_speed
-           1.0        # wind_direction
+           1.0,       # wind_direction
+           missing,   # albedo
        );
 
 julia> sp = get_solar_position(35.1, -106.6, 1600.0, w);
