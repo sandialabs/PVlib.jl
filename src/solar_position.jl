@@ -315,7 +315,7 @@ function Base.show(io::IO, ::MIME"text/plain", sp::SolarPosition)
 end
 
 # SolarPosition vector pretty printer (shared implementation)
-function _show_solpos_vec_pretty(io::IO, v::Vector{<:SolarPosition})
+function _show_solpos_vec_pretty(io::IO, v::AbstractVector{<:SolarPosition})
     header = [
         "time",
         "apparent_zenith",
@@ -345,10 +345,10 @@ function _show_solpos_vec_pretty(io::IO, v::Vector{<:SolarPosition})
     )
 end
 
-function Base.show(io::IO, v::Vector{<:SolarPosition})
+function Base.show(io::IO, v::AbstractVector{<:SolarPosition})
     _show_solpos_vec_pretty(io, v)
 end
 
-function Base.show(io::IO, ::MIME"text/plain", v::Vector{<:SolarPosition})
+function Base.show(io::IO, ::MIME"text/plain", v::AbstractVector{<:SolarPosition})
     _show_solpos_vec_pretty(io, v)
 end

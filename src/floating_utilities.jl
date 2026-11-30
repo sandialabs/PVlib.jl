@@ -19,14 +19,14 @@ end
         install_tilt_deg::Real = 0.0,
         install_azimuth_deg::Real = 0.0,
         yaw_offset_deg::Real = 0.0
-    ) -> (tilt, azimuth)
+    ) -> (tilt, azimuth, nz)
 
     panel_tilt_azimuth(
         motion::AbstractVector{<:Real},
         install_tilt_deg::Real = 0.0,
         install_azimuth_deg::Real = 0.0,
         yaw_offset_deg::Real = 0.0
-    ) -> (tilt, azimuth)
+    ) -> (tilt, azimuth, nz)
 
 Compute the panel tilt and azimuth time series from a 6-DOF motion array.
 
@@ -62,9 +62,9 @@ true
 """
 function panel_tilt_azimuth(
     motion::AbstractMatrix{<:Real},
-    install_tilt_deg::Real = 0.0,
-    install_azimuth_deg::Real = 0.0,
-    yaw_offset_deg::Real = 0.0,
+    install_tilt_deg::Real=0.0,
+    install_azimuth_deg::Real=0.0,
+    yaw_offset_deg::Real=0.0,
 )
     roll = motion[:, 4]
     pitch = motion[:, 5]
@@ -84,17 +84,17 @@ function panel_tilt_azimuth(
     # Apply body rotation Rz(yaw) * Ry(pitch) * Rx(roll)
     nx =
         (cos.(yaw) .* cos.(pitch)) .* n0x .+
-        (cos.(yaw) .* sin.(pitch) .* sin.(roll) .- sin.(yaw) .* cos.(roll)) .* n0y .+
-        (cos.(yaw) .* sin.(pitch) .* cos.(roll) .+ sin.(yaw) .* sin.(roll)) .* n0z
+            (cos.(yaw) .* sin.(pitch) .* sin.(roll) .- sin.(yaw) .* cos.(roll)) .* n0y .+
+            (cos.(yaw) .* sin.(pitch) .* cos.(roll) .+ sin.(yaw) .* sin.(roll)) .* n0z
 
     ny =
         (sin.(yaw) .* cos.(pitch)) .* n0x .+
-        (sin.(yaw) .* sin.(pitch) .* sin.(roll) .+ cos.(yaw) .* cos.(roll)) .* n0y .+
-        (sin.(yaw) .* sin.(pitch) .* cos.(roll) .- cos.(yaw) .* sin.(roll)) .* n0z
+            (sin.(yaw) .* sin.(pitch) .* sin.(roll) .+ cos.(yaw) .* cos.(roll)) .* n0y .+
+            (sin.(yaw) .* sin.(pitch) .* cos.(roll) .- cos.(yaw) .* sin.(roll)) .* n0z
 
     nz =
         (-sin.(pitch)) .* n0x .+ (cos.(pitch) .* sin.(roll)) .* n0y .+
-        (cos.(pitch) .* cos.(roll)) .* n0z
+            (cos.(pitch) .* cos.(roll)) .* n0z
 
     # Unsigned tilt from horizontal magnitude and |nz|
     nh = sqrt.(nx .^ 2 .+ ny .^ 2)
@@ -108,9 +108,9 @@ end
 
 function panel_tilt_azimuth(
     motion::AbstractVector{<:Real},
-    install_tilt_deg::Real = 0.0,
-    install_azimuth_deg::Real = 0.0,
-    yaw_offset_deg::Real = 0.0,
+    install_tilt_deg::Real=0.0,
+    install_azimuth_deg::Real=0.0,
+    yaw_offset_deg::Real=0.0,
 )
     tilt, azimuth, nz = panel_tilt_azimuth(
         reshape(motion, 1, :),
@@ -123,9 +123,9 @@ end
 
 function panel_tilt_azimuth_3dof(
     motion::AbstractMatrix{<:Real},
-    install_tilt_deg::Real = 0.0,
-    install_azimuth_deg::Real = 0.0,
-    yaw_offset_deg::Real = 0.0,
+    install_tilt_deg::Real=0.0,
+    install_azimuth_deg::Real=0.0,
+    yaw_offset_deg::Real=0.0,
 )
     @assert size(motion, 2) == 3 "3-DOF motion matrix must have 3 columns"
 
@@ -153,9 +153,9 @@ end
 
 function panel_tilt_azimuth_3dof(
     motion::AbstractVector{<:Real},
-    install_tilt_deg::Real = 0.0,
-    install_azimuth_deg::Real = 0.0,
-    yaw_offset_deg::Real = 0.0,
+    install_tilt_deg::Real=0.0,
+    install_azimuth_deg::Real=0.0,
+    yaw_offset_deg::Real=0.0,
 )
     @assert length(motion) == 3 "3-DOF motion vector must have length 3"
 
@@ -183,8 +183,13 @@ end
     ) -> Vector{Float64}
 
     get_ocean_surface_albedo(
-        weather_data,
-        solar_position
+        weather_data::WeatherSample,
+        solar_position::SolarPosition
+    ) -> Real
+
+    get_ocean_surface_albedo(
+        weather_data::AbstractVector{<:WeatherSample},
+        solar_position::AbstractVector{<:SolarPosition}
     ) -> Vector{Float64}
 
 Compute broadband ocean surface albedo using the parameterization of Huang et al. (2024).
@@ -238,6 +243,35 @@ function get_ocean_surface_albedo(
 end
 
 function get_ocean_surface_albedo(
+    global_horizontal_irradiance::AbstractVector{<:Real},
+    solar_zenith_angle::AbstractVector{<:Real},
+    day_of_year::AbstractVector{<:Real},
+)
+    n = length(global_horizontal_irradiance)
+
+    length(solar_zenith_angle) == n || throw(
+        DimensionMismatch(
+            "solar_zenith_angle has length $(length(solar_zenith_angle)) but global_horizontal_irradiance has length $n",
+        ),
+    )
+
+    length(day_of_year) == n || throw(
+        DimensionMismatch(
+            "day_of_year has length $(length(day_of_year)) but global_horizontal_irradiance has length $n",
+        ),
+    )
+
+    return [
+        get_ocean_surface_albedo(
+            global_horizontal_irradiance[ii],
+            solar_zenith_angle[ii],
+            day_of_year[ii],
+        )
+        for ii in eachindex(global_horizontal_irradiance)
+    ]
+end
+
+function get_ocean_surface_albedo(
     weather_data::WeatherSample,
     solar_position::SolarPosition,
 )
@@ -255,8 +289,8 @@ function get_ocean_surface_albedo(
 end
 
 function get_ocean_surface_albedo(
-    weather_data::Vector{<:WeatherSample},
-    solar_position::Vector{<:SolarPosition},
+    weather_data::AbstractVector{<:WeatherSample},
+    solar_position::AbstractVector{<:SolarPosition},
 )
 
     n = length(weather_data)
@@ -288,7 +322,7 @@ end
 Compute SAPM cell temperature and apply a trailing rolling average over a specified time window.
 
 The model first computes cell temperature using [`sapm_cell_temperature`](@ref), then applies
-a trailing rolling mean over the previous `time_window` seconds, including the current sample.
+a centered rolling mean over the `time_window` seconds, including the current sample.
 The time step is assumed to be uniform and is inferred from the first two timestamps.
 
 # Arguments:
@@ -338,19 +372,19 @@ true
 function rolling_average_sapm_cell_temperature(
     total_irradiance::AbstractVector{<:TotalIrradiance},
     weather_data::WeatherSample;
-    time_window::Real = 5 * 60.0,  # 5 minute rolling average
-    a::Real = -3.47,
-    b::Real = -0.0594,
-    deltaT::Real = 3.0,
-    irrad_ref::Real = 1000.0,
+    time_window::Real=5 * 60.0,  # 5 minute rolling average
+    a::Real=-3.47,
+    b::Real=-0.0594,
+    deltaT::Real=3.0,
+    irrad_ref::Real=1000.0,
 )
     cell_temperature = sapm_cell_temperature(
         total_irradiance,
         weather_data;
-        a = a,
-        b = b,
-        deltaT = deltaT,
-        irrad_ref = irrad_ref,
+        a=a,
+        b=b,
+        deltaT=deltaT,
+        irrad_ref=irrad_ref,
     )
 
     temps = getfield.(cell_temperature, :cell_temperature)
@@ -391,10 +425,10 @@ function _ray_intersects_box(
     origin::NTuple{3,<:Real},
     dir::NTuple{3,<:Real},
     box::BoxObstacle;
-    height_frac::Real = 0.5,
-    xy_hardness::Real = 100.0,
-    z_hardness::Real = 100.0,
-    eps_z::Real = 1e-6,
+    height_frac::Real=0.5,
+    xy_hardness::Real=100.0,
+    z_hardness::Real=100.0,
+    eps_z::Real=1e-6,
 )
     zc = box.zmin + height_frac * (box.zmax - box.zmin)
 
@@ -402,13 +436,13 @@ function _ray_intersects_box(
     xh = origin[1] + t * dir[1]
     yh = origin[2] + t * dir[2]
 
-    sx1 = PVlib.pv_smooth_step(xh - box.xmin; hardness = xy_hardness)
-    sx2 = PVlib.pv_smooth_step(box.xmax - xh; hardness = xy_hardness)
-    sy1 = PVlib.pv_smooth_step(yh - box.ymin; hardness = xy_hardness)
-    sy2 = PVlib.pv_smooth_step(box.ymax - yh; hardness = xy_hardness)
+    sx1 = PVlib.pv_smooth_step(xh - box.xmin; hardness=xy_hardness)
+    sx2 = PVlib.pv_smooth_step(box.xmax - xh; hardness=xy_hardness)
+    sy1 = PVlib.pv_smooth_step(yh - box.ymin; hardness=xy_hardness)
+    sy2 = PVlib.pv_smooth_step(box.ymax - yh; hardness=xy_hardness)
 
     in_xy = sx1 * sx2 * sy1 * sy2
-    forward = PVlib.pv_smooth_step(t; hardness = z_hardness)
+    forward = PVlib.pv_smooth_step(t; hardness=z_hardness)
 
     return forward * in_xy
 end
@@ -527,8 +561,8 @@ function get_shaded_fraction(
     panel_azimuth_deg::Real,
     panel::Panel,
     obstacle::BoxObstacle;
-    nx::Int = 40,
-    ny::Int = 40,
+    nx::Int=40,
+    ny::Int=40,
 )
     sun_vec = _sun_vector_panel(solar_position, panel_tilt_deg, panel_azimuth_deg)
 
@@ -553,9 +587,15 @@ function get_shaded_fraction(
     panel_azimuth_deg::AbstractVector{<:Real},
     panel::Panel,
     obstacle::BoxObstacle;
-    nx::Int = 40,
-    ny::Int = 40,
+    nx::Int=40,
+    ny::Int=40,
 )
+    length(panel_tilt_deg) == length(panel_azimuth_deg) || throw(
+        DimensionMismatch(
+            "panel_azimuth_deg has length $(length(panel_azimuth_deg)) but panel_tilt_deg has length $(length(panel_tilt_deg))",
+        ),
+    )
+
     return [
         get_shaded_fraction(
             solar_position,
@@ -563,8 +603,8 @@ function get_shaded_fraction(
             panel_azimuth_deg[ii],
             panel,
             obstacle;
-            nx = nx,
-            ny = ny,
+            nx=nx,
+            ny=ny,
         ) for ii in eachindex(panel_tilt_deg)
     ]
 end
@@ -731,10 +771,10 @@ function sapm_dc_components_shaded(
     effective_irradiance::EffectiveIrradiance,
     cell_temperature::CellTemperature,
     power_norm::Real,
-    temperature_ref::Real = 25.0,
-    irradiance_ref::Real = 1000.0,
-    q::Real = 1.602176634e-19,
-    kb::Real = 1.380649e-23,
+    temperature_ref::Real=25.0,
+    irradiance_ref::Real=1000.0,
+    q::Real=1.602176634e-19,
+    kb::Real=1.380649e-23,
 )
 
     dc_components = sapm_dc_components(
@@ -766,10 +806,10 @@ function sapm_dc_components_shaded(
     effective_irradiance::Vector{<:EffectiveIrradiance},
     cell_temperature::Vector{<:CellTemperature},
     power_norm::Vector{<:Real},
-    temperature_ref::Real = 25.0,
-    irradiance_ref::Real = 1000.0,
-    q::Real = 1.602176634e-19,
-    kb::Real = 1.380649e-23,
+    temperature_ref::Real=25.0,
+    irradiance_ref::Real=1000.0,
+    q::Real=1.602176634e-19,
+    kb::Real=1.380649e-23,
 )
 
     n = length(effective_irradiance)

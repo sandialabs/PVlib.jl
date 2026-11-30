@@ -103,25 +103,19 @@ julia> pv_inverter.pdco
 ```
 """
 function read_solar_inverter(
-    inverter_name::AbstractString = "ABB: MICRO-0.25-I-OUTD-US-208 [208V]",
-    inverter_filename::AbstractString = "sam-library-cec-inverters-2019-03-05.csv",
-    directory::AbstractString = joinpath(@__DIR__, "..", "data"),
-    header_rows::Integer = 1,
-    skip_rows::Integer = 4,
-    T::Type = Float64,
+    inverter_name::AbstractString="ABB: MICRO-0.25-I-OUTD-US-208 [208V]",
+    inverter_filename::AbstractString="sam-library-cec-inverters-2019-03-05.csv",
+    directory::AbstractString=joinpath(@__DIR__, "..", "data"),
+    header_rows::Integer=1,
+    skip_rows::Integer=4,
+    T::Type=Float64,
 )
 
     path = joinpath(directory, inverter_filename)
-    file = File(path; header = header_rows, skipto = skip_rows)
+    file = File(path; header=header_rows, skipto=skip_rows)
 
     for r in file
         String(r[Symbol("Name")]) == inverter_name || continue
-
-        cec_date_raw = r[Symbol("CEC_Date")]
-        cec_date = begin
-            s = strip(String(cec_date_raw))
-            (isempty(s) || lowercase(s) in ("n/a", "na", "null")) ? missing : s
-        end
 
         return SolarInverter{T}(
             String(r[Symbol("Name")]),
@@ -149,8 +143,9 @@ end
 
 """
     sandia_ac_power(
-        inverter, dc_power
-    ) -> ac_power
+        pv_inverter::SolarInverter,
+        dc_components::DCComponents
+    ) -> ACPower
 
 Compute the AC power from DC operating point(s) using the Sandia
 inverter model.
@@ -193,7 +188,7 @@ function sandia_ac_power(pv_inverter::SolarInverter, dc_components::DCComponents
 
     ac_model =
         (pv_inverter.paco / (A - B) - C * (A - B)) * (dc_components.p_mp - B) +
-        C * (dc_components.p_mp - B)^2
+            C * (dc_components.p_mp - B)^2
     ac_limited = pv_smooth_min(ac_model, pv_inverter.paco)
     standby = -pv_smooth_abs(pv_inverter.pnt)
     startup_gate = pv_smooth_step(dc_components.p_mp - pv_inverter.pso)
@@ -263,7 +258,7 @@ function Base.show(io::IO, ::MIME"text/plain", x::ACPower)
 end
 
 # ACPower vector pretty printer (shared implementation)
-function _show_ac_vec_pretty(io::IO, ac::Vector{<:ACPower})
+function _show_ac_vec_pretty(io::IO, ac::AbstractVector{<:ACPower})
     header = ["time", "ac_power"]
     _show_table(
         io,
@@ -277,10 +272,10 @@ function _show_ac_vec_pretty(io::IO, ac::Vector{<:ACPower})
     )
 end
 
-function Base.show(io::IO, v::Vector{<:ACPower})
+function Base.show(io::IO, v::AbstractVector{<:ACPower})
     _show_ac_vec_pretty(io, v)
 end
 
-function Base.show(io::IO, ::MIME"text/plain", v::Vector{<:ACPower})
+function Base.show(io::IO, ::MIME"text/plain", v::AbstractVector{<:ACPower})
     _show_ac_vec_pretty(io, v)
 end

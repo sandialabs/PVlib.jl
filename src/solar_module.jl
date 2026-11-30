@@ -188,16 +188,16 @@ true
 ```
 """
 function read_solar_module(
-    module_name::AbstractString = "Canadian Solar CS5P-220M [ 2009]",
-    module_filename::AbstractString = "sam-library-sandia-modules-2015-6-30.csv",
-    directory::AbstractString = joinpath(@__DIR__, "..", "data"),
-    header_rows::Integer = 1,
-    skip_rows::Integer = 4,
-    T::Type = Float64,
+    module_name::AbstractString="Canadian Solar CS5P-220M [ 2009]",
+    module_filename::AbstractString="sam-library-sandia-modules-2015-6-30.csv",
+    directory::AbstractString=joinpath(@__DIR__, "..", "data"),
+    header_rows::Integer=1,
+    skip_rows::Integer=4,
+    T::Type=Float64,
 )
 
     path = joinpath(directory, module_filename)
-    file = File(path; header = header_rows, skipto = skip_rows)
+    file = File(path; header=header_rows, skipto=skip_rows)
 
     for r in file
         String(r[Symbol("Name")]) == module_name || continue
@@ -334,95 +334,43 @@ end
     ) -> EffectiveIrradiance
 
     sapm_effective_irradiance(
-        total_irradiance::Vector{<:TotalIrradiance},
+        total_irradiance::AbstractVector{<:TotalIrradiance},
         pv_module::SolarModule,
-        solar_position::Vector{<:SolarPosition},
-        surface_tilt::Real,
-        surface_azimuth::Real,
-        altitude::Real
-    ) -> Vector{<:EffectiveIrradiance}
-
-    sapm_effective_irradiance(
-        total_irradiance::Vector{<:TotalIrradiance},
-        pv_module::SolarModule,
-        solar_position::Vector{<:SolarPosition},
-        surface_tilt::Vector{<:Real},
-        surface_azimuth::Real,
-        altitude::Real
-    ) -> Vector{<:EffectiveIrradiance}
-
-    sapm_effective_irradiance(
-        total_irradiance::Vector{<:TotalIrradiance},
-        pv_module::SolarModule,
-        solar_position::Vector{<:SolarPosition},
-        surface_tilt::Real,
-        surface_azimuth::Vector{<:Real},
-        altitude::Real
-    ) -> Vector{<:EffectiveIrradiance}
-
-    sapm_effective_irradiance(
-        total_irradiance::Vector{<:TotalIrradiance},
-        pv_module::SolarModule,
-        solar_position::Vector{<:SolarPosition},
-        surface_tilt::Vector{<:Real},
-        surface_azimuth::Vector{<:Real},
-        altitude::Real
-    ) -> Vector{<:EffectiveIrradiance}
-
-    sapm_effective_irradiance(
-        total_irradiance::Vector{<:TotalIrradiance},
-        pv_module::SolarModule,
-        solar_position::SolarPosition,
-        surface_tilt::Real,
-        surface_azimuth::Real,
-        altitude::Real
-    ) -> Vector{<:EffectiveIrradiance}
-
-    sapm_effective_irradiance(
-        total_irradiance::Vector{<:TotalIrradiance},
-        pv_module::SolarModule,
-        solar_position::SolarPosition,
-        surface_tilt::Vector{<:Real},
-        surface_azimuth::Real,
-        altitude::Real
-    ) -> Vector{<:EffectiveIrradiance}
-
-    sapm_effective_irradiance(
-        total_irradiance::Vector{<:TotalIrradiance},
-        pv_module::SolarModule,
-        solar_position::SolarPosition,
-        surface_tilt::Real,
-        surface_azimuth::Vector{<:Real},
-        altitude::Real
-    ) -> Vector{<:EffectiveIrradiance}
-
-    sapm_effective_irradiance(
-        total_irradiance::Vector{<:TotalIrradiance},
-        pv_module::SolarModule,
-        solar_position::SolarPosition,
-        surface_tilt::Vector{<:Real},
-        surface_azimuth::Vector{<:Real},
+        solar_position::Union{SolarPosition, AbstractVector{<:SolarPosition}},
+        surface_tilt::Union{Real, AbstractVector{<:Real}},
+        surface_azimuth::Union{Real, AbstractVector{<:Real}},
         altitude::Real
     ) -> Vector{<:EffectiveIrradiance}
 
 Compute Sandia Array Performance Model (SAPM) effective irradiance from
 plane-of-array (POA) irradiance components, module parameters, and solar position.
 
+For vectorized calls, `total_irradiance` determines the output length.
+`solar_position`, `surface_tilt`, and `surface_azimuth` may each be either scalar
+or vectors matching the length of `total_irradiance`.
+
 # Arguments:
-* `total_irradiance`: POA irradiance components, including `poa_direct` and `poa_diffuse`
-* `pv_module`: Sandia module parameters (including `a0:a4`, `b0:b5`, and `fd`)
-* `solar_position`: Solar position containing at least `apparent_zenith` and `azimuth`
-* `surface_tilt`: Surface tilt angle (degrees)
-* `surface_azimuth`: Surface azimuth angle (degrees)
-* `altitude`: Site altitude (meters)
+* `total_irradiance`: POA irradiance component(s), including `poa_direct` and `poa_diffuse`.
+* `pv_module`: Sandia module parameters, including `a0:a4`, `b0:b5`, and `fd`.
+* `solar_position`: Solar position input(s) containing at least `apparent_zenith` and `azimuth`.
+* `surface_tilt`: Surface tilt angle(s), in degrees.
+* `surface_azimuth`: Surface azimuth angle(s), in degrees.
+* `altitude`: Site altitude, in meters.
 
 # Returns:
-* Effective irradiance value (W/m^2-equivalent scaling consistent with the SAPM formulation)
+* Effective irradiance value(s), in W/m²-equivalent scaling consistent with the SAPM formulation.
 
 ```jldoctest
 julia> using TimeZones
 
-julia> total_irradiance = TotalIrradiance(ZonedDateTime(2023, 1, 1, tz"America/Denver"), 0.0, 500.0, 100.0, 0.0, 0.0);
+julia> total_irradiance = TotalIrradiance(
+           ZonedDateTime(2023, 1, 1, tz"America/Denver"),
+           0.0,
+           500.0,
+           100.0,
+           0.0,
+           0.0,
+       );
 
 julia> solar_pos = SolarPosition(
            ZonedDateTime(2020, 6, 1, 12, 0, 0, tz"UTC"),
@@ -436,7 +384,14 @@ julia> solar_pos = SolarPosition(
 
 julia> pv_module = read_solar_module("Canadian Solar CS5P-220M [ 2009]");
 
-julia> effective_irradiance = sapm_effective_irradiance(total_irradiance, pv_module, solar_pos, 30.0, 180.0, 1600.0);
+julia> effective_irradiance = sapm_effective_irradiance(
+           total_irradiance,
+           pv_module,
+           solar_pos,
+           30.0,
+           180.0,
+           1600.0,
+       );
 
 julia> isapprox(effective_irradiance.effective_irradiance, 586.1025479220853; atol=1e-6)
 true
@@ -458,243 +413,43 @@ function sapm_effective_irradiance(
         solar_position.azimuth,
     )
 
-    spectral_loss = _get_spectral_loss(pv_module, solar_position.apparent_zenith, altitude)
+    spectral_loss = _get_spectral_loss(
+        pv_module,
+        solar_position.apparent_zenith,
+        altitude,
+    )
+
     iam = _incidence_angle_modifier(pv_module, aoi)
 
     eff =
         spectral_loss *
-        (total_irradiance.poa_direct * iam + pv_module.fd * total_irradiance.poa_diffuse)
+            (total_irradiance.poa_direct * iam + pv_module.fd * total_irradiance.poa_diffuse)
 
     return EffectiveIrradiance(total_irradiance.time, eff)
 end
 
 function sapm_effective_irradiance(
-    total_irradiance::Vector{<:TotalIrradiance},
+    total_irradiance::AbstractVector{<:TotalIrradiance},
     pv_module::SolarModule,
-    solar_position::Vector{<:SolarPosition},
-    surface_tilt::Real,
-    surface_azimuth::Real,
+    solar_position::Union{SolarPosition,AbstractVector{<:SolarPosition}},
+    surface_tilt::Union{Real,AbstractVector{<:Real}},
+    surface_azimuth::Union{Real,AbstractVector{<:Real}},
     altitude::Real,
 )
 
     n = length(total_irradiance)
 
-    length(solar_position) == n || throw(
-        DimensionMismatch(
-            "solar_position has $(length(solar_position)) rows but total_irradiance has $n rows",
-        ),
-    )
+    _check_length("solar_position", solar_position, n)
+    _check_length("surface_tilt", surface_tilt, n)
+    _check_length("surface_azimuth", surface_azimuth, n)
 
     return map(1:n) do ii
         sapm_effective_irradiance(
             total_irradiance[ii],
             pv_module,
-            solar_position[ii],
-            surface_tilt,
-            surface_azimuth,
-            altitude,
-        )
-    end
-end
-
-function sapm_effective_irradiance(
-    total_irradiance::Vector{<:TotalIrradiance},
-    pv_module::SolarModule,
-    solar_position::Vector{<:SolarPosition},
-    surface_tilt::Vector{<:Real},
-    surface_azimuth::Real,
-    altitude::Real,
-)
-
-    n = length(total_irradiance)
-
-    length(solar_position) == n || throw(
-        DimensionMismatch(
-            "solar_position has $(length(solar_position)) rows but total_irradiance has $n rows",
-        ),
-    )
-
-    length(surface_tilt) == n || throw(
-        DimensionMismatch(
-            "surface_tilt has $(length(surface_tilt)) rows but total_irradiance has $n rows",
-        ),
-    )
-
-    return map(1:n) do ii
-        sapm_effective_irradiance(
-            total_irradiance[ii],
-            pv_module,
-            solar_position[ii],
-            surface_tilt[ii],
-            surface_azimuth,
-            altitude,
-        )
-    end
-end
-
-function sapm_effective_irradiance(
-    total_irradiance::Vector{<:TotalIrradiance},
-    pv_module::SolarModule,
-    solar_position::Vector{<:SolarPosition},
-    surface_tilt::Real,
-    surface_azimuth::Vector{<:Real},
-    altitude::Real,
-)
-
-    n = length(total_irradiance)
-
-    length(solar_position) == n || throw(
-        DimensionMismatch(
-            "solar_position has $(length(solar_position)) rows but total_irradiance has $n rows",
-        ),
-    )
-
-    length(surface_azimuth) == n || throw(
-        DimensionMismatch(
-            "surface_azimuth has $(length(surface_azimuth)) rows but total_irradiance has $n rows",
-        ),
-    )
-
-    return map(1:n) do ii
-        sapm_effective_irradiance(
-            total_irradiance[ii],
-            pv_module,
-            solar_position[ii],
-            surface_tilt,
-            surface_azimuth[ii],
-            altitude,
-        )
-    end
-end
-
-function sapm_effective_irradiance(
-    total_irradiance::Vector{<:TotalIrradiance},
-    pv_module::SolarModule,
-    solar_position::Vector{<:SolarPosition},
-    surface_tilt::Vector{<:Real},
-    surface_azimuth::Vector{<:Real},
-    altitude::Real,
-)
-
-    n = length(total_irradiance)
-
-    length(solar_position) == n || throw(
-        DimensionMismatch(
-            "solar_position has $(length(solar_position)) rows but total_irradiance has $n rows",
-        ),
-    )
-
-    length(surface_tilt) == n || throw(
-        DimensionMismatch(
-            "surface_tilt has $(length(surface_tilt)) rows but total_irradiance has $n rows",
-        ),
-    )
-
-    length(surface_azimuth) == n || throw(
-        DimensionMismatch(
-            "surface_azimuth has $(length(surface_azimuth)) rows but total_irradiance has $n rows",
-        ),
-    )
-
-    return map(1:n) do ii
-        sapm_effective_irradiance(
-            total_irradiance[ii],
-            pv_module,
-            solar_position[ii],
-            surface_tilt[ii],
-            surface_azimuth[ii],
-            altitude,
-        )
-    end
-end
-
-function sapm_effective_irradiance(
-    total_irradiance::Vector{<:TotalIrradiance},
-    pv_module::SolarModule,
-    solar_position::SolarPosition,
-    surface_tilt::Real,
-    surface_azimuth::Real,
-    altitude::Real,
-)
-
-    n = length(total_irradiance)
-
-    return map(1:n) do ii
-        sapm_effective_irradiance(
-            total_irradiance[ii],
-            pv_module,
-            solar_position,
-            surface_tilt,
-            surface_azimuth,
-            altitude,
-        )
-    end
-end
-
-function sapm_effective_irradiance(
-    total_irradiance::Vector{<:TotalIrradiance},
-    pv_module::SolarModule,
-    solar_position::SolarPosition,
-    surface_tilt::Vector{<:Real},
-    surface_azimuth::Real,
-    altitude::Real,
-)
-
-    n = length(total_irradiance)
-
-    return map(1:n) do ii
-        sapm_effective_irradiance(
-            total_irradiance[ii],
-            pv_module,
-            solar_position,
-            surface_tilt[ii],
-            surface_azimuth,
-            altitude,
-        )
-    end
-end
-
-function sapm_effective_irradiance(
-    total_irradiance::Vector{<:TotalIrradiance},
-    pv_module::SolarModule,
-    solar_position::SolarPosition,
-    surface_tilt::Real,
-    surface_azimuth::Vector{<:Real},
-    altitude::Real,
-)
-
-    n = length(total_irradiance)
-
-    return map(1:n) do ii
-        sapm_effective_irradiance(
-            total_irradiance[ii],
-            pv_module,
-            solar_position,
-            surface_tilt,
-            surface_azimuth[ii],
-            altitude,
-        )
-    end
-end
-
-function sapm_effective_irradiance(
-    total_irradiance::Vector{<:TotalIrradiance},
-    pv_module::SolarModule,
-    solar_position::SolarPosition,
-    surface_tilt::Vector{<:Real},
-    surface_azimuth::Vector{<:Real},
-    altitude::Real,
-)
-
-    n = length(total_irradiance)
-
-    return map(1:n) do ii
-        sapm_effective_irradiance(
-            total_irradiance[ii],
-            pv_module,
-            solar_position,
-            surface_tilt[ii],
-            surface_azimuth[ii],
+            _value_at(solar_position, ii),
+            _value_at(surface_tilt, ii),
+            _value_at(surface_azimuth, ii),
             altitude,
         )
     end
@@ -713,8 +468,8 @@ end
 
     sapm_dc_components(
         pv_module::SolarModule,
-        effective_irradiance::Vector{<:EffectiveIrradiance},
-        cell_temperature::Vector{<:CellTemperature},
+        effective_irradiance::AbstractVector{<:EffectiveIrradiance},
+        cell_temperature::AbstractVector{<:CellTemperature},
         temperature_ref::Real=25.0,
         irradiance_ref::Real=1000.0,
         q::Real=1.602176634e-19,
@@ -757,10 +512,10 @@ function sapm_dc_components(
     pv_module::SolarModule,
     effective_irradiance::EffectiveIrradiance,
     cell_temperature::CellTemperature,
-    temperature_ref::Real = 25.0,
-    irradiance_ref::Real = 1000.0,
-    q::Real = 1.602176634e-19,
-    kb::Real = 1.380649e-23,
+    temperature_ref::Real=25.0,
+    irradiance_ref::Real=1000.0,
+    q::Real=1.602176634e-19,
+    kb::Real=1.380649e-23,
 )
 
     effective_irradiance.time == cell_temperature.time || throw(
@@ -784,24 +539,24 @@ function sapm_dc_components(
 
     i_sc =
         pv_module.isco *
-        Ee *
-        (1 + pv_module.aisc * (cell_temperature.cell_temperature - temperature_ref))
+            Ee *
+            (1 + pv_module.aisc * (cell_temperature.cell_temperature - temperature_ref))
     i_mp =
         pv_module.impo *
-        (pv_module.c0 * Ee + pv_module.c1 * Ee^2) *
-        (1 + pv_module.aimp * (cell_temperature.cell_temperature - temperature_ref))
+            (pv_module.c0 * Ee + pv_module.c1 * Ee^2) *
+            (1 + pv_module.aimp * (cell_temperature.cell_temperature - temperature_ref))
 
     v_oc = pv_smooth_max(
         pv_module.voco +
-        Ns * delta * logEe +
-        Bvoco * (cell_temperature.cell_temperature - temperature_ref),
+            Ns * delta * logEe +
+            Bvoco * (cell_temperature.cell_temperature - temperature_ref),
         zero(Ee),
     )
     v_mp = pv_smooth_max(
         pv_module.vmpo +
-        pv_module.c2 * Ns * delta * logEe +
-        pv_module.c3 * Ns * (delta * logEe)^2 +
-        Bvmpo * (cell_temperature.cell_temperature - temperature_ref),
+            pv_module.c2 * Ns * delta * logEe +
+            pv_module.c3 * Ns * (delta * logEe)^2 +
+            Bvmpo * (cell_temperature.cell_temperature - temperature_ref),
         zero(Ee),
     )
 
@@ -811,36 +566,34 @@ function sapm_dc_components(
     i_x =
         (
             pv_module.ixo === missing ||
-            pv_module.c4 === missing ||
-            pv_module.c5 === missing
+                pv_module.c4 === missing ||
+                pv_module.c5 === missing
         ) ? nothing :
         pv_module.ixo *
-        (pv_module.c4 * Ee + pv_module.c5 * Ee^2) *
-        (1 + pv_module.aisc * (cell_temperature.cell_temperature - temperature_ref))
+            (pv_module.c4 * Ee + pv_module.c5 * Ee^2) *
+            (1 + pv_module.aisc * (cell_temperature.cell_temperature - temperature_ref))
 
     i_xx =
         (
             pv_module.ixxo === missing ||
-            pv_module.c6 === missing ||
-            pv_module.c7 === missing
+                pv_module.c6 === missing ||
+                pv_module.c7 === missing
         ) ? nothing :
         pv_module.ixxo *
-        (pv_module.c6 * Ee + pv_module.c7 * Ee^2) *
-        (1 + pv_module.aimp * (cell_temperature.cell_temperature - temperature_ref))
-
-    T = promote_type(typeof(i_sc), typeof(i_mp), typeof(v_oc), typeof(v_mp), typeof(p_mp))
+            (pv_module.c6 * Ee + pv_module.c7 * Ee^2) *
+            (1 + pv_module.aimp * (cell_temperature.cell_temperature - temperature_ref))
 
     return DCComponents(effective_irradiance.time, i_sc, i_mp, v_oc, v_mp, p_mp, i_x, i_xx)
 end
 
 function sapm_dc_components(
     pv_module::SolarModule,
-    effective_irradiance::Vector{<:EffectiveIrradiance},
-    cell_temperature::Vector{<:CellTemperature},
-    temperature_ref::Real = 25.0,
-    irradiance_ref::Real = 1000.0,
-    q::Real = 1.602176634e-19,
-    kb::Real = 1.380649e-23,
+    effective_irradiance::AbstractVector{<:EffectiveIrradiance},
+    cell_temperature::AbstractVector{<:CellTemperature},
+    temperature_ref::Real=25.0,
+    irradiance_ref::Real=1000.0,
+    q::Real=1.602176634e-19,
+    kb::Real=1.380649e-23,
 )
 
     n = length(effective_irradiance)
@@ -938,7 +691,7 @@ function Base.show(io::IO, ::MIME"text/plain", ei::EffectiveIrradiance)
 end
 
 # EffectiveIrradiance vector pretty printer (shared implementation)
-function _show_effective_irradiance_vec_pretty(io::IO, v::Vector{<:EffectiveIrradiance})
+function _show_effective_irradiance_vec_pretty(io::IO, v::AbstractVector{<:EffectiveIrradiance})
     header = ["time", "effective_irradiance"]
     _show_table(
         io,
@@ -952,11 +705,11 @@ function _show_effective_irradiance_vec_pretty(io::IO, v::Vector{<:EffectiveIrra
     )
 end
 
-function Base.show(io::IO, v::Vector{<:EffectiveIrradiance})
+function Base.show(io::IO, v::AbstractVector{<:EffectiveIrradiance})
     _show_effective_irradiance_vec_pretty(io, v)
 end
 
-function Base.show(io::IO, ::MIME"text/plain", v::Vector{<:EffectiveIrradiance})
+function Base.show(io::IO, ::MIME"text/plain", v::AbstractVector{<:EffectiveIrradiance})
     _show_effective_irradiance_vec_pretty(io, v)
 end
 
@@ -983,7 +736,7 @@ function Base.show(io::IO, ::MIME"text/plain", x::DCComponents)
 end
 
 # DCComponents vector pretty printer (shared implementation)
-function _show_dc_vec_pretty(io::IO, v::Vector{<:DCComponents})
+function _show_dc_vec_pretty(io::IO, v::AbstractVector{<:DCComponents})
     header = ["time", "i_sc", "i_mp", "v_oc", "v_mp", "p_mp", "i_x", "i_xx"]
     _show_table(
         io,
@@ -1007,10 +760,10 @@ function _show_dc_vec_pretty(io::IO, v::Vector{<:DCComponents})
 end
 
 # Pretty table for a vector of rows
-function Base.show(io::IO, v::Vector{<:DCComponents})
+function Base.show(io::IO, v::AbstractVector{<:DCComponents})
     _show_dc_vec_pretty(io, v)
 end
 
-function Base.show(io::IO, ::MIME"text/plain", v::Vector{<:DCComponents})
+function Base.show(io::IO, ::MIME"text/plain", v::AbstractVector{<:DCComponents})
     _show_dc_vec_pretty(io, v)
 end
