@@ -346,12 +346,12 @@ for the specified location.
 ```jldoctest
 julia> using Dates, TimeZones
 
-julia> weather = get_meteorological_data_pvgis(35.1, -106.6, Date(2023, 1, 1), Date(2023, 1, 1), TimeZone("America/Denver"), false);
+julia> weather = get_meteorological_data_pvgis(35.1, -106.6, Date(2010, 1, 1), Date(2026, 1, 1), TimeZone("America/Denver"), false);
 
 julia> fieldnames(eltype(weather)) == (:time,:ghi,:dni,:dhi,:temp_air,:temp_dew,:relative_humidity,:pressure,:wind_speed,:wind_direction,:albedo)
 true
 
-julia> isapprox(weather[11].ghi, 193.05; atol=1e-6)
+julia> isapprox(weather[20].ghi, 574.65; atol=1e-6)
 true
 ```
 """
