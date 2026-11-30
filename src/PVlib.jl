@@ -3,7 +3,7 @@ module PVlib
 using HTTP: get
 using JSON: parse
 using Dates: Date, DateTime, Second, @dateformat_str, UTC, dayofyear, value
-using TimeZones: ZonedDateTime, TimeZone, Millisecond, month, day, Minute
+using TimeZones: ZonedDateTime, TimeZone, Millisecond, month, day, Minute, astimezone
 using CSV: File
 using Statistics: mean
 using LinearAlgebra
@@ -11,6 +11,7 @@ using RecipesBase
 using FLOWMath: abs_smooth, ksmax, ksmin
 import ChainRulesCore: rrule, NoTangent
 using ChainRulesCore: ignore_derivatives
+import SolarPosition as SP
 
 const DEFAULT_ABS_DELTA = 1.0e-6
 const DEFAULT_KS_HARDNESS = 50.0
@@ -25,7 +26,7 @@ pv_smooth_step(x; hardness::Real = DEFAULT_KS_HARDNESS) = (one(x) + tanh(hardnes
 datapath(parts...) = joinpath(pkgdir(@__MODULE__), "data", parts...)
 
 include("weather.jl")
-include("solar_position_algorithm.jl")
+include("solar_position.jl")
 include("irradiance.jl")
 include("temperature.jl")
 include("solar_module.jl")

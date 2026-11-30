@@ -1,5 +1,5 @@
-,yearly_energy
-Tucson,445963.75639007083
-Albuquerque,456909.7921589186
-San Francisco,418052.8255995013
-Berlin,251239.4670744509
+name,latitude,longitude,altitude,timezone,yearly_energy
+Tucson,32.2,-111.0,700,Etc/GMT+7,447039.4388684259
+Albuquerque,35.1,-106.6,1500,Etc/GMT+7,460034.1139899492
+San Francisco,37.8,-122.4,10,Etc/GMT+8,425872.48131271073
+Berlin,52.5,13.4,34,Etc/GMT-1,241675.7436891392
