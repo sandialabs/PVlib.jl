@@ -6,13 +6,14 @@ Solar position quantities at a single timestamp.
 Typically computed from location and weather inputs using `get_solar_position`.
 
 # Fields:
-* `time`: Timestamp associated with this solution
-* `apparent_zenith`: Apparent zenith angle (degrees)
-* `zenith`: Geometric zenith angle (degrees)
-* `apparent_elevation`: Apparent elevation angle (degrees)
-* `elevation`: Geometric elevation angle (degrees)
-* `azimuth`: Azimuth angle (degrees)
-* `equation_of_time`: Equation of time (minutes)
+
+  - `time`: Timestamp associated with this solution
+  - `apparent_zenith`: Apparent zenith angle (degrees)
+  - `zenith`: Geometric zenith angle (degrees)
+  - `apparent_elevation`: Apparent elevation angle (degrees)
+  - `elevation`: Geometric elevation angle (degrees)
+  - `azimuth`: Azimuth angle (degrees)
+  - `equation_of_time`: Equation of time (minutes)
 """
 struct SolarPosition{T}
     time::Any
@@ -56,11 +57,11 @@ struct SolarPosition{T}
 
         # Example sanity checks (edit/remove as appropriate)
         @assert isfinite(apz) &&
-            isfinite(z) &&
-            isfinite(ape) &&
-            isfinite(e) &&
-            isfinite(az) &&
-            isfinite(eot) "Non-finite solar position value."
+                isfinite(z) &&
+                isfinite(ape) &&
+                isfinite(e) &&
+                isfinite(az) &&
+                isfinite(eot) "Non-finite solar position value."
         # optional: enforce typical angle ranges if you want:
         # @assert 0 ≤ z ≤ 180 "zenith out of range"
 
@@ -91,17 +92,14 @@ function _solarposition_algorithm(
         pressure = pressure_scale * Float64(weather_data.pressure)
         temperature = Float64(weather_data.temp_air)
 
-        kwargs = (
-            pressure=pressure,
-            temperature=temperature,
-        )
+        kwargs = (pressure = pressure, temperature = temperature)
 
         if delta_t !== nothing
-            kwargs = merge(kwargs, (delta_t=Float64(delta_t),))
+            kwargs = merge(kwargs, (delta_t = Float64(delta_t),))
         end
 
         if atmos_refract !== nothing
-            kwargs = merge(kwargs, (atmos_refract=Float64(atmos_refract),))
+            kwargs = merge(kwargs, (atmos_refract = Float64(atmos_refract),))
         end
 
         return SP.SPA(; kwargs...)
@@ -111,7 +109,7 @@ function _solarposition_algorithm(
             throw(
                 ArgumentError(
                     "`delta_t` and `atmos_refract` are only applied when `algorithm = :SPA`. " *
-                        "When passing an algorithm function, include those settings inside the function.",
+                    "When passing an algorithm function, include those settings inside the function.",
                 ),
             )
         end
@@ -123,8 +121,8 @@ function _solarposition_algorithm(
             throw(
                 ArgumentError(
                     "`delta_t` and `atmos_refract` are only applied when `algorithm = :SPA`. " *
-                        "When passing a SolarPosition.jl algorithm object, configure it directly, e.g. " *
-                        "`algorithm = SP.SPA(delta_t = 67.0, atmos_refract = -0.5667)`.",
+                    "When passing a SolarPosition.jl algorithm object, configure it directly, e.g. " *
+                    "`algorithm = SP.SPA(delta_t = 67.0, atmos_refract = -0.5667)`.",
                 ),
             )
         end
@@ -135,7 +133,7 @@ function _solarposition_algorithm(
         throw(
             ArgumentError(
                 "algorithm must be `:SPA`, a SolarPosition.jl SolarAlgorithm, " *
-                    "or a function mapping `WeatherSample -> SolarAlgorithm`.",
+                "or a function mapping `WeatherSample -> SolarAlgorithm`.",
             ),
         )
     end
@@ -144,19 +142,19 @@ end
 function _get_solar_position(
     obs,
     weather_data::WeatherSample;
-    algorithm=:SPA,
-    delta_t=nothing,
-    atmos_refract=nothing,
-    pressure_scale::Real=1.0,
+    algorithm = :SPA,
+    delta_t = nothing,
+    atmos_refract = nothing,
+    pressure_scale::Real = 1.0,
 )
     time_utc = DateTime(astimezone(weather_data.time, TimeZone("UTC")))
 
     alg = _solarposition_algorithm(
         algorithm,
         weather_data;
-        delta_t=delta_t,
-        atmos_refract=atmos_refract,
-        pressure_scale=pressure_scale,
+        delta_t = delta_t,
+        atmos_refract = atmos_refract,
+        pressure_scale = pressure_scale,
     )
 
     sp = SP.solar_position(obs, time_utc, alg)
@@ -206,18 +204,20 @@ This wrapper is intended as a transition path for using SolarPosition.jl interna
 while preserving the existing PVlib.jl `SolarPosition` struct output format.
 
 # Arguments:
-* `lat`: Observer latitude, in degrees.
-* `lon`: Observer longitude, in degrees.
-* `elev`: Observer elevation, in meters.
-* `weather_data`: Either a `WeatherSample` for a single timestamp or an array of `WeatherSample` values for a time series.
-* `algorithm`: SolarPosition.jl algorithm selector. Use `:SPA` to construct `SP.SPA` from each weather sample. Alternatively, pass a fully configured SolarPosition.jl algorithm object such as `SP.PSA()`, `SP.NOAA()`, or `SP.SPA(...)`, or a function mapping `WeatherSample -> SolarAlgorithm`.
-* `delta_t`: Optional ΔT value passed to `SP.SPA` when `algorithm = :SPA`. If `nothing`, SolarPosition.jl's default is used.
-* `atmos_refract`: Optional atmospheric refraction parameter passed to `SP.SPA` when `algorithm = :SPA`. If `nothing`, SolarPosition.jl's default is used.
-* `pressure_scale`: Multiplicative factor applied to `weather_data.pressure` before passing it to SolarPosition.jl. Use `1.0` when pressure is already in Pa, or `100.0` when pressure is in hPa/mbar.
+
+  - `lat`: Observer latitude, in degrees.
+  - `lon`: Observer longitude, in degrees.
+  - `elev`: Observer elevation, in meters.
+  - `weather_data`: Either a `WeatherSample` for a single timestamp or an array of `WeatherSample` values for a time series.
+  - `algorithm`: SolarPosition.jl algorithm selector. Use `:SPA` to construct `SP.SPA` from each weather sample. Alternatively, pass a fully configured SolarPosition.jl algorithm object such as `SP.PSA()`, `SP.NOAA()`, or `SP.SPA(...)`, or a function mapping `WeatherSample -> SolarAlgorithm`.
+  - `delta_t`: Optional ΔT value passed to `SP.SPA` when `algorithm = :SPA`. If `nothing`, SolarPosition.jl's default is used.
+  - `atmos_refract`: Optional atmospheric refraction parameter passed to `SP.SPA` when `algorithm = :SPA`. If `nothing`, SolarPosition.jl's default is used.
+  - `pressure_scale`: Multiplicative factor applied to `weather_data.pressure` before passing it to SolarPosition.jl. Use `1.0` when pressure is already in Pa, or `100.0` when pressure is in hPa/mbar.
 
 # Returns:
-* `SolarPosition` for a single `WeatherSample`, or `Vector{<:SolarPosition}` for a time series.
-  Angles are in degrees. `equation_of_time` is set to `0.0` because it is not provided by this SolarPosition.jl wrapper path.
+
+  - `SolarPosition` for a single `WeatherSample`, or `Vector{<:SolarPosition}` for a time series.
+    Angles are in degrees. `equation_of_time` is set to `0.0` because it is not provided by this SolarPosition.jl wrapper path.
 
 ```jldoctest
 julia> using Dates
@@ -251,20 +251,20 @@ function get_solar_position(
     longitude::Real,
     altitude::Real,
     weather_data::WeatherSample;
-    algorithm=:SPA,
-    delta_t=nothing,
-    atmos_refract=nothing,
-    pressure_scale::Real=1.0,
+    algorithm = :SPA,
+    delta_t = nothing,
+    atmos_refract = nothing,
+    pressure_scale::Real = 1.0,
 )
     obs = SP.Observer(latitude, longitude, altitude)
 
     return _get_solar_position(
         obs,
         weather_data;
-        algorithm=algorithm,
-        delta_t=delta_t,
-        atmos_refract=atmos_refract,
-        pressure_scale=pressure_scale,
+        algorithm = algorithm,
+        delta_t = delta_t,
+        atmos_refract = atmos_refract,
+        pressure_scale = pressure_scale,
     )
 end
 
@@ -273,10 +273,10 @@ function get_solar_position(
     longitude::Real,
     altitude::Real,
     weather_data::AbstractArray{<:WeatherSample};
-    algorithm=:SPA,
-    delta_t=nothing,
-    atmos_refract=nothing,
-    pressure_scale::Real=1.0,
+    algorithm = :SPA,
+    delta_t = nothing,
+    atmos_refract = nothing,
+    pressure_scale::Real = 1.0,
 )
     obs = SP.Observer(latitude, longitude, altitude)
     weather_vec = vec(weather_data)
@@ -285,12 +285,11 @@ function get_solar_position(
         _get_solar_position(
             obs,
             w;
-            algorithm=algorithm,
-            delta_t=delta_t,
-            atmos_refract=atmos_refract,
-            pressure_scale=pressure_scale,
-        )
-        for w in weather_vec
+            algorithm = algorithm,
+            delta_t = delta_t,
+            atmos_refract = atmos_refract,
+            pressure_scale = pressure_scale,
+        ) for w in weather_vec
     ]
 end
 
@@ -315,7 +314,7 @@ function Base.show(io::IO, ::MIME"text/plain", sp::SolarPosition)
 end
 
 # SolarPosition vector pretty printer (shared implementation)
-function _show_solpos_vec_pretty(io::IO, v::Vector{<:SolarPosition})
+function _show_solpos_vec_pretty(io::IO, v::AbstractVector{<:SolarPosition})
     header = [
         "time",
         "apparent_zenith",
@@ -345,10 +344,10 @@ function _show_solpos_vec_pretty(io::IO, v::Vector{<:SolarPosition})
     )
 end
 
-function Base.show(io::IO, v::Vector{<:SolarPosition})
+function Base.show(io::IO, v::AbstractVector{<:SolarPosition})
     _show_solpos_vec_pretty(io, v)
 end
 
-function Base.show(io::IO, ::MIME"text/plain", v::Vector{<:SolarPosition})
+function Base.show(io::IO, ::MIME"text/plain", v::AbstractVector{<:SolarPosition})
     _show_solpos_vec_pretty(io, v)
 end

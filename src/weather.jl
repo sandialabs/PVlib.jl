@@ -36,17 +36,18 @@ Meteorological inputs for a single timestamp.
 Typically retrieved from the PVGIS TMY endpoint using `get_meteorological_data`.
 
 # Fields:
-* `time`: Timestamp as `ZonedDateTime`
-* `ghi`: Global horizontal irradiance (W/m^2)
-* `dni`: Direct normal irradiance (W/m^2)
-* `dhi`: Diffuse horizontal irradiance (W/m^2)
-* `temp_air`: Ambient air temperature (°C)
-* `relative_humidity`: Relative humidity (%)
-* `temp_dew`: Dew point temperature (°C)
-* `pressure`: Surface pressure (Pa)
-* `wind_speed`: Wind speed (m/s)
-* `wind_direction`: Wind direction (degrees)
-* `albedo`: Surface albedo (-)
+
+  - `time`: Timestamp as `ZonedDateTime`
+  - `ghi`: Global horizontal irradiance (W/m^2)
+  - `dni`: Direct normal irradiance (W/m^2)
+  - `dhi`: Diffuse horizontal irradiance (W/m^2)
+  - `temp_air`: Ambient air temperature (°C)
+  - `relative_humidity`: Relative humidity (%)
+  - `temp_dew`: Dew point temperature (°C)
+  - `pressure`: Surface pressure (Pa)
+  - `wind_speed`: Wind speed (m/s)
+  - `wind_direction`: Wind direction (degrees)
+  - `albedo`: Surface albedo (-)
 """
 struct WeatherSample{T}
     time::ZonedDateTime
@@ -106,9 +107,9 @@ _in_monthday_range(t::ZonedDateTime, start_md::Tuple{Int,Int}, end_md::Tuple{Int
         start_md <= md <= end_md
     end
 
-# PVGIS "time(UTC)" looks like "yyyymmddd:HHMM" in your current code
+# PVGIS "time(UTC)" looks like "yyyymmdd:HHMM"
 function _parse_pvgis_time_utc(s::AbstractString)
-    DateTime(s, dateformat"yyyymmddd:HHMM")
+    DateTime(s, dateformat"yyyymmdd:HHMM")
 end
 
 # Internal helper: call the PVGIS TMY endpoint and return parsed JSON.
@@ -330,29 +331,50 @@ This function queries the PVGIS endpoint `https://re.jrc.ec.europa.eu/api/tmy`
 for the specified location.
 
 # Arguments:
-* `latitude`: Site latitude (degrees)
-* `longitude`: Site longitude (degrees)
-* `start_date`: Start date (inclusive)
-* `end_date`: End date (inclusive)
-* `timezone`: Local timezone used to construct `time`
-* `require_ssl_verification`: If `false`, disables TLS/SSL certificate verification for the HTTP request
+
+  - `latitude`: Site latitude (degrees)
+  - `longitude`: Site longitude (degrees)
+  - `start_date`: Start date (inclusive)
+  - `end_date`: End date (inclusive)
+  - `timezone`: Local timezone used to construct `time`
+  - `require_ssl_verification`: If `false`, disables TLS/SSL certificate verification for the HTTP request
 
 # Returns:
-* `weather_data`: Vector of `WeatherSample` containing the requested meteorological time series
+
+  - `weather_data`: Vector of `WeatherSample` containing the requested meteorological time series
 
 # Notes:
-* PVGIS timestamps are provided in UTC; this function converts them to `timezone`.
 
-```markdown
-```julia
+  - PVGIS timestamps are provided in UTC; this function converts them to `timezone`.
+
+```jldoctest
 julia> using Dates, TimeZones
 
-julia> weather = get_meteorological_data_pvgis(35.1, -106.6, Date(2023, 1, 1), Date(2023, 1, 1), TimeZone("America/Denver"), false);
+julia> weather = get_meteorological_data_pvgis(
+           35.1,
+           -106.6,
+           Date(2010, 1, 1),
+           Date(2026, 1, 1),
+           TimeZone("America/Denver"),
+           false,
+       );
 
-julia> fieldnames(eltype(weather)) == (:time,:ghi,:dni,:dhi,:temp_air,:temp_dew,:relative_humidity,:pressure,:wind_speed,:wind_direction,:albedo)
+julia> fieldnames(eltype(weather)) == (
+           :time,
+           :ghi,
+           :dni,
+           :dhi,
+           :temp_air,
+           :temp_dew,
+           :relative_humidity,
+           :pressure,
+           :wind_speed,
+           :wind_direction,
+           :albedo,
+       )
 true
 
-julia> isapprox(weather[11].ghi, 193.05; atol=1e-6)
+julia> isapprox(weather[20].ghi, 574.65; atol = 1e-6)
 true
 ```
 """
@@ -386,35 +408,37 @@ This function queries the NSRDB GOES TMY endpoint for the specified location
 and returns a vector of `WeatherSample`.
 
 # Arguments:
-* `latitude`: Site latitude (degrees)
-* `longitude`: Site longitude (degrees)
-* `api_key`: NSRDB API key from NLR
-* `email`: Email address associated with the NSRDB request
-* `start_monthday`: Start month/day as `(month, day)`; inclusive
-* `end_monthday`: End month/day as `(month, day)`; inclusive
-* `require_ssl_verification`: If `false`, disables TLS/SSL certificate verification for the HTTP request
+
+  - `latitude`: Site latitude (degrees)
+  - `longitude`: Site longitude (degrees)
+  - `api_key`: NSRDB API key from NLR
+  - `email`: Email address associated with the NSRDB request
+  - `start_monthday`: Start month/day as `(month, day)`; inclusive
+  - `end_monthday`: End month/day as `(month, day)`; inclusive
+  - `require_ssl_verification`: If `false`, disables TLS/SSL certificate verification for the HTTP request
 
 # Returns:
-* `weather_data`: Vector of `WeatherSample` containing the requested meteorological time series
+
+  - `weather_data`: Vector of `WeatherSample` containing the requested meteorological time series
 
 # Notes:
-* This function uses the NSRDB PSM4 TMY dataset, not a historical year-specific time series.
-* Returned timestamps use the fixed local timezone reported by the NSRDB metadata.
-* Filtering is performed by month/day, not by full calendar date.
 
-```markdown
-```julia
+  - This function uses the NSRDB PSM4 TMY dataset, not a historical year-specific time series.
+  - Returned timestamps use the fixed local timezone reported by the NSRDB metadata.
+  - Filtering is performed by month/day, not by full calendar date.
+
+```jldoctest
 julia> weather_data = get_meteorological_data_nsrdb(
-            35.1,
-            -106.6,
-            "E52b7mqeTWLigj2xF5Bn4n6Mm87ecm5LFFeYh4US",
-            "jtgrasb@sandia.gov",
-            (1, 1),
-            (1, 1),
-            false,
-        );
-        
-julia> isapprox(weather_data[11].ghi, 490.0; atol=1e-6)
+           35.1,
+           -106.6,
+           "E52b7mqeTWLigj2xF5Bn4n6Mm87ecm5LFFeYh4US",
+           "jtgrasb@sandia.gov",
+           (1, 1),
+           (1, 1),
+           false,
+       );
+
+julia> isapprox(weather_data[11].ghi, 490.0; atol = 1e-6)
 true
 ```
 """
