@@ -97,7 +97,7 @@ function get_projection(
 
     projection =
         cosd(surface_tilt) * cosd(solar_zenith) +
-            sind(surface_tilt) * sind(solar_zenith) * cosd(solar_azimuth - surface_azimuth)
+        sind(surface_tilt) * sind(solar_zenith) * cosd(solar_azimuth - surface_azimuth)
     projection = pv_smooth_clamp(projection, -one(projection), one(projection))
 
     return projection
@@ -152,21 +152,13 @@ function haydavies(
     solar_azimuth::Real,
 )
 
-    projection = get_projection(
-        surface_tilt,
-        surface_azimuth,
-        solar_zenith,
-        solar_azimuth,
-    )
+    projection = get_projection(surface_tilt, surface_azimuth, solar_zenith, solar_azimuth)
 
     cos_tt = pv_smooth_max(projection, zero(projection))
 
     cos_solar_zenith = cosd(solar_zenith)
 
-    Rb = cos_tt / pv_smooth_max(
-        cos_solar_zenith,
-        oftype(cos_solar_zenith, 0.01745),
-    )
+    Rb = cos_tt / pv_smooth_max(cos_solar_zenith, oftype(cos_solar_zenith, 0.01745))
 
     AI = dni / dni_extra
 
@@ -209,8 +201,7 @@ function haydavies(
             dni_extra[ii],
             solar_zenith[ii],
             solar_azimuth[ii],
-        )
-        for ii in eachindex(dhi)
+        ) for ii in eachindex(dhi)
     ]
 end
 
@@ -235,10 +226,10 @@ function get_extra_radiation(time::ZonedDateTime)
     B = (2 * π / 365) * (doy - 1)
     RoverR0sqrd = (
         1.00011 +
-            0.034221 * cos(B) +
-            0.00128 * sin(B) +
-            0.000719 * cos(2 * B) +
-            7.7e-05 * sin(2 * B)
+        0.034221 * cos(B) +
+        0.00128 * sin(B) +
+        0.000719 * cos(2 * B) +
+        7.7e-05 * sin(2 * B)
     )
 
     Ea = solar_constant * RoverR0sqrd
@@ -279,11 +270,7 @@ may each be either scalars or vectors matching the length of `ghi`.
 # Returns:
 * POA ground-reflected diffuse irradiance value(s), in W/m².
 """
-function get_poa_ground_diffuse(
-    ghi::Real,
-    albedo::Real,
-    surface_tilt::Real,
-)
+function get_poa_ground_diffuse(ghi::Real, albedo::Real, surface_tilt::Real)
 
     poa_ground_diffuse = ghi * albedo * (1 - cosd(surface_tilt)) * 0.5
 
@@ -302,11 +289,7 @@ function get_poa_ground_diffuse(
     _check_length("surface_tilt", surface_tilt, n)
 
     return [
-        get_poa_ground_diffuse(
-            ghi[ii],
-            _value_at(albedo, ii),
-            _value_at(surface_tilt, ii),
-        )
+        get_poa_ground_diffuse(ghi[ii], _value_at(albedo, ii), _value_at(surface_tilt, ii))
         for ii in eachindex(ghi)
     ]
 end
@@ -347,12 +330,7 @@ function get_angle_of_incidence(
     solar_azimuth::Real,
 )
 
-    projection = get_projection(
-        surface_tilt,
-        surface_azimuth,
-        solar_zenith,
-        solar_azimuth,
-    )
+    projection = get_projection(surface_tilt, surface_azimuth, solar_zenith, solar_azimuth)
 
     angle_of_incidence = acosd(projection)
 
@@ -378,8 +356,7 @@ function get_angle_of_incidence(
             _value_at(surface_azimuth, ii),
             solar_zenith[ii],
             solar_azimuth[ii],
-        )
-        for ii in eachindex(solar_zenith)
+        ) for ii in eachindex(solar_zenith)
     ]
 end
 
@@ -419,10 +396,7 @@ function get_poa_direct(
         ),
     )
 
-    return [
-        get_poa_direct(dni[ii], angle_of_incidence[ii])
-        for ii in eachindex(dni)
-    ]
+    return [get_poa_direct(dni[ii], angle_of_incidence[ii]) for ii in eachindex(dni)]
 end
 
 """
@@ -551,11 +525,7 @@ function get_total_irradiance(
         solar_position.azimuth,
     )
 
-    poa_ground_diffuse = get_poa_ground_diffuse(
-        weather_data.ghi,
-        albedo,
-        surface_tilt,
-    )
+    poa_ground_diffuse = get_poa_ground_diffuse(weather_data.ghi, albedo, surface_tilt)
 
     poa_diffuse = poa_sky_diffuse + poa_ground_diffuse
     poa_direct = get_poa_direct(weather_data.dni, angle_of_incidence)

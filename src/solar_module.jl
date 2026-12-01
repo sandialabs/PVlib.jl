@@ -188,16 +188,16 @@ true
 ```
 """
 function read_solar_module(
-    module_name::AbstractString="Canadian Solar CS5P-220M [ 2009]",
-    module_filename::AbstractString="sam-library-sandia-modules-2015-6-30.csv",
-    directory::AbstractString=joinpath(@__DIR__, "..", "data"),
-    header_rows::Integer=1,
-    skip_rows::Integer=4,
-    T::Type=Float64,
+    module_name::AbstractString = "Canadian Solar CS5P-220M [ 2009]",
+    module_filename::AbstractString = "sam-library-sandia-modules-2015-6-30.csv",
+    directory::AbstractString = joinpath(@__DIR__, "..", "data"),
+    header_rows::Integer = 1,
+    skip_rows::Integer = 4,
+    T::Type = Float64,
 )
 
     path = joinpath(directory, module_filename)
-    file = File(path; header=header_rows, skipto=skip_rows)
+    file = File(path; header = header_rows, skipto = skip_rows)
 
     for r in file
         String(r[Symbol("Name")]) == module_name || continue
@@ -413,17 +413,13 @@ function sapm_effective_irradiance(
         solar_position.azimuth,
     )
 
-    spectral_loss = _get_spectral_loss(
-        pv_module,
-        solar_position.apparent_zenith,
-        altitude,
-    )
+    spectral_loss = _get_spectral_loss(pv_module, solar_position.apparent_zenith, altitude)
 
     iam = _incidence_angle_modifier(pv_module, aoi)
 
     eff =
         spectral_loss *
-            (total_irradiance.poa_direct * iam + pv_module.fd * total_irradiance.poa_diffuse)
+        (total_irradiance.poa_direct * iam + pv_module.fd * total_irradiance.poa_diffuse)
 
     return EffectiveIrradiance(total_irradiance.time, eff)
 end
@@ -512,10 +508,10 @@ function sapm_dc_components(
     pv_module::SolarModule,
     effective_irradiance::EffectiveIrradiance,
     cell_temperature::CellTemperature,
-    temperature_ref::Real=25.0,
-    irradiance_ref::Real=1000.0,
-    q::Real=1.602176634e-19,
-    kb::Real=1.380649e-23,
+    temperature_ref::Real = 25.0,
+    irradiance_ref::Real = 1000.0,
+    q::Real = 1.602176634e-19,
+    kb::Real = 1.380649e-23,
 )
 
     effective_irradiance.time == cell_temperature.time || throw(
@@ -539,24 +535,24 @@ function sapm_dc_components(
 
     i_sc =
         pv_module.isco *
-            Ee *
-            (1 + pv_module.aisc * (cell_temperature.cell_temperature - temperature_ref))
+        Ee *
+        (1 + pv_module.aisc * (cell_temperature.cell_temperature - temperature_ref))
     i_mp =
         pv_module.impo *
-            (pv_module.c0 * Ee + pv_module.c1 * Ee^2) *
-            (1 + pv_module.aimp * (cell_temperature.cell_temperature - temperature_ref))
+        (pv_module.c0 * Ee + pv_module.c1 * Ee^2) *
+        (1 + pv_module.aimp * (cell_temperature.cell_temperature - temperature_ref))
 
     v_oc = pv_smooth_max(
         pv_module.voco +
-            Ns * delta * logEe +
-            Bvoco * (cell_temperature.cell_temperature - temperature_ref),
+        Ns * delta * logEe +
+        Bvoco * (cell_temperature.cell_temperature - temperature_ref),
         zero(Ee),
     )
     v_mp = pv_smooth_max(
         pv_module.vmpo +
-            pv_module.c2 * Ns * delta * logEe +
-            pv_module.c3 * Ns * (delta * logEe)^2 +
-            Bvmpo * (cell_temperature.cell_temperature - temperature_ref),
+        pv_module.c2 * Ns * delta * logEe +
+        pv_module.c3 * Ns * (delta * logEe)^2 +
+        Bvmpo * (cell_temperature.cell_temperature - temperature_ref),
         zero(Ee),
     )
 
@@ -566,22 +562,22 @@ function sapm_dc_components(
     i_x =
         (
             pv_module.ixo === missing ||
-                pv_module.c4 === missing ||
-                pv_module.c5 === missing
+            pv_module.c4 === missing ||
+            pv_module.c5 === missing
         ) ? nothing :
         pv_module.ixo *
-            (pv_module.c4 * Ee + pv_module.c5 * Ee^2) *
-            (1 + pv_module.aisc * (cell_temperature.cell_temperature - temperature_ref))
+        (pv_module.c4 * Ee + pv_module.c5 * Ee^2) *
+        (1 + pv_module.aisc * (cell_temperature.cell_temperature - temperature_ref))
 
     i_xx =
         (
             pv_module.ixxo === missing ||
-                pv_module.c6 === missing ||
-                pv_module.c7 === missing
+            pv_module.c6 === missing ||
+            pv_module.c7 === missing
         ) ? nothing :
         pv_module.ixxo *
-            (pv_module.c6 * Ee + pv_module.c7 * Ee^2) *
-            (1 + pv_module.aimp * (cell_temperature.cell_temperature - temperature_ref))
+        (pv_module.c6 * Ee + pv_module.c7 * Ee^2) *
+        (1 + pv_module.aimp * (cell_temperature.cell_temperature - temperature_ref))
 
     return DCComponents(effective_irradiance.time, i_sc, i_mp, v_oc, v_mp, p_mp, i_x, i_xx)
 end
@@ -590,10 +586,10 @@ function sapm_dc_components(
     pv_module::SolarModule,
     effective_irradiance::AbstractVector{<:EffectiveIrradiance},
     cell_temperature::AbstractVector{<:CellTemperature},
-    temperature_ref::Real=25.0,
-    irradiance_ref::Real=1000.0,
-    q::Real=1.602176634e-19,
-    kb::Real=1.380649e-23,
+    temperature_ref::Real = 25.0,
+    irradiance_ref::Real = 1000.0,
+    q::Real = 1.602176634e-19,
+    kb::Real = 1.380649e-23,
 )
 
     n = length(effective_irradiance)
@@ -691,7 +687,10 @@ function Base.show(io::IO, ::MIME"text/plain", ei::EffectiveIrradiance)
 end
 
 # EffectiveIrradiance vector pretty printer (shared implementation)
-function _show_effective_irradiance_vec_pretty(io::IO, v::AbstractVector{<:EffectiveIrradiance})
+function _show_effective_irradiance_vec_pretty(
+    io::IO,
+    v::AbstractVector{<:EffectiveIrradiance},
+)
     header = ["time", "effective_irradiance"]
     _show_table(
         io,

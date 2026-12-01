@@ -56,11 +56,11 @@ struct SolarPosition{T}
 
         # Example sanity checks (edit/remove as appropriate)
         @assert isfinite(apz) &&
-            isfinite(z) &&
-            isfinite(ape) &&
-            isfinite(e) &&
-            isfinite(az) &&
-            isfinite(eot) "Non-finite solar position value."
+                isfinite(z) &&
+                isfinite(ape) &&
+                isfinite(e) &&
+                isfinite(az) &&
+                isfinite(eot) "Non-finite solar position value."
         # optional: enforce typical angle ranges if you want:
         # @assert 0 ≤ z ≤ 180 "zenith out of range"
 
@@ -91,17 +91,14 @@ function _solarposition_algorithm(
         pressure = pressure_scale * Float64(weather_data.pressure)
         temperature = Float64(weather_data.temp_air)
 
-        kwargs = (
-            pressure=pressure,
-            temperature=temperature,
-        )
+        kwargs = (pressure = pressure, temperature = temperature)
 
         if delta_t !== nothing
-            kwargs = merge(kwargs, (delta_t=Float64(delta_t),))
+            kwargs = merge(kwargs, (delta_t = Float64(delta_t),))
         end
 
         if atmos_refract !== nothing
-            kwargs = merge(kwargs, (atmos_refract=Float64(atmos_refract),))
+            kwargs = merge(kwargs, (atmos_refract = Float64(atmos_refract),))
         end
 
         return SP.SPA(; kwargs...)
@@ -111,7 +108,7 @@ function _solarposition_algorithm(
             throw(
                 ArgumentError(
                     "`delta_t` and `atmos_refract` are only applied when `algorithm = :SPA`. " *
-                        "When passing an algorithm function, include those settings inside the function.",
+                    "When passing an algorithm function, include those settings inside the function.",
                 ),
             )
         end
@@ -123,8 +120,8 @@ function _solarposition_algorithm(
             throw(
                 ArgumentError(
                     "`delta_t` and `atmos_refract` are only applied when `algorithm = :SPA`. " *
-                        "When passing a SolarPosition.jl algorithm object, configure it directly, e.g. " *
-                        "`algorithm = SP.SPA(delta_t = 67.0, atmos_refract = -0.5667)`.",
+                    "When passing a SolarPosition.jl algorithm object, configure it directly, e.g. " *
+                    "`algorithm = SP.SPA(delta_t = 67.0, atmos_refract = -0.5667)`.",
                 ),
             )
         end
@@ -135,7 +132,7 @@ function _solarposition_algorithm(
         throw(
             ArgumentError(
                 "algorithm must be `:SPA`, a SolarPosition.jl SolarAlgorithm, " *
-                    "or a function mapping `WeatherSample -> SolarAlgorithm`.",
+                "or a function mapping `WeatherSample -> SolarAlgorithm`.",
             ),
         )
     end
@@ -144,19 +141,19 @@ end
 function _get_solar_position(
     obs,
     weather_data::WeatherSample;
-    algorithm=:SPA,
-    delta_t=nothing,
-    atmos_refract=nothing,
-    pressure_scale::Real=1.0,
+    algorithm = :SPA,
+    delta_t = nothing,
+    atmos_refract = nothing,
+    pressure_scale::Real = 1.0,
 )
     time_utc = DateTime(astimezone(weather_data.time, TimeZone("UTC")))
 
     alg = _solarposition_algorithm(
         algorithm,
         weather_data;
-        delta_t=delta_t,
-        atmos_refract=atmos_refract,
-        pressure_scale=pressure_scale,
+        delta_t = delta_t,
+        atmos_refract = atmos_refract,
+        pressure_scale = pressure_scale,
     )
 
     sp = SP.solar_position(obs, time_utc, alg)
@@ -251,20 +248,20 @@ function get_solar_position(
     longitude::Real,
     altitude::Real,
     weather_data::WeatherSample;
-    algorithm=:SPA,
-    delta_t=nothing,
-    atmos_refract=nothing,
-    pressure_scale::Real=1.0,
+    algorithm = :SPA,
+    delta_t = nothing,
+    atmos_refract = nothing,
+    pressure_scale::Real = 1.0,
 )
     obs = SP.Observer(latitude, longitude, altitude)
 
     return _get_solar_position(
         obs,
         weather_data;
-        algorithm=algorithm,
-        delta_t=delta_t,
-        atmos_refract=atmos_refract,
-        pressure_scale=pressure_scale,
+        algorithm = algorithm,
+        delta_t = delta_t,
+        atmos_refract = atmos_refract,
+        pressure_scale = pressure_scale,
     )
 end
 
@@ -273,10 +270,10 @@ function get_solar_position(
     longitude::Real,
     altitude::Real,
     weather_data::AbstractArray{<:WeatherSample};
-    algorithm=:SPA,
-    delta_t=nothing,
-    atmos_refract=nothing,
-    pressure_scale::Real=1.0,
+    algorithm = :SPA,
+    delta_t = nothing,
+    atmos_refract = nothing,
+    pressure_scale::Real = 1.0,
 )
     obs = SP.Observer(latitude, longitude, altitude)
     weather_vec = vec(weather_data)
@@ -285,12 +282,11 @@ function get_solar_position(
         _get_solar_position(
             obs,
             w;
-            algorithm=algorithm,
-            delta_t=delta_t,
-            atmos_refract=atmos_refract,
-            pressure_scale=pressure_scale,
-        )
-        for w in weather_vec
+            algorithm = algorithm,
+            delta_t = delta_t,
+            atmos_refract = atmos_refract,
+            pressure_scale = pressure_scale,
+        ) for w in weather_vec
     ]
 end
 

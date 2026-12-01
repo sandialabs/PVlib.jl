@@ -103,16 +103,16 @@ julia> pv_inverter.pdco
 ```
 """
 function read_solar_inverter(
-    inverter_name::AbstractString="ABB: MICRO-0.25-I-OUTD-US-208 [208V]",
-    inverter_filename::AbstractString="sam-library-cec-inverters-2019-03-05.csv",
-    directory::AbstractString=joinpath(@__DIR__, "..", "data"),
-    header_rows::Integer=1,
-    skip_rows::Integer=4,
-    T::Type=Float64,
+    inverter_name::AbstractString = "ABB: MICRO-0.25-I-OUTD-US-208 [208V]",
+    inverter_filename::AbstractString = "sam-library-cec-inverters-2019-03-05.csv",
+    directory::AbstractString = joinpath(@__DIR__, "..", "data"),
+    header_rows::Integer = 1,
+    skip_rows::Integer = 4,
+    T::Type = Float64,
 )
 
     path = joinpath(directory, inverter_filename)
-    file = File(path; header=header_rows, skipto=skip_rows)
+    file = File(path; header = header_rows, skipto = skip_rows)
 
     for r in file
         String(r[Symbol("Name")]) == inverter_name || continue
@@ -188,7 +188,7 @@ function sandia_ac_power(pv_inverter::SolarInverter, dc_components::DCComponents
 
     ac_model =
         (pv_inverter.paco / (A - B) - C * (A - B)) * (dc_components.p_mp - B) +
-            C * (dc_components.p_mp - B)^2
+        C * (dc_components.p_mp - B)^2
     ac_limited = pv_smooth_min(ac_model, pv_inverter.paco)
     standby = -pv_smooth_abs(pv_inverter.pnt)
     startup_gate = pv_smooth_step(dc_components.p_mp - pv_inverter.pso)

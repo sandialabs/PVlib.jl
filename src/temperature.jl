@@ -116,8 +116,8 @@ true
 function sapm_module_temperature(
     total_irradiance::TotalIrradiance,
     weather_data::WeatherSample;
-    a::Real=-3.47,
-    b::Real=-0.0594,
+    a::Real = -3.47,
+    b::Real = -0.0594,
 )
     total_irradiance.time == weather_data.time || throw(
         ArgumentError(
@@ -127,7 +127,7 @@ function sapm_module_temperature(
 
     module_temperature =
         total_irradiance.poa_global * exp(a + b * weather_data.wind_speed) +
-            weather_data.temp_air
+        weather_data.temp_air
 
     return ModuleTemperature(total_irradiance.time, module_temperature)
 end
@@ -135,8 +135,8 @@ end
 function sapm_module_temperature(
     total_irradiance::AbstractVector{<:TotalIrradiance},
     weather_data::Union{WeatherSample,AbstractVector{<:WeatherSample}};
-    a::Real=-3.47,
-    b::Real=-0.0594,
+    a::Real = -3.47,
+    b::Real = -0.0594,
 )
     n = length(total_irradiance)
 
@@ -146,8 +146,8 @@ function sapm_module_temperature(
         sapm_module_temperature(
             total_irradiance[ii],
             _value_at(weather_data, ii);
-            a=a,
-            b=b,
+            a = a,
+            b = b,
         )
     end
 end
@@ -222,10 +222,10 @@ true
 function sapm_cell_temperature(
     total_irradiance::TotalIrradiance,
     weather_data::WeatherSample;
-    a::Real=-3.47,
-    b::Real=-0.0594,
-    deltaT::Real=3.0,
-    irrad_ref::Real=1000.0,
+    a::Real = -3.47,
+    b::Real = -0.0594,
+    deltaT::Real = 3.0,
+    irrad_ref::Real = 1000.0,
 )
     total_irradiance.time == weather_data.time || throw(
         ArgumentError(
@@ -233,16 +233,12 @@ function sapm_cell_temperature(
         ),
     )
 
-    module_temperature = sapm_module_temperature(
-        total_irradiance,
-        weather_data;
-        a=a,
-        b=b,
-    )
+    module_temperature =
+        sapm_module_temperature(total_irradiance, weather_data; a = a, b = b)
 
     cell_temperature =
         module_temperature.module_temperature +
-            (total_irradiance.poa_global / irrad_ref) * deltaT
+        (total_irradiance.poa_global / irrad_ref) * deltaT
 
     return CellTemperature(total_irradiance.time, cell_temperature)
 end
@@ -250,10 +246,10 @@ end
 function sapm_cell_temperature(
     total_irradiance::AbstractVector{<:TotalIrradiance},
     weather_data::Union{WeatherSample,AbstractVector{<:WeatherSample}};
-    a::Real=-3.47,
-    b::Real=-0.0594,
-    deltaT::Real=3.0,
-    irrad_ref::Real=1000.0,
+    a::Real = -3.47,
+    b::Real = -0.0594,
+    deltaT::Real = 3.0,
+    irrad_ref::Real = 1000.0,
 )
     n = length(total_irradiance)
 
@@ -263,10 +259,10 @@ function sapm_cell_temperature(
         sapm_cell_temperature(
             total_irradiance[ii],
             _value_at(weather_data, ii);
-            a=a,
-            b=b,
-            deltaT=deltaT,
-            irrad_ref=irrad_ref,
+            a = a,
+            b = b,
+            deltaT = deltaT,
+            irrad_ref = irrad_ref,
         )
     end
 end
