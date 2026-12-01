@@ -351,17 +351,34 @@ julia> total_irradiance = [
             )
         ];
 
-julia> weather_data = WeatherSample{Float64}(
-            ZonedDateTime(2023, 1, 1, tz"America/Denver"),
-            1.0, 1.0, 1.0,               # ghi, dni, dhi (unused here)
-            25.0,                        # temp_air (C)
-            1.0,                         # relative_humidity (unused here)
-            20.0,                        # temp_dewpoint (unused here)
-            101325.0,                    # pressure (unused here)
-            1.0,                         # wind_speed (m/s)
-            1.0,                         # wind_direction (unused here)
-            0.1,                         # albedo (unused here)
-        );
+julia> weather_data = [
+           WeatherSample{Float64}(
+               time = ZonedDateTime(2023, 1, 1, tz"America/Denver"),
+               ghi = 1.0,
+               dni = 1.0,
+               dhi = 1.0,
+               temp_air = 25.0,
+               temp_dew = 20.0,
+               relative_humidity = 1.0,
+               pressure = 101325.0,
+               wind_speed = 1.0,
+               wind_direction = 1.0,
+               albedo = 0.1,
+           ),
+           WeatherSample{Float64}(
+               time = ZonedDateTime(2023, 1, 2, tz"America/Denver"),
+               ghi = 1.0,
+               dni = 1.0,
+               dhi = 1.0,
+               temp_air = 25.0,
+               temp_dew = 20.0,
+               relative_humidity = 1.0,
+               pressure = 101325.0,
+               wind_speed = 1.0,
+               wind_direction = 1.0,
+               albedo = 0.1,
+           )
+        ];
 
 julia> cell_temperature = rolling_average_sapm_cell_temperature(total_irradiance, weather_data);
 
@@ -371,7 +388,7 @@ true
 """
 function rolling_average_sapm_cell_temperature(
     total_irradiance::AbstractVector{<:TotalIrradiance},
-    weather_data::WeatherSample;
+    weather_data::Union{WeatherSample,AbstractVector{<:WeatherSample}};
     time_window::Real=5 * 60.0,  # 5 minute rolling average
     a::Real=-3.47,
     b::Real=-0.0594,

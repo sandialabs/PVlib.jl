@@ -411,7 +411,7 @@ julia> weather_data = get_meteorological_data_nsrdb(
             (1, 1),
             false,
         );
-        
+
 julia> isapprox(weather_data[11].ghi, 490.0; atol=1e-6)
 true
 ```
