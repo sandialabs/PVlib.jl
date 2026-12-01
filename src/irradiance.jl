@@ -7,12 +7,13 @@ Typically computed from weather inputs and solar position using
 `get_total_irradiance`.
 
 # Fields:
-* `time`: Timestamp
-* `poa_global`: Total POA irradiance (W/m^2)
-* `poa_direct`: POA direct component (W/m^2)
-* `poa_diffuse`: POA diffuse component (W/m^2)
-* `poa_sky_diffuse`: POA sky diffuse component (W/m^2)
-* `poa_ground_diffuse`: POA ground-reflected diffuse component (W/m^2)
+
+  - `time`: Timestamp
+  - `poa_global`: Total POA irradiance (W/m^2)
+  - `poa_direct`: POA direct component (W/m^2)
+  - `poa_diffuse`: POA diffuse component (W/m^2)
+  - `poa_sky_diffuse`: POA sky diffuse component (W/m^2)
+  - `poa_ground_diffuse`: POA ground-reflected diffuse component (W/m^2)
 """
 struct TotalIrradiance{T}
     time::Any
@@ -80,13 +81,15 @@ the solar vector.
 The returned value is clamped to `[-1, 1]`.
 
 # Arguments:
-* `surface_tilt`: Surface tilt angle (degrees)
-* `surface_azimuth`: Surface azimuth angle (degrees)
-* `solar_zenith`: Solar zenith angle (degrees)
-* `solar_azimuth`: Solar azimuth angle (degrees)
+
+  - `surface_tilt`: Surface tilt angle (degrees)
+  - `surface_azimuth`: Surface azimuth angle (degrees)
+  - `solar_zenith`: Solar zenith angle (degrees)
+  - `solar_azimuth`: Solar azimuth angle (degrees)
 
 # Returns:
-* Scalar projection based on the angle of incidence (unitless)
+
+  - Scalar projection based on the angle of incidence (unitless)
 """
 function get_projection(
     surface_tilt::Real,
@@ -131,16 +134,18 @@ must have the same length. `surface_tilt` and `surface_azimuth` may be either sc
 or vectors of the same length.
 
 # Arguments:
-* `surface_tilt`: Surface tilt angle(s), in degrees.
-* `surface_azimuth`: Surface azimuth angle(s), in degrees.
-* `dhi`: Diffuse horizontal irradiance, in W/m².
-* `dni`: Direct normal irradiance, in W/m².
-* `dni_extra`: Extraterrestrial direct normal irradiance, in W/m².
-* `solar_zenith`: Solar zenith angle(s), in degrees.
-* `solar_azimuth`: Solar azimuth angle(s), in degrees.
+
+  - `surface_tilt`: Surface tilt angle(s), in degrees.
+  - `surface_azimuth`: Surface azimuth angle(s), in degrees.
+  - `dhi`: Diffuse horizontal irradiance, in W/m².
+  - `dni`: Direct normal irradiance, in W/m².
+  - `dni_extra`: Extraterrestrial direct normal irradiance, in W/m².
+  - `solar_zenith`: Solar zenith angle(s), in degrees.
+  - `solar_azimuth`: Solar azimuth angle(s), in degrees.
 
 # Returns:
-* POA sky diffuse irradiance value(s), in W/m².
+
+  - POA sky diffuse irradiance value(s), in W/m².
 """
 function haydavies(
     surface_tilt::Real,
@@ -214,10 +219,12 @@ Compute extraterrestrial direct normal irradiance (DNI) using a day-of-year corr
 to the solar constant.
 
 # Arguments:
-* `time`: Timestamp(s) as `ZonedDateTime`.
+
+  - `time`: Timestamp(s) as `ZonedDateTime`.
 
 # Returns:
-* Extraterrestrial direct normal irradiance value(s), in W/m².
+
+  - Extraterrestrial direct normal irradiance value(s), in W/m².
 """
 function get_extra_radiation(time::ZonedDateTime)
     # Convert to day of year
@@ -263,12 +270,14 @@ For vectorized calls, `ghi` determines the output length. `albedo` and `surface_
 may each be either scalars or vectors matching the length of `ghi`.
 
 # Arguments:
-* `ghi`: Global horizontal irradiance, in W/m².
-* `albedo`: Ground albedo value(s), unitless and typically in `[0, 1]`.
-* `surface_tilt`: Surface tilt angle(s), in degrees.
+
+  - `ghi`: Global horizontal irradiance, in W/m².
+  - `albedo`: Ground albedo value(s), unitless and typically in `[0, 1]`.
+  - `surface_tilt`: Surface tilt angle(s), in degrees.
 
 # Returns:
-* POA ground-reflected diffuse irradiance value(s), in W/m².
+
+  - POA ground-reflected diffuse irradiance value(s), in W/m².
 """
 function get_poa_ground_diffuse(ghi::Real, albedo::Real, surface_tilt::Real)
 
@@ -315,13 +324,15 @@ For vectorized calls, `solar_zenith` and `solar_azimuth` must have the same leng
 `surface_tilt` and `surface_azimuth` may be either scalars or vectors of the same length.
 
 # Arguments:
-* `surface_tilt`: Surface tilt angle(s), in degrees.
-* `surface_azimuth`: Surface azimuth angle(s), in degrees.
-* `solar_zenith`: Solar zenith angle(s), in degrees.
-* `solar_azimuth`: Solar azimuth angle(s), in degrees.
+
+  - `surface_tilt`: Surface tilt angle(s), in degrees.
+  - `surface_azimuth`: Surface azimuth angle(s), in degrees.
+  - `solar_zenith`: Solar zenith angle(s), in degrees.
+  - `solar_azimuth`: Solar azimuth angle(s), in degrees.
 
 # Returns:
-* Angle-of-incidence value(s), in degrees.
+
+  - Angle-of-incidence value(s), in degrees.
 """
 function get_angle_of_incidence(
     surface_tilt::Real,
@@ -371,11 +382,13 @@ The output is floored at `0` to avoid negative irradiance when the sun is behind
 the plane.
 
 # Arguments:
-* `dni`: Direct normal irradiance (W/m^2)
-* `angle_of_incidence`: Angle of incidence (degrees)
+
+  - `dni`: Direct normal irradiance (W/m^2)
+  - `angle_of_incidence`: Angle of incidence (degrees)
 
 # Returns:
-* POA direct irradiance value(s) (W/m^2)
+
+  - POA direct irradiance value(s) (W/m^2)
 """
 function get_poa_direct(dni::Real, angle_of_incidence::Real)
     poa_direct = dni * cosd(angle_of_incidence)
@@ -442,19 +455,21 @@ Returns a `TotalIrradiance` or vector of `TotalIrradiance` with fields:
 and `poa_ground_diffuse`.
 
 # Arguments:
-* `surface_tilt`: Surface tilt angle(s), in degrees.
-* `surface_azimuth`: Surface azimuth angle(s), in degrees.
-* `weather_data`: Weather input(s) containing at least `time`, `ghi`, `dhi`, and `dni`.
-* `solar_position`: Solar position input(s) containing at least `apparent_zenith` and `azimuth`.
-* `albedo`: Ground albedo value(s), unitless.
-* `time`: Optional explicit timestamp for the returned `TotalIrradiance`. If omitted, `weather_data.time` is used.
-* `sim_time`: Simulation time offsets in seconds from `weather_data.time`. Used when a single `WeatherSample` and `SolarPosition` are reused across multiple simulated times.
+
+  - `surface_tilt`: Surface tilt angle(s), in degrees.
+  - `surface_azimuth`: Surface azimuth angle(s), in degrees.
+  - `weather_data`: Weather input(s) containing at least `time`, `ghi`, `dhi`, and `dni`.
+  - `solar_position`: Solar position input(s) containing at least `apparent_zenith` and `azimuth`.
+  - `albedo`: Ground albedo value(s), unitless.
+  - `time`: Optional explicit timestamp for the returned `TotalIrradiance`. If omitted, `weather_data.time` is used.
+  - `sim_time`: Simulation time offsets in seconds from `weather_data.time`. Used when a single `WeatherSample` and `SolarPosition` are reused across multiple simulated times.
 
 For vectorized calls, `surface_tilt`, `surface_azimuth`, and `albedo` may each be
 either scalar or vectors matching the length of `weather_data` or `sim_time`.
 
 # Returns:
-* Total POA irradiance components, in W/m².
+
+  - Total POA irradiance components, in W/m².
 
 ```jldoctest
 julia> using TimeZones
@@ -485,7 +500,8 @@ julia> solar_pos = SolarPosition(
 
 julia> out = get_total_irradiance(30.0, 180.0, weather_data, solar_pos, 0.2);
 
-julia> fieldnames(typeof(out)) == (:time,:poa_global,:poa_direct,:poa_diffuse,:poa_sky_diffuse,:poa_ground_diffuse)
+julia> fieldnames(typeof(out)) ==
+       (:time, :poa_global, :poa_direct, :poa_diffuse, :poa_sky_diffuse, :poa_ground_diffuse)
 true
 
 julia> out.poa_global ≈ out.poa_direct + out.poa_diffuse
@@ -494,7 +510,7 @@ true
 julia> out.poa_diffuse ≈ out.poa_sky_diffuse + out.poa_ground_diffuse
 true
 
-julia> isapprox(out.poa_global, 962.9920322637975; atol=1e-6)
+julia> isapprox(out.poa_global, 962.9920322637975; atol = 1e-6)
 true
 ```
 """

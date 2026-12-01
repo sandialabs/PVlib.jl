@@ -7,25 +7,26 @@ These parameters are typically loaded from the SAM/Sandia module library CSV via
 `read_solar_module`.
 
 # Fields:
-* `name`: Module name
-* `vintage`: Module vintage/year string
-* `area`: Module area (m^2)
-* `material`: Cell material description
-* `cells_in_series`: Number of cells in series
-* `parallel_strings`: Number of parallel strings
-* `isco`, `voco`, `impo`, `vmpo`: Reference current/voltage points (A, V)
-* `aisc`, `aimp`: Temperature coefficients for current
-* `c0`, `c1`, `c2`, `c3`: SAPM empirical coefficients
-* `bvoco`, `mbvoc`, `bvmpo`, `mbvmp`: Temperature/irradiance voltage coefficients
-* `n`: Diode factor used in SAPM voltage terms
-* `a0`–`a4`: Spectral-loss polynomial coefficients
-* `b0`–`b5`: Incidence-angle modifier (IAM) polynomial coefficients
-* `dtc`: Cell temperature difference parameter (SAPM)
-* `fd`: Fraction of diffuse irradiance used by SAPM (unitless)
-* `a`, `b`: SAPM temperature model coefficients (when applicable)
-* `c4`, `c5`, `c6`, `c7`: Coefficients for optional `i_x` and `i_xx` terms
-* `ixo`, `ixxo`: Reference values for optional `i_x` and `i_xx` terms
-* `notes`: Freeform notes from the library
+
+  - `name`: Module name
+  - `vintage`: Module vintage/year string
+  - `area`: Module area (m^2)
+  - `material`: Cell material description
+  - `cells_in_series`: Number of cells in series
+  - `parallel_strings`: Number of parallel strings
+  - `isco`, `voco`, `impo`, `vmpo`: Reference current/voltage points (A, V)
+  - `aisc`, `aimp`: Temperature coefficients for current
+  - `c0`, `c1`, `c2`, `c3`: SAPM empirical coefficients
+  - `bvoco`, `mbvoc`, `bvmpo`, `mbvmp`: Temperature/irradiance voltage coefficients
+  - `n`: Diode factor used in SAPM voltage terms
+  - `a0`–`a4`: Spectral-loss polynomial coefficients
+  - `b0`–`b5`: Incidence-angle modifier (IAM) polynomial coefficients
+  - `dtc`: Cell temperature difference parameter (SAPM)
+  - `fd`: Fraction of diffuse irradiance used by SAPM (unitless)
+  - `a`, `b`: SAPM temperature model coefficients (when applicable)
+  - `c4`, `c5`, `c6`, `c7`: Coefficients for optional `i_x` and `i_xx` terms
+  - `ixo`, `ixxo`: Reference values for optional `i_x` and `i_xx` terms
+  - `notes`: Freeform notes from the library
 """
 struct SolarModule{T}
     name::String
@@ -82,8 +83,9 @@ Typically computed from POA irradiance components, module parameters, and solar
 position using `sapm_effective_irradiance`.
 
 # Fields:
-* `time`: Timestamp
-* `effective_irradiance`: Effective irradiance (SAPM scaling), typically in W/m^2
+
+  - `time`: Timestamp
+  - `effective_irradiance`: Effective irradiance (SAPM scaling), typically in W/m^2
 """
 struct EffectiveIrradiance{T}
     time::Any
@@ -108,14 +110,15 @@ SAPM DC operating point summary for a single timestamp.
 Typically computed using `sapm_dc_components`.
 
 # Fields:
-* `time`: Timestamp
-* `i_sc`: Short-circuit current (A)
-* `i_mp`: Current at maximum power (A)
-* `v_oc`: Open-circuit voltage (V)
-* `v_mp`: Voltage at maximum power (V)
-* `p_mp`: Power at maximum power (W)
-* `i_x`: Optional current at (V = 0.5 V_{oc}) (A) (may be `nothing`)
-* `i_xx`: Optional current at (V = 0.5(V_{oc} + V_{mp})) (A) (may be `nothing`)
+
+  - `time`: Timestamp
+  - `i_sc`: Short-circuit current (A)
+  - `i_mp`: Current at maximum power (A)
+  - `v_oc`: Open-circuit voltage (V)
+  - `v_mp`: Voltage at maximum power (V)
+  - `p_mp`: Power at maximum power (W)
+  - `i_x`: Optional current at (V = 0.5 V_{oc}) (A) (may be `nothing`)
+  - `i_xx`: Optional current at (V = 0.5(V_{oc} + V_{mp})) (A) (may be `nothing`)
 """
 struct DCComponents{T}
     time::Any
@@ -165,25 +168,71 @@ Load module parameters from a SAM/Sandia module library CSV and return the entry
 matching `module_name`.
 
 # Arguments:
-* `module_name`: Name of the module in the local CSV file (matched against the `Name` column)
-* `module_filename`: CSV filename
-* `directory`: Directory containing the CSV `module_filename`
-* `header_rows`: Number of header rows in the CSV file
-* `skip_rows`: Number of rows to skip at the beginning of the CSV file
-* `T::Type`: Numeric type for stored module parameters
+
+  - `module_name`: Name of the module in the local CSV file (matched against the `Name` column)
+  - `module_filename`: CSV filename
+  - `directory`: Directory containing the CSV `module_filename`
+  - `header_rows`: Number of header rows in the CSV file
+  - `skip_rows`: Number of rows to skip at the beginning of the CSV file
+  - `T::Type`: Numeric type for stored module parameters
 
 # Returns:
-* `SolarModule{T}`: Solar module parameters
+
+  - `SolarModule{T}`: Solar module parameters
 
 ```jldoctest
 julia> pv_module = read_solar_module("Canadian Solar CS5P-220M [ 2009]");
 
-julia> cols = [:name,:vintage,:area,:material,:cells_in_series,:parallel_strings,:isco,:voco,:impo,:vmpo,:aisc,:aimp,:c0,:c1,:bvoco,:mbvoc,:bvmpo,:mbvmp,:n,:c2,:c3,:a0,:a1,:a2,:a3,:a4,:b0,:b1,:b2,:b3,:b4,:b5,:dtc,:fd,:a,:b,:c4,:c5,:ixo,:ixxo,:c6,:c7,:notes];
+julia> cols = [
+           :name,
+           :vintage,
+           :area,
+           :material,
+           :cells_in_series,
+           :parallel_strings,
+           :isco,
+           :voco,
+           :impo,
+           :vmpo,
+           :aisc,
+           :aimp,
+           :c0,
+           :c1,
+           :bvoco,
+           :mbvoc,
+           :bvmpo,
+           :mbvmp,
+           :n,
+           :c2,
+           :c3,
+           :a0,
+           :a1,
+           :a2,
+           :a3,
+           :a4,
+           :b0,
+           :b1,
+           :b2,
+           :b3,
+           :b4,
+           :b5,
+           :dtc,
+           :fd,
+           :a,
+           :b,
+           :c4,
+           :c5,
+           :ixo,
+           :ixxo,
+           :c6,
+           :c7,
+           :notes,
+       ];
 
 julia> fieldnames(typeof(pv_module)) == Tuple(cols)
 true
 
-julia> isapprox(pv_module.isco, 5.09115; atol=1e-6)
+julia> isapprox(pv_module.isco, 5.09115; atol = 1e-6)
 true
 ```
 """
@@ -350,15 +399,17 @@ For vectorized calls, `total_irradiance` determines the output length.
 or vectors matching the length of `total_irradiance`.
 
 # Arguments:
-* `total_irradiance`: POA irradiance component(s), including `poa_direct` and `poa_diffuse`.
-* `pv_module`: Sandia module parameters, including `a0:a4`, `b0:b5`, and `fd`.
-* `solar_position`: Solar position input(s) containing at least `apparent_zenith` and `azimuth`.
-* `surface_tilt`: Surface tilt angle(s), in degrees.
-* `surface_azimuth`: Surface azimuth angle(s), in degrees.
-* `altitude`: Site altitude, in meters.
+
+  - `total_irradiance`: POA irradiance component(s), including `poa_direct` and `poa_diffuse`.
+  - `pv_module`: Sandia module parameters, including `a0:a4`, `b0:b5`, and `fd`.
+  - `solar_position`: Solar position input(s) containing at least `apparent_zenith` and `azimuth`.
+  - `surface_tilt`: Surface tilt angle(s), in degrees.
+  - `surface_azimuth`: Surface azimuth angle(s), in degrees.
+  - `altitude`: Site altitude, in meters.
 
 # Returns:
-* Effective irradiance value(s), in W/m²-equivalent scaling consistent with the SAPM formulation.
+
+  - Effective irradiance value(s), in W/m²-equivalent scaling consistent with the SAPM formulation.
 
 ```jldoctest
 julia> using TimeZones
@@ -384,16 +435,10 @@ julia> solar_pos = SolarPosition(
 
 julia> pv_module = read_solar_module("Canadian Solar CS5P-220M [ 2009]");
 
-julia> effective_irradiance = sapm_effective_irradiance(
-           total_irradiance,
-           pv_module,
-           solar_pos,
-           30.0,
-           180.0,
-           1600.0,
-       );
+julia> effective_irradiance =
+           sapm_effective_irradiance(total_irradiance, pv_module, solar_pos, 30.0, 180.0, 1600.0);
 
-julia> isapprox(effective_irradiance.effective_irradiance, 586.1025479220853; atol=1e-6)
+julia> isapprox(effective_irradiance.effective_irradiance, 586.1025479220853; atol = 1e-6)
 true
 ```
 """
@@ -475,15 +520,17 @@ end
 Compute IV curve summary points using the Sandia Array Performance Model (SAPM).
 
 # Arguments:
-* `pv_module`: Sandia module parameters
-* `effective_irradiance`: Effective irradiance (typically from `sapm_effective_irradiance`)
-* `cell_temperature`: Cell temperature (°C)
-* `temperature_ref`: Reference cell temperature (°C)
-* `irradiance_ref`: Reference irradiance (W/m^2)
-* `q`: Elementary charge (C)
-* `kb`: Boltzmann constant (J/K)
+
+  - `pv_module`: Sandia module parameters
+  - `effective_irradiance`: Effective irradiance (typically from `sapm_effective_irradiance`)
+  - `cell_temperature`: Cell temperature (°C)
+  - `temperature_ref`: Reference cell temperature (°C)
+  - `irradiance_ref`: Reference irradiance (W/m^2)
+  - `q`: Elementary charge (C)
+  - `kb`: Boltzmann constant (J/K)
 
 # Returns:
+
 DC power components of the PV module in the given irradiance conditions
 
 ```jldoctest
@@ -491,13 +538,14 @@ julia> using TimeZones
 
 julia> pv_module = read_solar_module("Canadian Solar CS5P-220M [ 2009]");
 
-julia> effective_irradiance = EffectiveIrradiance(ZonedDateTime(2023, 1, 1, tz"America/Denver"), 800);  # effective irradiance (W/m^2)
+julia> effective_irradiance =
+           EffectiveIrradiance(ZonedDateTime(2023, 1, 1, tz"America/Denver"), 800);  # effective irradiance (W/m^2)
 
 julia> cell_temp = CellTemperature(ZonedDateTime(2023, 1, 1, tz"America/Denver"), 25);   # cell temperature (C)
 
 julia> dc_components = sapm_dc_components(pv_module, effective_irradiance, cell_temp);
 
-julia> fieldnames(typeof(dc_components)) == (:time,:i_sc,:i_mp,:v_oc,:v_mp,:p_mp,:i_x,:i_xx)
+julia> fieldnames(typeof(dc_components)) == (:time, :i_sc, :i_mp, :v_oc, :v_mp, :p_mp, :i_x, :i_xx)
 true
 
 julia> dc_components.i_sc

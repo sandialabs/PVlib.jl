@@ -7,20 +7,21 @@ These parameters are typically loaded from the CEC/SAM inverter library CSV via
 `read_solar_inverter`.
 
 # Fields:
-* `name`: Inverter name
-* `vac`: Nominal AC voltage (V)
-* `pso`: Self-consumption / startup power (W)
-* `paco`: Rated AC output power (W)
-* `pdco`: Rated DC input power (W)
-* `vdco`: DC voltage at rated power (V)
-* `c0`, `c1`, `c2`, `c3`: Sandia inverter model coefficients
-* `pnt`: Night tare / standby power (W)
-* `vdcmax`: Maximum DC voltage (V)
-* `idcmax`: Maximum DC current (A)
-* `mppt_low`: MPPT minimum voltage (V)
-* `mppt_high`: MPPT maximum voltage (V)
-* `cec_date`: CEC library date string
-* `cec_type`: CEC type string
+
+  - `name`: Inverter name
+  - `vac`: Nominal AC voltage (V)
+  - `pso`: Self-consumption / startup power (W)
+  - `paco`: Rated AC output power (W)
+  - `pdco`: Rated DC input power (W)
+  - `vdco`: DC voltage at rated power (V)
+  - `c0`, `c1`, `c2`, `c3`: Sandia inverter model coefficients
+  - `pnt`: Night tare / standby power (W)
+  - `vdcmax`: Maximum DC voltage (V)
+  - `idcmax`: Maximum DC current (A)
+  - `mppt_low`: MPPT minimum voltage (V)
+  - `mppt_high`: MPPT maximum voltage (V)
+  - `cec_date`: CEC library date string
+  - `cec_type`: CEC type string
 """
 struct SolarInverter{T}
     name::String
@@ -49,8 +50,9 @@ Typically computed from DC operating point(s) and an inverter model using
 `sandia_ac_power`.
 
 # Fields:
-* `time`: Timestamp
-* `ac_power`: AC power output (W)
+
+  - `time`: Timestamp
+  - `ac_power`: AC power output (W)
 """
 struct ACPower{T}
     time::Any
@@ -80,20 +82,40 @@ Load inverter parameters from a CEC/SAM inverter library CSV and
 return the entry matching `inverter_name`.
 
 # Arguments:
-* `inverter_name`: Name of the inverter in the local CSV file
-* `inverter_filename`: CSV filename
-* `directory`: Directory containing the CSV `inverter_filename`
-* `header_rows::Integer`: Number of header rows in the CSV file
-* `skip_rows::Integer`: Number of rows to skip at the beginning of the CSV file
-* `T::Type`: Numeric type for stored inverter parameters
+
+  - `inverter_name`: Name of the inverter in the local CSV file
+  - `inverter_filename`: CSV filename
+  - `directory`: Directory containing the CSV `inverter_filename`
+  - `header_rows::Integer`: Number of header rows in the CSV file
+  - `skip_rows::Integer`: Number of rows to skip at the beginning of the CSV file
+  - `T::Type`: Numeric type for stored inverter parameters
 
 # Returns:
-* `SolarInverter{T}`: Solar inverter parameters
+
+  - `SolarInverter{T}`: Solar inverter parameters
 
 ```jldoctest
 julia> pv_inverter = read_solar_inverter("ABB: MICRO-0.25-I-OUTD-US-208 [208V]");
 
-julia> cols = [:name,:vac,:pso,:paco,:pdco,:vdco,:c0,:c1,:c2,:c3,:pnt,:vdcmax,:idcmax,:mppt_low,:mppt_high,:cec_date,:cec_type];
+julia> cols = [
+           :name,
+           :vac,
+           :pso,
+           :paco,
+           :pdco,
+           :vdco,
+           :c0,
+           :c1,
+           :c2,
+           :c3,
+           :pnt,
+           :vdcmax,
+           :idcmax,
+           :mppt_low,
+           :mppt_high,
+           :cec_date,
+           :cec_type,
+       ];
 
 julia> fieldnames(typeof(pv_inverter)) == Tuple(cols)
 true
@@ -151,12 +173,14 @@ Compute the AC power from DC operating point(s) using the Sandia
 inverter model.
 
 # Arguments:
-* `inverter::SolarInverter`: Inverter properties
-* `dc_power::DCComponents` or `AbstractVector{<:DCComponents}`: DC operating point(s)
-  for a photovoltaic system over time
+
+  - `inverter::SolarInverter`: Inverter properties
+  - `dc_power::DCComponents` or `AbstractVector{<:DCComponents}`: DC operating point(s)
+    for a photovoltaic system over time
 
 # Returns:
-* `ac_power::ACPower` or `Vector{<:ACPower}`: AC power over time (W)
+
+  - `ac_power::ACPower` or `Vector{<:ACPower}`: AC power over time (W)
 
 ```jldoctest
 julia> using TimeZones
@@ -176,7 +200,7 @@ julia> pv_inverter = read_solar_inverter("ABB: MICRO-0.25-I-OUTD-US-208 [208V]")
 
 julia> ac_power = sandia_ac_power(pv_inverter, dc_power);
 
-julia> isapprox(ac_power.ac_power, 17.615580191975287; atol=1e-6)
+julia> isapprox(ac_power.ac_power, 17.615580191975287; atol = 1e-6)
 true
 ```
 """

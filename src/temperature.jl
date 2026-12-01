@@ -7,8 +7,9 @@ Typically computed from POA irradiance and weather inputs using
 `sapm_module_temperature`.
 
 # Fields:
-* `time`: Timestamp
-* `module_temperature`: Module temperature (°C)
+
+  - `time`: Timestamp
+  - `module_temperature`: Module temperature (°C)
 """
 struct ModuleTemperature{T}
     time::Any
@@ -34,8 +35,9 @@ Typically computed from module temperature and POA irradiance using
 `sapm_cell_temperature`.
 
 # Fields:
-* `time`: Timestamp
-* `cell_temperature`: Cell temperature (°C)
+
+  - `time`: Timestamp
+  - `cell_temperature`: Cell temperature (°C)
 """
 struct CellTemperature{T}
     time::Any
@@ -74,12 +76,14 @@ may be either a single `WeatherSample` reused for all entries or a vector matchi
 length of `total_irradiance`.
 
 # Arguments:
-* `total_irradiance`: POA irradiance input(s) containing at least `poa_global`, in W/m².
-* `weather_data`: Weather input(s) containing at least `wind_speed`, in m/s, and `temp_air`, in °C.
-* `a`, `b`: Empirical coefficients for the SAPM module temperature model.
+
+  - `total_irradiance`: POA irradiance input(s) containing at least `poa_global`, in W/m².
+  - `weather_data`: Weather input(s) containing at least `wind_speed`, in m/s, and `temp_air`, in °C.
+  - `a`, `b`: Empirical coefficients for the SAPM module temperature model.
 
 # Returns:
-* Module back-surface temperature(s), in °C, as `ModuleTemperature` or `Vector{<:ModuleTemperature}`.
+
+  - Module back-surface temperature(s), in °C, as `ModuleTemperature` or `Vector{<:ModuleTemperature}`.
 
 ```jldoctest
 julia> using TimeZones
@@ -109,7 +113,7 @@ julia> weather_data = WeatherSample{Float64}(
 
 julia> module_temp = sapm_module_temperature(total_irradiance, weather_data);
 
-julia> isapprox(module_temp.module_temperature, 54.322504092500964; atol=1e-6)
+julia> isapprox(module_temp.module_temperature, 54.322504092500964; atol = 1e-6)
 true
 ```
 """
@@ -178,14 +182,16 @@ may be either a single `WeatherSample` reused for all entries or a vector matchi
 length of `total_irradiance`.
 
 # Arguments:
-* `total_irradiance`: POA irradiance input(s) containing at least `poa_global`, in W/m².
-* `weather_data`: Weather input(s) containing at least `wind_speed`, in m/s, and `temp_air`, in °C.
-* `a`, `b`: Empirical coefficients for the SAPM module temperature model.
-* `deltaT`: Cell-to-module temperature difference at reference irradiance, in °C.
-* `irrad_ref`: Reference irradiance used for scaling `deltaT`, in W/m².
+
+  - `total_irradiance`: POA irradiance input(s) containing at least `poa_global`, in W/m².
+  - `weather_data`: Weather input(s) containing at least `wind_speed`, in m/s, and `temp_air`, in °C.
+  - `a`, `b`: Empirical coefficients for the SAPM module temperature model.
+  - `deltaT`: Cell-to-module temperature difference at reference irradiance, in °C.
+  - `irrad_ref`: Reference irradiance used for scaling `deltaT`, in W/m².
 
 # Returns:
-* Cell temperature(s), in °C, as `CellTemperature` or `Vector{<:CellTemperature}`.
+
+  - Cell temperature(s), in °C, as `CellTemperature` or `Vector{<:CellTemperature}`.
 
 ```jldoctest
 julia> using TimeZones
@@ -215,7 +221,7 @@ julia> weather_data = WeatherSample{Float64}(
 
 julia> cell_temp = sapm_cell_temperature(total_irradiance, weather_data);
 
-julia> isapprox(cell_temp.cell_temperature, 57.322504092500964; atol=1e-6)
+julia> isapprox(cell_temp.cell_temperature, 57.322504092500964; atol = 1e-6)
 true
 ```
 """

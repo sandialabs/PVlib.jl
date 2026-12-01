@@ -39,24 +39,26 @@ normal, and azimuth is computed from the horizontal components.
 Azimuth is returned in degrees, clockwise from North (ENU), mapped to ([0, 360]).
 
 # Arguments:
-* `motion`: Array with roll, pitch, yaw in columns 4–6 (radians), interpreted in ZYX Euler order
-* `install_tilt_deg`: Initial panel tilt angle relative to the body frame (degrees)
-* `install_azimuth_deg`: Initial panel azimuth angle relative to the body frame (degrees)
-* `yaw_offset_deg`: Initial yaw offset added to the yaw channel (degrees)
+
+  - `motion`: Array with roll, pitch, yaw in columns 4–6 (radians), interpreted in ZYX Euler order
+  - `install_tilt_deg`: Initial panel tilt angle relative to the body frame (degrees)
+  - `install_azimuth_deg`: Initial panel azimuth angle relative to the body frame (degrees)
+  - `yaw_offset_deg`: Initial yaw offset added to the yaw channel (degrees)
 
 # Returns:
-* `tilt`: Vector of panel tilt angles (degrees), in ([0, 180])
-* `azimuth`: Vector of panel azimuth angles (degrees), in ([0, 360)), clockwise from North (ENU)
+
+  - `tilt`: Vector of panel tilt angles (degrees), in ([0, 180])
+  - `azimuth`: Vector of panel azimuth angles (degrees), in ([0, 360)), clockwise from North (ENU)
 
 ```jldoctest
 julia> motion = 0.2*ones(1, 6);
 
 julia> tilt, azimuth = panel_tilt_azimuth(motion);
 
-julia> isapprox(tilt[1], 16.15129532916803; atol=1e-6)
+julia> isapprox(tilt[1], 16.15129532916803; atol = 1e-6)
 true
 
-julia> isapprox(azimuth[1], 124.11762388541732; atol=1e-6)
+julia> isapprox(azimuth[1], 124.11762388541732; atol = 1e-6)
 true
 ```
 """
@@ -199,27 +201,30 @@ solar zenith angle, and day of year. Atmospheric transparency is estimated as th
 of downward shortwave irradiance at the surface to top-of-atmosphere horizontal irradiance.
 
 # Arguments:
-* `global_horizontal_irradiance`: Global horizontal irradiance, (Q_d), in W/m^2
-* `solar_zenith_angle`: Solar zenith angle in degrees
-* `day_of_year`: Day of year
-* `weather_data`: Weather input(s) containing at least `ghi` (W/m^2) and `time`
-* `solar_position`: Solar position input(s) containing at least `zenith` (degrees)
+
+  - `global_horizontal_irradiance`: Global horizontal irradiance, (Q_d), in W/m^2
+  - `solar_zenith_angle`: Solar zenith angle in degrees
+  - `day_of_year`: Day of year
+  - `weather_data`: Weather input(s) containing at least `ghi` (W/m^2) and `time`
+  - `solar_position`: Solar position input(s) containing at least `zenith` (degrees)
 
 # Returns:
-* Ocean surface albedo(s), bounded smoothly to ([0,1])
+
+  - Ocean surface albedo(s), bounded smoothly to ([0,1])
 
 ```jldoctest
 julia> albedo = get_ocean_surface_albedo(800.0, 30.0, 180.0);
 
-julia> isapprox(albedo, 0.033189; atol=1e-3)
+julia> isapprox(albedo, 0.033189; atol = 1e-3)
 true
 ```
 
 # Reference:
-* Huang, C. J., Wang, G., Chen, S., Guo, J., & Qiao, F. (2024).
-  *An effective parameterization of broadband ocean surface albedo applicable to all skies*.
-  Ocean Modelling, 190, 102394.
-  https://doi.org/10.1016/j.ocemod.2024.102394
+
+  - Huang, C. J., Wang, G., Chen, S., Guo, J., & Qiao, F. (2024).
+    *An effective parameterization of broadband ocean surface albedo applicable to all skies*.
+    Ocean Modelling, 190, 102394.
+    https://doi.org/10.1016/j.ocemod.2024.102394
 """
 function get_ocean_surface_albedo(
     global_horizontal_irradiance::Real,
@@ -325,30 +330,40 @@ a centered rolling mean over the `time_window` seconds, including the current sa
 The time step is assumed to be uniform and is inferred from the first two timestamps.
 
 # Arguments:
-* `total_irradiance`: Total irradiance input(s) containing at least `time`
-* `weather_data`: Weather input(s) required by [`sapm_cell_temperature`](@ref)
-* `time_window`: Width of the trailing rolling-average window in seconds
-* `a`, `b`: Empirical coefficients for the module temperature model
-* `deltaT`: Cell-to-module temperature difference at reference irradiance (°C)
-* `irrad_ref`: Reference irradiance used for scaling `deltaT` (W/m^2)
+
+  - `total_irradiance`: Total irradiance input(s) containing at least `time`
+  - `weather_data`: Weather input(s) required by [`sapm_cell_temperature`](@ref)
+  - `time_window`: Width of the trailing rolling-average window in seconds
+  - `a`, `b`: Empirical coefficients for the module temperature model
+  - `deltaT`: Cell-to-module temperature difference at reference irradiance (°C)
+  - `irrad_ref`: Reference irradiance used for scaling `deltaT` (W/m^2)
 
 # Returns:
-* Vector of `CellTemperature` values with timestamps taken from `total_irradiance`
-  and temperatures equal to the trailing rolling average of SAPM cell temperature
+
+  - Vector of `CellTemperature` values with timestamps taken from `total_irradiance`
+    and temperatures equal to the trailing rolling average of SAPM cell temperature
 
 ```jldoctest
 julia> using TimeZones
 
 julia> total_irradiance = [
-            TotalIrradiance(
-            ZonedDateTime(2023, 1, 1, tz"America/Denver"),
-                1000.0, 0.0, 0.0, 0.0, 0.0
-            )
-            TotalIrradiance(
-                ZonedDateTime(2023, 1, 2, tz"America/Denver"),
-                1000.0, 0.0, 0.0, 0.0, 0.0
-            )
-        ];
+           TotalIrradiance(
+               ZonedDateTime(2023, 1, 1, tz"America/Denver"),
+               1000.0,
+               0.0,
+               0.0,
+               0.0,
+               0.0,
+           )
+           TotalIrradiance(
+               ZonedDateTime(2023, 1, 2, tz"America/Denver"),
+               1000.0,
+               0.0,
+               0.0,
+               0.0,
+               0.0,
+           )
+       ];
 
 julia> weather_data = [
            WeatherSample{Float64}(
@@ -376,12 +391,12 @@ julia> weather_data = [
                wind_speed = 1.0,
                wind_direction = 1.0,
                albedo = 0.1,
-           )
-        ];
-
+           ),
+       ];
+  # 5 minute rolling average
 julia> cell_temperature = rolling_average_sapm_cell_temperature(total_irradiance, weather_data);
 
-julia> isapprox(cell_temperature[1].cell_temperature,  57.3225; atol=1e-3)
+julia> isapprox(cell_temperature[1].cell_temperature, 57.3225; atol = 1e-3)
 true
 ```
 """
@@ -537,16 +552,18 @@ centered at the origin. The obstacle is assumed to be defined in the same panel-
 coordinate system.
 
 # Arguments:
-* `solar_position`: Solar position input containing at least `zenith` and `azimuth` in degrees
-* `panel_tilt_deg`: Panel tilt angle(s) in degrees
-* `panel_azimuth_deg`: Panel azimuth angle(s) in degrees
-* `panel`: Panel geometry containing at least `width` and `height`
-* `obstacle`: Axis-aligned box obstacle in panel-local coordinates
-* `nx`: Number of sample points along the panel width
-* `ny`: Number of sample points along the panel height
+
+  - `solar_position`: Solar position input containing at least `zenith` and `azimuth` in degrees
+  - `panel_tilt_deg`: Panel tilt angle(s) in degrees
+  - `panel_azimuth_deg`: Panel azimuth angle(s) in degrees
+  - `panel`: Panel geometry containing at least `width` and `height`
+  - `obstacle`: Axis-aligned box obstacle in panel-local coordinates
+  - `nx`: Number of sample points along the panel width
+  - `ny`: Number of sample points along the panel height
 
 # Returns:
-* Estimated shaded fraction(s) of the panel area, bounded to `[0, 1]`
+
+  - Estimated shaded fraction(s) of the panel area, bounded to `[0, 1]`
 
 ```jldoctest
 julia> using TimeZones
@@ -567,7 +584,7 @@ julia> solar_pos = SolarPosition(
 
 julia> fshade = get_shaded_fraction(solar_pos, 20.0, 180.0, panel, obstacle);
 
-julia> isapprox(fshade, 0.199933; atol=1e-3)
+julia> isapprox(fshade, 0.199933; atol = 1e-3)
 true
 ```
 """
@@ -650,24 +667,30 @@ The diffuse fraction is computed as:
 `poa_diffuse / poa_global`
 
 # Arguments:
-* `total_irradiance`: Total irradiance input(s) containing at least `poa_global` and `poa_diffuse`
-* `shaded_fraction`: Shaded fraction(s) of the module area, typically in `[0, 1]`
-* `n_cells_per_column`: Number of cells per column used to define the critical shaded fraction
+
+  - `total_irradiance`: Total irradiance input(s) containing at least `poa_global` and `poa_diffuse`
+  - `shaded_fraction`: Shaded fraction(s) of the module area, typically in `[0, 1]`
+  - `n_cells_per_column`: Number of cells per column used to define the critical shaded fraction
 
 # Returns:
-* Normalized power factor(s), typically in `[0, 1]`, that can be applied to module or array DC power
+
+  - Normalized power factor(s), typically in `[0, 1]`, that can be applied to module or array DC power
 
 ```jldoctest
 julia> using TimeZones
 
 julia> total_irradiance = TotalIrradiance(
            ZonedDateTime(2023, 1, 1, tz"America/Denver"),
-           1000.0, 800.0, 200.0, 200.0, 0.0
+           1000.0,
+           800.0,
+           200.0,
+           200.0,
+           0.0,
        );
 
 julia> power_norm = get_power_norm(total_irradiance, 0.0, 9);
 
-julia> isapprox(power_norm, 1.0; atol=1e-4)
+julia> isapprox(power_norm, 1.0; atol = 1e-4)
 true
 ```
 """
@@ -742,17 +765,19 @@ This is useful when SAPM electrical performance is computed normally, but an ext
 calculated shading loss factor should be applied to the module power output.
 
 # Arguments:
-* `pv_module`: Sandia module parameters
-* `effective_irradiance`: Effective irradiance (typically from `sapm_effective_irradiance`)
-* `cell_temperature`: Cell temperature (°C)
-* `power_norm`: Scalar or vector of normalized power factors, typically in `[0, 1]`
-* `temperature_ref`: Reference cell temperature (°C)
-* `irradiance_ref`: Reference irradiance (W/m^2)
-* `q`: Elementary charge (C)
-* `kb`: Boltzmann constant (J/K)
+
+  - `pv_module`: Sandia module parameters
+  - `effective_irradiance`: Effective irradiance (typically from `sapm_effective_irradiance`)
+  - `cell_temperature`: Cell temperature (°C)
+  - `power_norm`: Scalar or vector of normalized power factors, typically in `[0, 1]`
+  - `temperature_ref`: Reference cell temperature (°C)
+  - `irradiance_ref`: Reference irradiance (W/m^2)
+  - `q`: Elementary charge (C)
+  - `kb`: Boltzmann constant (J/K)
 
 # Returns:
-* A vector of [`DCComponents`](@ref) in which `p_mp` has been multiplied by `power_norm`
+
+  - A vector of [`DCComponents`](@ref) in which `p_mp` has been multiplied by `power_norm`
 
 ```jldoctest
 julia> using TimeZones
@@ -761,22 +786,15 @@ julia> power_norm = 0.9;
 
 julia> pv_module = read_solar_module("Canadian Solar CS5P-220M [ 2009]");
 
-julia> effective_irradiance = EffectiveIrradiance(ZonedDateTime(2023, 1, 1, tz"America/Denver"), 800);  # effective irradiance (W/m^2)
+julia> effective_irradiance =
+           EffectiveIrradiance(ZonedDateTime(2023, 1, 1, tz"America/Denver"), 800);  # effective irradiance (W/m^2)
 
 julia> cell_temperature = CellTemperature(ZonedDateTime(2023, 1, 1, tz"America/Denver"), 25);   # cell temperature (C)
 
-julia> dc_unshaded = sapm_dc_components(
-           pv_module,
-           effective_irradiance,
-           cell_temperature
-       );
+julia> dc_unshaded = sapm_dc_components(pv_module, effective_irradiance, cell_temperature);
 
-julia> dc_shaded = sapm_dc_components_shaded(
-           pv_module,
-           effective_irradiance,
-           cell_temperature,
-           power_norm
-       );
+julia> dc_shaded =
+           sapm_dc_components_shaded(pv_module, effective_irradiance, cell_temperature, power_norm);
 
 julia> isapprox(dc_shaded.p_mp, dc_unshaded.p_mp * power_norm)
 true
