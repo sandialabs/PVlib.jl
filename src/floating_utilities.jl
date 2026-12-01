@@ -393,8 +393,8 @@ julia> weather_data = [
                albedo = 0.1,
            ),
        ];
-  # 5 minute rolling average
-julia> cell_temperature = rolling_average_sapm_cell_temperature(total_irradiance, weather_data);
+
+julia> cell_temperature = rolling_average_sapm_cell_temperature(total_irradiance, weather_data); # 5 minute rolling average
 
 julia> isapprox(cell_temperature[1].cell_temperature, 57.3225; atol = 1e-3)
 true
