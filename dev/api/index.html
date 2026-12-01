@@ -7,33 +7,13 @@
 ) -&gt; Real
 
 get_angle_of_incidence(
-    surface_tilt::Real,
-    surface_azimuth::Real,
-    solar_zenith::Vector{&lt;:Real},
-    solar_azimuth::Vector{&lt;:Real}
-) -&gt; Vector{&lt;:Real}
+    surface_tilt::Union{Real, AbstractVector{&lt;:Real}},
+    surface_azimuth::Union{Real, AbstractVector{&lt;:Real}},
+    solar_zenith::AbstractVector{&lt;:Real},
+    solar_azimuth::AbstractVector{&lt;:Real}
+) -&gt; Vector{&lt;:Real}</code></pre><p>Compute the angle of incidence (AOI) between incoming solar rays and a tilted surface.</p><p>For vectorized calls, <code>solar_zenith</code> and <code>solar_azimuth</code> must have the same length. <code>surface_tilt</code> and <code>surface_azimuth</code> may be either scalars or vectors of the same length.</p><p><strong>Arguments:</strong></p><ul><li><code>surface_tilt</code>: Surface tilt angle(s), in degrees.</li><li><code>surface_azimuth</code>: Surface azimuth angle(s), in degrees.</li><li><code>solar_zenith</code>: Solar zenith angle(s), in degrees.</li><li><code>solar_azimuth</code>: Solar azimuth angle(s), in degrees.</li></ul><p><strong>Returns:</strong></p><ul><li>Angle-of-incidence value(s), in degrees.</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/irradiance.jl#L306-L336">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.get_extra_radiation-Tuple{TimeZones.ZonedDateTime}"><a class="docstring-binding" href="#PVlib.get_extra_radiation-Tuple{TimeZones.ZonedDateTime}"><code>PVlib.get_extra_radiation</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">get_extra_radiation(time::ZonedDateTime) -&gt; Real
 
-get_angle_of_incidence(
-    surface_tilt::Vector{&lt;:Real},
-    surface_azimuth::Real,
-    solar_zenith::Vector{&lt;:Real},
-    solar_azimuth::Vector{&lt;:Real}
-) -&gt; Vector{&lt;:Real}
-
-get_angle_of_incidence(
-    surface_tilt::Real,
-    surface_azimuth::Vector{&lt;:Real},
-    solar_zenith::Vector{&lt;:Real},
-    solar_azimuth::Vector{&lt;:Real}
-) -&gt; Vector{&lt;:Real}
-
-get_angle_of_incidence(
-    surface_tilt::Vector{&lt;:Real},
-    surface_azimuth::Vector{&lt;:Real},
-    solar_zenith::Vector{&lt;:Real},
-    solar_azimuth::Vector{&lt;:Real}
-) -&gt; Vector{&lt;:Real}</code></pre><p>Compute the angle of incidence (AOI) between incoming solar rays and a tilted surface.</p><p><strong>Arguments:</strong></p><ul><li><code>surface_tilt</code>: Surface tilt angle(s) (degrees)</li><li><code>surface_azimuth</code>: Surface azimuth angle(s) (degrees)</li><li><code>solar_zenith</code>: Solar zenith angle(s) (degrees)</li><li><code>solar_azimuth</code>: Solar azimuth angle(s) (degrees)</li></ul><p><strong>Returns:</strong></p><ul><li>Angle of incidence value(s) (degrees)</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/irradiance.jl#L410-L457">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.get_extra_radiation-Tuple{TimeZones.ZonedDateTime}"><a class="docstring-binding" href="#PVlib.get_extra_radiation-Tuple{TimeZones.ZonedDateTime}"><code>PVlib.get_extra_radiation</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">get_extra_radiation(time::ZonedDateTime) -&gt; Real
-get_extra_radiation(time::Vector{&lt;:ZonedDateTime}) -&gt; Vector{&lt;:Real}</code></pre><p>Compute extraterrestrial direct normal irradiance (DNI) using a day-of-year correction to the solar constant.</p><p><strong>Arguments:</strong></p><ul><li><code>time</code>: Timestamp(s) as <code>ZonedDateTime</code></li></ul><p><strong>Returns:</strong></p><ul><li>Extraterrestrial irradiance value(s) (W/m^2)</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/irradiance.jl#L316-L328">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.get_meteorological_data_nsrdb"><a class="docstring-binding" href="#PVlib.get_meteorological_data_nsrdb"><code>PVlib.get_meteorological_data_nsrdb</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">get_meteorological_data_nsrdb(
+get_extra_radiation(time::AbstractVector{&lt;:ZonedDateTime}) -&gt; Vector{&lt;:Real}</code></pre><p>Compute extraterrestrial direct normal irradiance (DNI) using a day-of-year correction to the solar constant.</p><p><strong>Arguments:</strong></p><ul><li><code>time</code>: Timestamp(s) as <code>ZonedDateTime</code>.</li></ul><p><strong>Returns:</strong></p><ul><li>Extraterrestrial direct normal irradiance value(s), in W/m².</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/irradiance.jl#L213-L228">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.get_meteorological_data_nsrdb"><a class="docstring-binding" href="#PVlib.get_meteorological_data_nsrdb"><code>PVlib.get_meteorological_data_nsrdb</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">get_meteorological_data_nsrdb(
     latitude::Real,
     longitude::Real,
     api_key::AbstractString,
@@ -41,14 +21,52 @@ get_extra_radiation(time::Vector{&lt;:ZonedDateTime}) -&gt; Vector{&lt;:Real}</c
     start_monthday::Union{Nothing,Tuple{Int,Int}}=(1, 1),
     end_monthday::Union{Nothing,Tuple{Int,Int}}=(12, 31),
     require_ssl_verification::Bool=true,
-) -&gt; Vector{&lt;:WeatherSample}</code></pre><p>Retrieve Typical Meteorological Year (TMY) data from the NSRDB PSM4 API.</p><p>This function queries the NSRDB GOES TMY endpoint for the specified location and returns a vector of <code>WeatherSample</code>.</p><p><strong>Arguments:</strong></p><ul><li><code>latitude</code>: Site latitude (degrees)</li><li><code>longitude</code>: Site longitude (degrees)</li><li><code>api_key</code>: NSRDB API key from NLR</li><li><code>email</code>: Email address associated with the NSRDB request</li><li><code>start_monthday</code>: Start month/day as <code>(month, day)</code>; inclusive</li><li><code>end_monthday</code>: End month/day as <code>(month, day)</code>; inclusive</li><li><code>require_ssl_verification</code>: If <code>false</code>, disables TLS/SSL certificate verification for the HTTP request</li></ul><p><strong>Returns:</strong></p><ul><li><code>weather_data</code>: Vector of <code>WeatherSample</code> containing the requested meteorological time series</li></ul><p><strong>Notes:</strong></p><ul><li>This function uses the NSRDB PSM4 TMY dataset, not a historical year-specific time series.</li><li>Returned timestamps use the fixed local timezone reported by the NSRDB metadata.</li><li>Filtering is performed by month/day, not by full calendar date.</li></ul><pre><code class="language-markdown hljs"></code></pre><p>julia julia&gt; weather<em>data = get</em>meteorological<em>data</em>nsrdb(             35.1,             -106.6,             &quot;E52b7mqeTWLigj2xF5Bn4n6Mm87ecm5LFFeYh4US&quot;,             &quot;jtgrasb@sandia.gov&quot;,             (1, 1),             (1, 1),             false,         );</p><p>julia&gt; isapprox(weather_data[11].ghi, 490.0; atol=1e-6) true ```</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/weather.jl#L372-L420">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.get_meteorological_data_pvgis"><a class="docstring-binding" href="#PVlib.get_meteorological_data_pvgis"><code>PVlib.get_meteorological_data_pvgis</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">get_meteorological_data_pvgis(
+) -&gt; Vector{&lt;:WeatherSample}</code></pre><p>Retrieve Typical Meteorological Year (TMY) data from the NSRDB PSM4 API.</p><p>This function queries the NSRDB GOES TMY endpoint for the specified location and returns a vector of <code>WeatherSample</code>.</p><p><strong>Arguments:</strong></p><ul><li><code>latitude</code>: Site latitude (degrees)</li><li><code>longitude</code>: Site longitude (degrees)</li><li><code>api_key</code>: NSRDB API key from NLR</li><li><code>email</code>: Email address associated with the NSRDB request</li><li><code>start_monthday</code>: Start month/day as <code>(month, day)</code>; inclusive</li><li><code>end_monthday</code>: End month/day as <code>(month, day)</code>; inclusive</li><li><code>require_ssl_verification</code>: If <code>false</code>, disables TLS/SSL certificate verification for the HTTP request</li></ul><p><strong>Returns:</strong></p><ul><li><code>weather_data</code>: Vector of <code>WeatherSample</code> containing the requested meteorological time series</li></ul><p><strong>Notes:</strong></p><ul><li>This function uses the NSRDB PSM4 TMY dataset, not a historical year-specific time series.</li><li>Returned timestamps use the fixed local timezone reported by the NSRDB metadata.</li><li>Filtering is performed by month/day, not by full calendar date.</li></ul><pre><code class="language-julia-repl hljs">julia&gt; weather_data = get_meteorological_data_nsrdb(
+           35.1,
+           -106.6,
+           &quot;E52b7mqeTWLigj2xF5Bn4n6Mm87ecm5LFFeYh4US&quot;,
+           &quot;jtgrasb@sandia.gov&quot;,
+           (1, 1),
+           (1, 1),
+           false,
+       );
+
+julia&gt; isapprox(weather_data[11].ghi, 490.0; atol = 1e-6)
+true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/weather.jl#L394-L444">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.get_meteorological_data_pvgis"><a class="docstring-binding" href="#PVlib.get_meteorological_data_pvgis"><code>PVlib.get_meteorological_data_pvgis</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">get_meteorological_data_pvgis(
     latitude::Real,
     longitude::Real,
     start_date::Date,
     end_date::Date,
     timezone::TimeZone,
     require_ssl_verification::Bool=true
-) -&gt; Vector{&lt;:WeatherSample}</code></pre><p>Retrieve Typical Meteorological Year (TMY) data from the PVGIS API.</p><p>This function queries the PVGIS endpoint <code>https://re.jrc.ec.europa.eu/api/tmy</code> for the specified location.</p><p><strong>Arguments:</strong></p><ul><li><code>latitude</code>: Site latitude (degrees)</li><li><code>longitude</code>: Site longitude (degrees)</li><li><code>start_date</code>: Start date (inclusive)</li><li><code>end_date</code>: End date (inclusive)</li><li><code>timezone</code>: Local timezone used to construct <code>time</code></li><li><code>require_ssl_verification</code>: If <code>false</code>, disables TLS/SSL certificate verification for the HTTP request</li></ul><p><strong>Returns:</strong></p><ul><li><code>weather_data</code>: Vector of <code>WeatherSample</code> containing the requested meteorological time series</li></ul><p><strong>Notes:</strong></p><ul><li>PVGIS timestamps are provided in UTC; this function converts them to <code>timezone</code>.</li></ul><pre><code class="language-markdown hljs"></code></pre><p>julia julia&gt; using Dates, TimeZones</p><p>julia&gt; weather = get<em>meteorological</em>data_pvgis(35.1, -106.6, Date(2023, 1, 1), Date(2023, 1, 1), TimeZone(&quot;America/Denver&quot;), false);</p><p>julia&gt; fieldnames(eltype(weather)) == (:time,:ghi,:dni,:dhi,:temp<em>air,:temp</em>dew,:relative<em>humidity,:pressure,:wind</em>speed,:wind_direction,:albedo) true</p><p>julia&gt; isapprox(weather[11].ghi, 193.05; atol=1e-6) true ```</p></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/weather.jl#L317-L358">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.get_ocean_surface_albedo-Tuple{Real, Real, Real}"><a class="docstring-binding" href="#PVlib.get_ocean_surface_albedo-Tuple{Real, Real, Real}"><code>PVlib.get_ocean_surface_albedo</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">get_ocean_surface_albedo(
+) -&gt; Vector{&lt;:WeatherSample}</code></pre><p>Retrieve Typical Meteorological Year (TMY) data from the PVGIS API.</p><p>This function queries the PVGIS endpoint <code>https://re.jrc.ec.europa.eu/api/tmy</code> for the specified location.</p><p><strong>Arguments:</strong></p><ul><li><code>latitude</code>: Site latitude (degrees)</li><li><code>longitude</code>: Site longitude (degrees)</li><li><code>start_date</code>: Start date (inclusive)</li><li><code>end_date</code>: End date (inclusive)</li><li><code>timezone</code>: Local timezone used to construct <code>time</code></li><li><code>require_ssl_verification</code>: If <code>false</code>, disables TLS/SSL certificate verification for the HTTP request</li></ul><p><strong>Returns:</strong></p><ul><li><code>weather_data</code>: Vector of <code>WeatherSample</code> containing the requested meteorological time series</li></ul><p><strong>Notes:</strong></p><ul><li>PVGIS timestamps are provided in UTC; this function converts them to <code>timezone</code>.</li></ul><pre><code class="language-julia-repl hljs">julia&gt; using Dates, TimeZones
+
+julia&gt; weather = get_meteorological_data_pvgis(
+           35.1,
+           -106.6,
+           Date(2010, 1, 1),
+           Date(2026, 1, 1),
+           TimeZone(&quot;America/Denver&quot;),
+           false,
+       );
+
+julia&gt; fieldnames(eltype(weather)) == (
+           :time,
+           :ghi,
+           :dni,
+           :dhi,
+           :temp_air,
+           :temp_dew,
+           :relative_humidity,
+           :pressure,
+           :wind_speed,
+           :wind_direction,
+           :albedo,
+       )
+true
+
+julia&gt; isapprox(weather[20].ghi, 574.65; atol = 1e-6)
+true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/weather.jl#L318-L380">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.get_ocean_surface_albedo-Tuple{Real, Real, Real}"><a class="docstring-binding" href="#PVlib.get_ocean_surface_albedo-Tuple{Real, Real, Real}"><code>PVlib.get_ocean_surface_albedo</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">get_ocean_surface_albedo(
     global_horizontal_irradiance::Real,
     solar_zenith_angle::Real,
     day_of_year::Real
@@ -61,29 +79,28 @@ get_ocean_surface_albedo(
 ) -&gt; Vector{Float64}
 
 get_ocean_surface_albedo(
-    weather_data,
-    solar_position
+    weather_data::WeatherSample,
+    solar_position::SolarPosition
+) -&gt; Real
+
+get_ocean_surface_albedo(
+    weather_data::AbstractVector{&lt;:WeatherSample},
+    solar_position::AbstractVector{&lt;:SolarPosition}
 ) -&gt; Vector{Float64}</code></pre><p>Compute broadband ocean surface albedo using the parameterization of Huang et al. (2024).</p><p>The model computes ocean surface albedo as a function of global horizontal irradiance, solar zenith angle, and day of year. Atmospheric transparency is estimated as the ratio of downward shortwave irradiance at the surface to top-of-atmosphere horizontal irradiance.</p><p><strong>Arguments:</strong></p><ul><li><code>global_horizontal_irradiance</code>: Global horizontal irradiance, (Q_d), in W/m^2</li><li><code>solar_zenith_angle</code>: Solar zenith angle in degrees</li><li><code>day_of_year</code>: Day of year</li><li><code>weather_data</code>: Weather input(s) containing at least <code>ghi</code> (W/m^2) and <code>time</code></li><li><code>solar_position</code>: Solar position input(s) containing at least <code>zenith</code> (degrees)</li></ul><p><strong>Returns:</strong></p><ul><li>Ocean surface albedo(s), bounded smoothly to ([0,1])</li></ul><pre><code class="language-julia-repl hljs">julia&gt; albedo = get_ocean_surface_albedo(800.0, 30.0, 180.0);
 
-julia&gt; isapprox(albedo, 0.033189; atol=1e-3)
-true</code></pre><p><strong>Reference:</strong></p><ul><li>Huang, C. J., Wang, G., Chen, S., Guo, J., &amp; Qiao, F. (2024). <em>An effective parameterization of broadband ocean surface albedo applicable to all skies</em>. Ocean Modelling, 190, 102394. https://doi.org/10.1016/j.ocemod.2024.102394</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/floating_utilities.jl#L172-L218">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.get_poa_direct-Tuple{Real, Real}"><a class="docstring-binding" href="#PVlib.get_poa_direct-Tuple{Real, Real}"><code>PVlib.get_poa_direct</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">get_poa_direct(dni::Real, angle_of_incidence::Real) -&gt; Real
-get_poa_direct(dni::Vector{&lt;:Real}, angle_of_incidence::Vector{&lt;:Real}) -&gt; Vector{&lt;:Real}</code></pre><p>Compute plane-of-array (POA) direct irradiance from direct normal irradiance (DNI) and angle of incidence (AOI).</p><p>The output is floored at <code>0</code> to avoid negative irradiance when the sun is behind the plane.</p><p><strong>Arguments:</strong></p><ul><li><code>dni</code>: Direct normal irradiance (W/m^2)</li><li><code>angle_of_incidence</code>: Angle of incidence (degrees)</li></ul><p><strong>Returns:</strong></p><ul><li>POA direct irradiance value(s) (W/m^2)</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/irradiance.jl#L547-L563">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.get_poa_ground_diffuse-Tuple{Real, Real, Real}"><a class="docstring-binding" href="#PVlib.get_poa_ground_diffuse-Tuple{Real, Real, Real}"><code>PVlib.get_poa_ground_diffuse</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">get_poa_ground_diffuse(
+julia&gt; isapprox(albedo, 0.033189; atol = 1e-3)
+true</code></pre><p><strong>Reference:</strong></p><ul><li>Huang, C. J., Wang, G., Chen, S., Guo, J., &amp; Qiao, F. (2024). <em>An effective parameterization of broadband ocean surface albedo applicable to all skies</em>. Ocean Modelling, 190, 102394. https://doi.org/10.1016/j.ocemod.2024.102394</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/floating_utilities.jl#L174-L228">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.get_poa_direct-Tuple{Real, Real}"><a class="docstring-binding" href="#PVlib.get_poa_direct-Tuple{Real, Real}"><code>PVlib.get_poa_direct</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">get_poa_direct(dni::Real, angle_of_incidence::Real) -&gt; Real
+get_poa_direct(dni::Vector{&lt;:Real}, angle_of_incidence::Vector{&lt;:Real}) -&gt; Vector{&lt;:Real}</code></pre><p>Compute plane-of-array (POA) direct irradiance from direct normal irradiance (DNI) and angle of incidence (AOI).</p><p>The output is floored at <code>0</code> to avoid negative irradiance when the sun is behind the plane.</p><p><strong>Arguments:</strong></p><ul><li><code>dni</code>: Direct normal irradiance (W/m^2)</li><li><code>angle_of_incidence</code>: Angle of incidence (degrees)</li></ul><p><strong>Returns:</strong></p><ul><li>POA direct irradiance value(s) (W/m^2)</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/irradiance.jl#L374-L392">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.get_poa_ground_diffuse-Tuple{Real, Real, Real}"><a class="docstring-binding" href="#PVlib.get_poa_ground_diffuse-Tuple{Real, Real, Real}"><code>PVlib.get_poa_ground_diffuse</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">get_poa_ground_diffuse(
     ghi::Real,
     albedo::Real,
     surface_tilt::Real
 ) -&gt; Real
 
 get_poa_ground_diffuse(
-    ghi::Vector{&lt;:Real},
-    albedo::Real,
-    surface_tilt::Real
-) -&gt; Vector{&lt;:Real}
-
-get_poa_ground_diffuse(
-    ghi::Vector{&lt;:Real},
-    albedo::Real,
-    surface_tilt::AbstractVector{&lt;:Real}
-) -&gt; Vector{&lt;:Real}</code></pre><p>Compute plane-of-array (POA) ground-reflected diffuse irradiance.</p><p><strong>Arguments:</strong></p><ul><li><code>ghi</code>: Global horizontal irradiance (W/m^2)</li><li><code>albedo</code>: Ground albedo (unitless, typically in <code>[0, 1]</code>)</li><li><code>surface_tilt</code>: Surface tilt angle(s) (degrees)</li></ul><p><strong>Returns:</strong></p><ul><li>POA ground diffuse irradiance value(s) (W/m^2)</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/irradiance.jl#L354-L382">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.get_power_norm-Tuple{TotalIrradiance, Real, Int64}"><a class="docstring-binding" href="#PVlib.get_power_norm-Tuple{TotalIrradiance, Real, Int64}"><code>PVlib.get_power_norm</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">get_power_norm(
+    ghi::AbstractVector{&lt;:Real},
+    albedo::Union{Real, AbstractVector{&lt;:Real}},
+    surface_tilt::Union{Real, AbstractVector{&lt;:Real}}
+) -&gt; Vector{&lt;:Real}</code></pre><p>Compute plane-of-array (POA) ground-reflected diffuse irradiance.</p><p>For vectorized calls, <code>ghi</code> determines the output length. <code>albedo</code> and <code>surface_tilt</code> may each be either scalars or vectors matching the length of <code>ghi</code>.</p><p><strong>Arguments:</strong></p><ul><li><code>ghi</code>: Global horizontal irradiance, in W/m².</li><li><code>albedo</code>: Ground albedo value(s), unitless and typically in <code>[0, 1]</code>.</li><li><code>surface_tilt</code>: Surface tilt angle(s), in degrees.</li></ul><p><strong>Returns:</strong></p><ul><li>POA ground-reflected diffuse irradiance value(s), in W/m².</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/irradiance.jl#L254-L281">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.get_power_norm-Tuple{TotalIrradiance, Real, Int64}"><a class="docstring-binding" href="#PVlib.get_power_norm-Tuple{TotalIrradiance, Real, Int64}"><code>PVlib.get_power_norm</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">get_power_norm(
     total_irradiance::TotalIrradiance,
     shaded_fraction::Real,
     n_cells_per_column::Int
@@ -97,18 +114,22 @@ get_power_norm(
 
 julia&gt; total_irradiance = TotalIrradiance(
            ZonedDateTime(2023, 1, 1, tz&quot;America/Denver&quot;),
-           1000.0, 800.0, 200.0, 200.0, 0.0
+           1000.0,
+           800.0,
+           200.0,
+           200.0,
+           0.0,
        );
 
 julia&gt; power_norm = get_power_norm(total_irradiance, 0.0, 9);
 
-julia&gt; isapprox(power_norm, 1.0; atol=1e-4)
-true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/floating_utilities.jl#L572-L617">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.get_projection-NTuple{4, Real}"><a class="docstring-binding" href="#PVlib.get_projection-NTuple{4, Real}"><code>PVlib.get_projection</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">get_projection(
+julia&gt; isapprox(power_norm, 1.0; atol = 1e-4)
+true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/floating_utilities.jl#L645-L696">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.get_projection-NTuple{4, Real}"><a class="docstring-binding" href="#PVlib.get_projection-NTuple{4, Real}"><code>PVlib.get_projection</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">get_projection(
     surface_tilt::Real,
     surface_azimuth::Real,
     solar_zenith::Real,
     solar_azimuth::Real
-) -&gt; Real</code></pre><p>Compute the cosine projection (dot product) between a tilted surface normal and the solar vector.</p><p>The returned value is clamped to <code>[-1, 1]</code>.</p><p><strong>Arguments:</strong></p><ul><li><code>surface_tilt</code>: Surface tilt angle (degrees)</li><li><code>surface_azimuth</code>: Surface azimuth angle (degrees)</li><li><code>solar_zenith</code>: Solar zenith angle (degrees)</li><li><code>solar_azimuth</code>: Solar azimuth angle (degrees)</li></ul><p><strong>Returns:</strong></p><ul><li>Scalar projection based on the angle of incidence (unitless)</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/irradiance.jl#L69-L90">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.get_shaded_fraction-Tuple{SolarPosition, Real, Real, Panel, BoxObstacle}"><a class="docstring-binding" href="#PVlib.get_shaded_fraction-Tuple{SolarPosition, Real, Real, Panel, BoxObstacle}"><code>PVlib.get_shaded_fraction</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">get_shaded_fraction(
+) -&gt; Real</code></pre><p>Compute the cosine projection (dot product) between a tilted surface normal and the solar vector.</p><p>The returned value is clamped to <code>[-1, 1]</code>.</p><p><strong>Arguments:</strong></p><ul><li><code>surface_tilt</code>: Surface tilt angle (degrees)</li><li><code>surface_azimuth</code>: Surface azimuth angle (degrees)</li><li><code>solar_zenith</code>: Solar zenith angle (degrees)</li><li><code>solar_azimuth</code>: Solar azimuth angle (degrees)</li></ul><p><strong>Returns:</strong></p><ul><li>Scalar projection based on the angle of incidence (unitless)</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/irradiance.jl#L70-L93">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.get_shaded_fraction-Tuple{SolarPosition, Real, Real, Panel, BoxObstacle}"><a class="docstring-binding" href="#PVlib.get_shaded_fraction-Tuple{SolarPosition, Real, Real, Panel, BoxObstacle}"><code>PVlib.get_shaded_fraction</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">get_shaded_fraction(
     solar_position::SolarPosition,
     panel_tilt_deg::Real,
     panel_azimuth_deg::Real,
@@ -144,8 +165,8 @@ julia&gt; solar_pos = SolarPosition(
 
 julia&gt; fshade = get_shaded_fraction(solar_pos, 20.0, 180.0, panel, obstacle);
 
-julia&gt; isapprox(fshade, 0.199933; atol=1e-3)
-true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/floating_utilities.jl#L456-L523">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.get_solar_position-Tuple{Real, Real, Real, WeatherSample}"><a class="docstring-binding" href="#PVlib.get_solar_position-Tuple{Real, Real, Real, WeatherSample}"><code>PVlib.get_solar_position</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">get_solar_position(
+julia&gt; isapprox(fshade, 0.199933; atol = 1e-3)
+true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/floating_utilities.jl#L521-L590">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.get_solar_position-Tuple{Real, Real, Real, WeatherSample}"><a class="docstring-binding" href="#PVlib.get_solar_position-Tuple{Real, Real, Real, WeatherSample}"><code>PVlib.get_solar_position</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">get_solar_position(
     lat::Real,
     lon::Real,
     elev::Real,
@@ -188,7 +209,7 @@ julia&gt; (0.0 &lt;= sp.azimuth &lt; 360.0) &amp;&amp; (0.0 &lt;= sp.apparent_ze
 true
 
 julia&gt; isfinite(sp.apparent_elevation)
-true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/solar_position.jl#L175-L248">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.get_total_irradiance-Tuple{Real, Real, WeatherSample, SolarPosition, Real, TimeZones.ZonedDateTime}"><a class="docstring-binding" href="#PVlib.get_total_irradiance-Tuple{Real, Real, WeatherSample, SolarPosition, Real, TimeZones.ZonedDateTime}"><code>PVlib.get_total_irradiance</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">get_total_irradiance(
+true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/solar_position.jl#L173-L248">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.get_total_irradiance-Tuple{Real, Real, WeatherSample, SolarPosition, Real, TimeZones.ZonedDateTime}"><a class="docstring-binding" href="#PVlib.get_total_irradiance-Tuple{Real, Real, WeatherSample, SolarPosition, Real, TimeZones.ZonedDateTime}"><code>PVlib.get_total_irradiance</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">get_total_irradiance(
     surface_tilt::Real,
     surface_azimuth::Real,
     weather_data::WeatherSample,
@@ -206,95 +227,21 @@ get_total_irradiance(
 ) -&gt; TotalIrradiance
 
 get_total_irradiance(
-    surface_tilt::Real,
-    surface_azimuth::Real,
-    weather_data::Vector{&lt;:WeatherSample},
-    solar_position::Vector{&lt;:SolarPosition},
-    albedo::Real
+    surface_tilt::Union{Real, AbstractVector{&lt;:Real}},
+    surface_azimuth::Union{Real, AbstractVector{&lt;:Real}},
+    weather_data::AbstractVector{&lt;:WeatherSample},
+    solar_position::AbstractVector{&lt;:SolarPosition},
+    albedo::Union{Real, AbstractVector{&lt;:Real}}
 ) -&gt; Vector{&lt;:TotalIrradiance}
 
 get_total_irradiance(
-    surface_tilt::AbstractVector{&lt;:Real},
-    surface_azimuth::Real,
-    weather_data::Vector{&lt;:WeatherSample},
-    solar_position::Vector{&lt;:SolarPosition},
-    albedo::Real
-) -&gt; Vector{&lt;:TotalIrradiance}
-
-get_total_irradiance(
-    surface_tilt::Real,
-    surface_azimuth::AbstractVector{&lt;:Real},
-    weather_data::Vector{&lt;:WeatherSample},
-    solar_position::Vector{&lt;:SolarPosition},
-    albedo::Real
-) -&gt; Vector{&lt;:TotalIrradiance}
-
-get_total_irradiance(
-    surface_tilt::AbstractVector{&lt;:Real},
-    surface_azimuth::AbstractVector{&lt;:Real},
-    weather_data::Vector{&lt;:WeatherSample},
-    solar_position::Vector{&lt;:SolarPosition},
-    albedo::Real
-) -&gt; Vector{&lt;:TotalIrradiance}
-
-get_total_irradiance(
-    surface_tilt::Real,
-    surface_azimuth::Real,
-    weather_data::Vector{&lt;:WeatherSample},
-    solar_position::Vector{&lt;:SolarPosition},
-    albedo::AbstractVector{&lt;:Real}
-) -&gt; Vector{&lt;:TotalIrradiance}
-
-get_total_irradiance(
-    surface_tilt::AbstractVector{&lt;:Real},
-    surface_azimuth::Real,
-    weather_data::Vector{&lt;:WeatherSample},
-    solar_position::Vector{&lt;:SolarPosition},
-    albedo::AbstractVector{&lt;:Real}
-) -&gt; Vector{&lt;:TotalIrradiance}
-
-get_total_irradiance(
-    surface_tilt::Real,
-    surface_azimuth::AbstractVector{&lt;:Real},
-    weather_data::Vector{&lt;:WeatherSample},
-    solar_position::Vector{&lt;:SolarPosition},
-    albedo::AbstractVector{&lt;:Real}
-) -&gt; Vector{&lt;:TotalIrradiance}
-
-get_total_irradiance(
-    surface_tilt::AbstractVector{&lt;:Real},
-    surface_azimuth::AbstractVector{&lt;:Real},
-    weather_data::Vector{&lt;:WeatherSample},
-    solar_position::Vector{&lt;:SolarPosition},
-    albedo::AbstractVector{&lt;:Real}
-) -&gt; Vector{&lt;:TotalIrradiance}
-
-    get_total_irradiance(
-    surface_tilt::AbstractVector{&lt;:Real},
-    surface_azimuth::Real,
+    surface_tilt::Union{Real, AbstractVector{&lt;:Real}},
+    surface_azimuth::Union{Real, AbstractVector{&lt;:Real}},
     weather_data::WeatherSample,
     solar_position::SolarPosition,
-    albedo::Real,
+    albedo::Union{Real, AbstractVector{&lt;:Real}},
     sim_time::AbstractVector{&lt;:Real}
-) -&gt; Vector{&lt;:TotalIrradiance}
-
-get_total_irradiance(
-    surface_tilt::Real,
-    surface_azimuth::AbstractVector{&lt;:Real},
-    weather_data::WeatherSample,
-    solar_position::SolarPosition,
-    albedo::Real,
-    sim_time::AbstractVector{&lt;:AReal}
-) -&gt; Vector{&lt;:TotalIrradiance}
-
-get_total_irradiance(
-    surface_tilt::AbstractVector{&lt;:Real},
-    surface_azimuth::AbstractVector{&lt;:Real},
-    weather_data::WeatherSample,
-    solar_position::SolarPosition,
-    albedo::Real,
-    sim_time::AbstractVector{&lt;:Real}
-) -&gt; Vector{&lt;:TotalIrradiance}</code></pre><p>Compute total plane-of-array (POA) irradiance components using weather inputs, solar position, the Hay &amp; Davies sky diffuse model, and a ground-reflection term.</p><p>Returns a <code>TotalIrradiance</code> (or vector of <code>TotalIrradiance</code>) with fields: <code>time</code>, <code>poa_global</code>, <code>poa_direct</code>, <code>poa_diffuse</code>, <code>poa_sky_diffuse</code>, <code>poa_ground_diffuse</code>.</p><p><strong>Arguments:</strong></p><ul><li><code>surface_tilt</code>: Surface tilt angle(s) (degrees)</li><li><code>surface_azimuth</code>: Surface azimuth angle(s) (degrees)</li><li><code>weather_data</code>: Weather input(s) containing at least <code>time</code>, <code>ghi</code>, <code>dhi</code>, <code>dni</code></li><li><code>solar_position</code>: Solar position input(s) containing at least <code>apparent_zenith</code>, <code>azimuth</code></li><li><code>albedo</code>: Ground albedo (unitless)</li><li><code>time</code>: Optional explicit timestamp for the returned <code>TotalIrradiance</code>. If omitted, <code>weather_data.time</code> is used.</li><li><code>sim_time</code>: Simulation time offsets in seconds from <code>weather_data.time</code>. Required for overloads where a single <code>WeatherSample</code> and <code>SolarPosition</code> are reused across multiple simulated times.</li></ul><p><strong>Returns:</strong></p><ul><li>Total POA irradiance components (W/m^2)</li></ul><pre><code class="language-julia-repl hljs">julia&gt; using TimeZones
+) -&gt; Vector{&lt;:TotalIrradiance}</code></pre><p>Compute total plane-of-array (POA) irradiance components using weather inputs, solar position, the Hay &amp; Davies sky diffuse model, and a ground-reflection term.</p><p>Returns a <code>TotalIrradiance</code> or vector of <code>TotalIrradiance</code> with fields: <code>time</code>, <code>poa_global</code>, <code>poa_direct</code>, <code>poa_diffuse</code>, <code>poa_sky_diffuse</code>, and <code>poa_ground_diffuse</code>.</p><p><strong>Arguments:</strong></p><ul><li><code>surface_tilt</code>: Surface tilt angle(s), in degrees.</li><li><code>surface_azimuth</code>: Surface azimuth angle(s), in degrees.</li><li><code>weather_data</code>: Weather input(s) containing at least <code>time</code>, <code>ghi</code>, <code>dhi</code>, and <code>dni</code>.</li><li><code>solar_position</code>: Solar position input(s) containing at least <code>apparent_zenith</code> and <code>azimuth</code>.</li><li><code>albedo</code>: Ground albedo value(s), unitless.</li><li><code>time</code>: Optional explicit timestamp for the returned <code>TotalIrradiance</code>. If omitted, <code>weather_data.time</code> is used.</li><li><code>sim_time</code>: Simulation time offsets in seconds from <code>weather_data.time</code>. Used when a single <code>WeatherSample</code> and <code>SolarPosition</code> are reused across multiple simulated times.</li></ul><p>For vectorized calls, <code>surface_tilt</code>, <code>surface_azimuth</code>, and <code>albedo</code> may each be either scalar or vectors matching the length of <code>weather_data</code> or <code>sim_time</code>.</p><p><strong>Returns:</strong></p><ul><li>Total POA irradiance components, in W/m².</li></ul><pre><code class="language-julia-repl hljs">julia&gt; using TimeZones
 
 julia&gt; weather_data = WeatherSample(
            ZonedDateTime(2020, 6, 1, 12, 0, 0, tz&quot;UTC&quot;),
@@ -302,8 +249,8 @@ julia&gt; weather_data = WeatherSample(
            100.0,       # dhi
            900.0,       # dni
            25.0,        # temp_air
-           50.0,        # relative_humidity
            20.0,        # temp_dewpoint
+           50.0,        # relative_humidity
            101325.0,    # pressure
            5.0,         # wind_speed
            180.0,       # wind_direction
@@ -322,7 +269,8 @@ julia&gt; solar_pos = SolarPosition(
 
 julia&gt; out = get_total_irradiance(30.0, 180.0, weather_data, solar_pos, 0.2);
 
-julia&gt; fieldnames(typeof(out)) == (:time,:poa_global,:poa_direct,:poa_diffuse,:poa_sky_diffuse,:poa_ground_diffuse)
+julia&gt; fieldnames(typeof(out)) ==
+       (:time, :poa_global, :poa_direct, :poa_diffuse, :poa_sky_diffuse, :poa_ground_diffuse)
 true
 
 julia&gt; out.poa_global ≈ out.poa_direct + out.poa_diffuse
@@ -331,76 +279,46 @@ true
 julia&gt; out.poa_diffuse ≈ out.poa_sky_diffuse + out.poa_ground_diffuse
 true
 
-julia&gt; isapprox(out.poa_global, 962.9920322637975; atol=1e-6)
-true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/irradiance.jl#L579-L748">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.haydavies"><a class="docstring-binding" href="#PVlib.haydavies"><code>PVlib.haydavies</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">haydavies(
+julia&gt; isapprox(out.poa_global, 962.9920322637975; atol = 1e-6)
+true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/irradiance.jl#L415-L516">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.haydavies-NTuple{7, Real}"><a class="docstring-binding" href="#PVlib.haydavies-NTuple{7, Real}"><code>PVlib.haydavies</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">haydavies(
     surface_tilt::Real,
     surface_azimuth::Real,
     dhi::Real,
     dni::Real,
     dni_extra::Real,
-    solar_zenith::Union{Nothing, Real}=nothing,
-    solar_azimuth::Union{Nothing, Real}=nothing,
+    solar_zenith::Real,
+    solar_azimuth::Real
 ) -&gt; Real
 
 haydavies(
-    surface_tilt::Real,
-    surface_azimuth::Real,
+    surface_tilt::Union{Real, AbstractVector{&lt;:Real}},
+    surface_azimuth::Union{Real, AbstractVector{&lt;:Real}},
     dhi::AbstractVector{&lt;:Real},
     dni::AbstractVector{&lt;:Real},
     dni_extra::AbstractVector{&lt;:Real},
-    solar_zenith::Union{Nothing, AbstractVector{&lt;:Real}}=nothing,
-    solar_azimuth::Union{Nothing, AbstractVector{&lt;:Real}}=nothing,
-) -&gt; AbstractVector{&lt;:Real}
-
-haydavies(
-    surface_tilt::AbstractVector{&lt;:Real},
-    surface_azimuth::Real,
-    dhi::AbstractVector{&lt;:Real},
-    dni::AbstractVector{&lt;:Real},
-    dni_extra::AbstractVector{&lt;:Real},
-    solar_zenith::Union{Nothing, AbstractVector{&lt;:Real}}=nothing,
-    solar_azimuth::Union{Nothing, AbstractVector{&lt;:Real}}=nothing,
-) -&gt; AbstractVector{&lt;:Real}
-
-haydavies(
-    surface_tilt::Real,
-    surface_azimuth::AbstractVector{&lt;:Real},
-    dhi::AbstractVector{&lt;:Real},
-    dni::AbstractVector{&lt;:Real},
-    dni_extra::AbstractVector{&lt;:Real},
-    solar_zenith::Union{Nothing, AbstractVector{&lt;:Real}}=nothing,
-    solar_azimuth::Union{Nothing, AbstractVector{&lt;:Real}}=nothing,
-) -&gt; AbstractVector{&lt;:Real}
-
-haydavies(
-    surface_tilt::AbstractVector{&lt;:Real},
-    surface_azimuth::AbstractVector{&lt;:Real},
-    dhi::AbstractVector{&lt;:Real},
-    dni::AbstractVector{&lt;:Real},
-    dni_extra::AbstractVector{&lt;:Real},
-    solar_zenith::Union{Nothing, AbstractVector{&lt;:Real}}=nothing,
-    solar_azimuth::Union{Nothing, AbstractVector{&lt;:Real}}=nothing,
-) -&gt; AbstractVector{&lt;:Real}</code></pre><p>Compute plane-of-array (POA) sky diffuse irradiance using the Hay &amp; Davies model.</p><p><strong>Arguments:</strong></p><ul><li><code>surface_tilt</code>: Surface tilt angle(s) (degrees)</li><li><code>surface_azimuth</code>: Surface azimuth angle(s) (degrees)</li><li><code>dhi</code>: Diffuse horizontal irradiance (W/m^2)</li><li><code>dni</code>: Direct normal irradiance (W/m^2)</li><li><code>dni_extra</code>: Extraterrestrial direct normal irradiance (W/m^2)</li><li><code>solar_zenith</code>: Solar zenith angle(s) (degrees)</li><li><code>solar_azimuth</code>: Solar azimuth angle(s) (degrees)</li></ul><p><strong>Returns:</strong></p><ul><li>POA sky diffuse irradiance value(s) (W/m^2)</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/irradiance.jl#L106-L170">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.panel_tilt_azimuth"><a class="docstring-binding" href="#PVlib.panel_tilt_azimuth"><code>PVlib.panel_tilt_azimuth</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">panel_tilt_azimuth(
+    solar_zenith::AbstractVector{&lt;:Real},
+    solar_azimuth::AbstractVector{&lt;:Real}
+) -&gt; Vector{&lt;:Real}</code></pre><p>Compute plane-of-array (POA) sky diffuse irradiance using the Hay &amp; Davies model.</p><p>For vectorized calls, <code>dhi</code>, <code>dni</code>, <code>dni_extra</code>, <code>solar_zenith</code>, and <code>solar_azimuth</code> must have the same length. <code>surface_tilt</code> and <code>surface_azimuth</code> may be either scalars or vectors of the same length.</p><p><strong>Arguments:</strong></p><ul><li><code>surface_tilt</code>: Surface tilt angle(s), in degrees.</li><li><code>surface_azimuth</code>: Surface azimuth angle(s), in degrees.</li><li><code>dhi</code>: Diffuse horizontal irradiance, in W/m².</li><li><code>dni</code>: Direct normal irradiance, in W/m².</li><li><code>dni_extra</code>: Extraterrestrial direct normal irradiance, in W/m².</li><li><code>solar_zenith</code>: Solar zenith angle(s), in degrees.</li><li><code>solar_azimuth</code>: Solar azimuth angle(s), in degrees.</li></ul><p><strong>Returns:</strong></p><ul><li>POA sky diffuse irradiance value(s), in W/m².</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/irradiance.jl#L109-L149">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.panel_tilt_azimuth"><a class="docstring-binding" href="#PVlib.panel_tilt_azimuth"><code>PVlib.panel_tilt_azimuth</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">panel_tilt_azimuth(
     motion::AbstractMatrix{&lt;:Real},
     install_tilt_deg::Real = 0.0,
     install_azimuth_deg::Real = 0.0,
     yaw_offset_deg::Real = 0.0
-) -&gt; (tilt, azimuth)
+) -&gt; (tilt, azimuth, nz)
 
 panel_tilt_azimuth(
     motion::AbstractVector{&lt;:Real},
     install_tilt_deg::Real = 0.0,
     install_azimuth_deg::Real = 0.0,
     yaw_offset_deg::Real = 0.0
-) -&gt; (tilt, azimuth)</code></pre><p>Compute the panel tilt and azimuth time series from a 6-DOF motion array.</p><p>This function interprets columns 4–6 of <code>motion</code> as roll, pitch, and yaw, respectively, and applies <code>yaw_offset_deg</code> as an offset to the yaw channel. The panel normal in the world frame is computed by rotating the installed panel normal by the body motion. Tilt is computed from the vertical component of the normal, and azimuth is computed from the horizontal components.</p><p>Azimuth is returned in degrees, clockwise from North (ENU), mapped to ([0, 360]).</p><p><strong>Arguments:</strong></p><ul><li><code>motion</code>: Array with roll, pitch, yaw in columns 4–6 (radians), interpreted in ZYX Euler order</li><li><code>install_tilt_deg</code>: Initial panel tilt angle relative to the body frame (degrees)</li><li><code>install_azimuth_deg</code>: Initial panel azimuth angle relative to the body frame (degrees)</li><li><code>yaw_offset_deg</code>: Initial yaw offset added to the yaw channel (degrees)</li></ul><p><strong>Returns:</strong></p><ul><li><code>tilt</code>: Vector of panel tilt angles (degrees), in ([0, 180])</li><li><code>azimuth</code>: Vector of panel azimuth angles (degrees), in ([0, 360)), clockwise from North (ENU)</li></ul><pre><code class="language-julia-repl hljs">julia&gt; motion = 0.2*ones(1, 6);
+) -&gt; (tilt, azimuth, nz)</code></pre><p>Compute the panel tilt and azimuth time series from a 6-DOF motion array.</p><p>This function interprets columns 4–6 of <code>motion</code> as roll, pitch, and yaw, respectively, and applies <code>yaw_offset_deg</code> as an offset to the yaw channel. The panel normal in the world frame is computed by rotating the installed panel normal by the body motion. Tilt is computed from the vertical component of the normal, and azimuth is computed from the horizontal components.</p><p>Azimuth is returned in degrees, clockwise from North (ENU), mapped to ([0, 360]).</p><p><strong>Arguments:</strong></p><ul><li><code>motion</code>: Array with roll, pitch, yaw in columns 4–6 (radians), interpreted in ZYX Euler order</li><li><code>install_tilt_deg</code>: Initial panel tilt angle relative to the body frame (degrees)</li><li><code>install_azimuth_deg</code>: Initial panel azimuth angle relative to the body frame (degrees)</li><li><code>yaw_offset_deg</code>: Initial yaw offset added to the yaw channel (degrees)</li></ul><p><strong>Returns:</strong></p><ul><li><code>tilt</code>: Vector of panel tilt angles (degrees), in ([0, 180])</li><li><code>azimuth</code>: Vector of panel azimuth angles (degrees), in ([0, 360)), clockwise from North (ENU)</li></ul><pre><code class="language-julia-repl hljs">julia&gt; motion = 0.2*ones(1, 6);
 
 julia&gt; tilt, azimuth = panel_tilt_azimuth(motion);
 
-julia&gt; isapprox(tilt[1], 16.15129532916803; atol=1e-6)
+julia&gt; isapprox(tilt[1], 16.15129532916803; atol = 1e-6)
 true
 
-julia&gt; isapprox(azimuth[1], 124.11762388541732; atol=1e-6)
-true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/floating_utilities.jl#L16-L62">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.read_solar_inverter"><a class="docstring-binding" href="#PVlib.read_solar_inverter"><code>PVlib.read_solar_inverter</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">read_solar_inverter(
+julia&gt; isapprox(azimuth[1], 124.11762388541732; atol = 1e-6)
+true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/floating_utilities.jl#L16-L64">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.read_solar_inverter"><a class="docstring-binding" href="#PVlib.read_solar_inverter"><code>PVlib.read_solar_inverter</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">read_solar_inverter(
     inverter_name=&quot;ABB: MICRO-0.25-I-OUTD-US-208 [208V]&quot;,
     inverter_filename=&quot;sam-library-cec-inverters-2019-03-05.csv&quot;,
     directory=joinpath(@__DIR__, &quot;..&quot;, &quot;data&quot;),
@@ -408,13 +326,31 @@ true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://
     T=Float64
 ) -&gt; SolarInverter{T}</code></pre><p>Load inverter parameters from a CEC/SAM inverter library CSV and return the entry matching <code>inverter_name</code>.</p><p><strong>Arguments:</strong></p><ul><li><code>inverter_name</code>: Name of the inverter in the local CSV file</li><li><code>inverter_filename</code>: CSV filename</li><li><code>directory</code>: Directory containing the CSV <code>inverter_filename</code></li><li><code>header_rows::Integer</code>: Number of header rows in the CSV file</li><li><code>skip_rows::Integer</code>: Number of rows to skip at the beginning of the CSV file</li><li><code>T::Type</code>: Numeric type for stored inverter parameters</li></ul><p><strong>Returns:</strong></p><ul><li><code>SolarInverter{T}</code>: Solar inverter parameters</li></ul><pre><code class="language-julia-repl hljs">julia&gt; pv_inverter = read_solar_inverter(&quot;ABB: MICRO-0.25-I-OUTD-US-208 [208V]&quot;);
 
-julia&gt; cols = [:name,:vac,:pso,:paco,:pdco,:vdco,:c0,:c1,:c2,:c3,:pnt,:vdcmax,:idcmax,:mppt_low,:mppt_high,:cec_date,:cec_type];
+julia&gt; cols = [
+           :name,
+           :vac,
+           :pso,
+           :paco,
+           :pdco,
+           :vdco,
+           :c0,
+           :c1,
+           :c2,
+           :c3,
+           :pnt,
+           :vdcmax,
+           :idcmax,
+           :mppt_low,
+           :mppt_high,
+           :cec_date,
+           :cec_type,
+       ];
 
 julia&gt; fieldnames(typeof(pv_inverter)) == Tuple(cols)
 true
 
 julia&gt; pv_inverter.pdco
-259.588593</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/inverter.jl#L70-L104">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.read_solar_module"><a class="docstring-binding" href="#PVlib.read_solar_module"><code>PVlib.read_solar_module</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">read_solar_module(
+259.588593</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/inverter.jl#L72-L126">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.read_solar_module"><a class="docstring-binding" href="#PVlib.read_solar_module"><code>PVlib.read_solar_module</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">read_solar_module(
     module_name=&quot;Canadian Solar CS5P-220M [ 2009]&quot;,
     module_filename=&quot;sam-library-sandia-modules-2015-6-30.csv&quot;,
     directory=joinpath(@__DIR__, &quot;..&quot;, &quot;data&quot;),
@@ -423,13 +359,57 @@ julia&gt; pv_inverter.pdco
     T=Float64
 ) -&gt; SolarModule{T}</code></pre><p>Load module parameters from a SAM/Sandia module library CSV and return the entry matching <code>module_name</code>.</p><p><strong>Arguments:</strong></p><ul><li><code>module_name</code>: Name of the module in the local CSV file (matched against the <code>Name</code> column)</li><li><code>module_filename</code>: CSV filename</li><li><code>directory</code>: Directory containing the CSV <code>module_filename</code></li><li><code>header_rows</code>: Number of header rows in the CSV file</li><li><code>skip_rows</code>: Number of rows to skip at the beginning of the CSV file</li><li><code>T::Type</code>: Numeric type for stored module parameters</li></ul><p><strong>Returns:</strong></p><ul><li><code>SolarModule{T}</code>: Solar module parameters</li></ul><pre><code class="language-julia-repl hljs">julia&gt; pv_module = read_solar_module(&quot;Canadian Solar CS5P-220M [ 2009]&quot;);
 
-julia&gt; cols = [:name,:vintage,:area,:material,:cells_in_series,:parallel_strings,:isco,:voco,:impo,:vmpo,:aisc,:aimp,:c0,:c1,:bvoco,:mbvoc,:bvmpo,:mbvmp,:n,:c2,:c3,:a0,:a1,:a2,:a3,:a4,:b0,:b1,:b2,:b3,:b4,:b5,:dtc,:fd,:a,:b,:c4,:c5,:ixo,:ixxo,:c6,:c7,:notes];
+julia&gt; cols = [
+           :name,
+           :vintage,
+           :area,
+           :material,
+           :cells_in_series,
+           :parallel_strings,
+           :isco,
+           :voco,
+           :impo,
+           :vmpo,
+           :aisc,
+           :aimp,
+           :c0,
+           :c1,
+           :bvoco,
+           :mbvoc,
+           :bvmpo,
+           :mbvmp,
+           :n,
+           :c2,
+           :c3,
+           :a0,
+           :a1,
+           :a2,
+           :a3,
+           :a4,
+           :b0,
+           :b1,
+           :b2,
+           :b3,
+           :b4,
+           :b5,
+           :dtc,
+           :fd,
+           :a,
+           :b,
+           :c4,
+           :c5,
+           :ixo,
+           :ixxo,
+           :c6,
+           :c7,
+           :notes,
+       ];
 
 julia&gt; fieldnames(typeof(pv_module)) == Tuple(cols)
 true
 
-julia&gt; isapprox(pv_module.isco, 5.09115; atol=1e-6)
-true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/solar_module.jl#L154-L189">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.rolling_average_sapm_cell_temperature-Tuple{AbstractVector{&lt;:TotalIrradiance}, WeatherSample}"><a class="docstring-binding" href="#PVlib.rolling_average_sapm_cell_temperature-Tuple{AbstractVector{&lt;:TotalIrradiance}, WeatherSample}"><code>PVlib.rolling_average_sapm_cell_temperature</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">rolling_average_sapm_cell_temperature(
+julia&gt; isapprox(pv_module.isco, 5.09115; atol = 1e-6)
+true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/solar_module.jl#L157-L238">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.rolling_average_sapm_cell_temperature-Tuple{AbstractVector{&lt;:TotalIrradiance}, Union{WeatherSample, AbstractVector{&lt;:WeatherSample}}}"><a class="docstring-binding" href="#PVlib.rolling_average_sapm_cell_temperature-Tuple{AbstractVector{&lt;:TotalIrradiance}, Union{WeatherSample, AbstractVector{&lt;:WeatherSample}}}"><code>PVlib.rolling_average_sapm_cell_temperature</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">rolling_average_sapm_cell_temperature(
     total_irradiance::AbstractVector{&lt;:TotalIrradiance},
     weather_data::WeatherSample;
     time_window::Real=5 * 60.0,
@@ -437,37 +417,63 @@ true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://
     b::Real=-0.0594,
     deltaT::Real=3.0,
     irrad_ref::Real=1000.0
-) -&gt; Vector{CellTemperature}</code></pre><p>Compute SAPM cell temperature and apply a trailing rolling average over a specified time window.</p><p>The model first computes cell temperature using <a href="#PVlib.sapm_cell_temperature-Tuple{TotalIrradiance, WeatherSample}"><code>sapm_cell_temperature</code></a>, then applies a trailing rolling mean over the previous <code>time_window</code> seconds, including the current sample. The time step is assumed to be uniform and is inferred from the first two timestamps.</p><p><strong>Arguments:</strong></p><ul><li><code>total_irradiance</code>: Total irradiance input(s) containing at least <code>time</code></li><li><code>weather_data</code>: Weather input(s) required by <a href="#PVlib.sapm_cell_temperature-Tuple{TotalIrradiance, WeatherSample}"><code>sapm_cell_temperature</code></a></li><li><code>time_window</code>: Width of the trailing rolling-average window in seconds</li><li><code>a</code>, <code>b</code>: Empirical coefficients for the module temperature model</li><li><code>deltaT</code>: Cell-to-module temperature difference at reference irradiance (°C)</li><li><code>irrad_ref</code>: Reference irradiance used for scaling <code>deltaT</code> (W/m^2)</li></ul><p><strong>Returns:</strong></p><ul><li>Vector of <code>CellTemperature</code> values with timestamps taken from <code>total_irradiance</code> and temperatures equal to the trailing rolling average of SAPM cell temperature</li></ul><pre><code class="language-julia-repl hljs">julia&gt; using TimeZones
+) -&gt; Vector{CellTemperature}</code></pre><p>Compute SAPM cell temperature and apply a trailing rolling average over a specified time window.</p><p>The model first computes cell temperature using <a href="#PVlib.sapm_cell_temperature-Tuple{TotalIrradiance, WeatherSample}"><code>sapm_cell_temperature</code></a>, then applies a centered rolling mean over the <code>time_window</code> seconds, including the current sample. The time step is assumed to be uniform and is inferred from the first two timestamps.</p><p><strong>Arguments:</strong></p><ul><li><code>total_irradiance</code>: Total irradiance input(s) containing at least <code>time</code></li><li><code>weather_data</code>: Weather input(s) required by <a href="#PVlib.sapm_cell_temperature-Tuple{TotalIrradiance, WeatherSample}"><code>sapm_cell_temperature</code></a></li><li><code>time_window</code>: Width of the trailing rolling-average window in seconds</li><li><code>a</code>, <code>b</code>: Empirical coefficients for the module temperature model</li><li><code>deltaT</code>: Cell-to-module temperature difference at reference irradiance (°C)</li><li><code>irrad_ref</code>: Reference irradiance used for scaling <code>deltaT</code> (W/m^2)</li></ul><p><strong>Returns:</strong></p><ul><li>Vector of <code>CellTemperature</code> values with timestamps taken from <code>total_irradiance</code> and temperatures equal to the trailing rolling average of SAPM cell temperature</li></ul><pre><code class="language-julia-repl hljs">julia&gt; using TimeZones
 
 julia&gt; total_irradiance = [
-            TotalIrradiance(
-            ZonedDateTime(2023, 1, 1, tz&quot;America/Denver&quot;),
-                1000.0, 0.0, 0.0, 0.0, 0.0
-            )
-            TotalIrradiance(
-                ZonedDateTime(2023, 1, 2, tz&quot;America/Denver&quot;),
-                1000.0, 0.0, 0.0, 0.0, 0.0
-            )
-        ];
+           TotalIrradiance(
+               ZonedDateTime(2023, 1, 1, tz&quot;America/Denver&quot;),
+               1000.0,
+               0.0,
+               0.0,
+               0.0,
+               0.0,
+           )
+           TotalIrradiance(
+               ZonedDateTime(2023, 1, 2, tz&quot;America/Denver&quot;),
+               1000.0,
+               0.0,
+               0.0,
+               0.0,
+               0.0,
+           )
+       ];
 
-julia&gt; weather_data = WeatherSample{Float64}(
-            ZonedDateTime(2023, 1, 1, tz&quot;America/Denver&quot;),
-            1.0, 1.0, 1.0,               # ghi, dni, dhi (unused here)
-            25.0,                        # temp_air (C)
-            1.0,                         # relative_humidity (unused here)
-            20.0,                        # temp_dewpoint (unused here)
-            101325.0,                    # pressure (unused here)
-            1.0,                         # wind_speed (m/s)
-            1.0,                         # wind_direction (unused here)
-            0.1,                         # albedo (unused here)
-        );
+julia&gt; weather_data = [
+           WeatherSample{Float64}(
+               time = ZonedDateTime(2023, 1, 1, tz&quot;America/Denver&quot;),
+               ghi = 1.0,
+               dni = 1.0,
+               dhi = 1.0,
+               temp_air = 25.0,
+               temp_dew = 20.0,
+               relative_humidity = 1.0,
+               pressure = 101325.0,
+               wind_speed = 1.0,
+               wind_direction = 1.0,
+               albedo = 0.1,
+           ),
+           WeatherSample{Float64}(
+               time = ZonedDateTime(2023, 1, 2, tz&quot;America/Denver&quot;),
+               ghi = 1.0,
+               dni = 1.0,
+               dhi = 1.0,
+               temp_air = 25.0,
+               temp_dew = 20.0,
+               relative_humidity = 1.0,
+               pressure = 101325.0,
+               wind_speed = 1.0,
+               wind_direction = 1.0,
+               albedo = 0.1,
+           ),
+       ];
 
-julia&gt; cell_temperature = rolling_average_sapm_cell_temperature(total_irradiance, weather_data);
+julia&gt; cell_temperature = rolling_average_sapm_cell_temperature(total_irradiance, weather_data); # 5 minute rolling average
 
-julia&gt; isapprox(cell_temperature[1].cell_temperature,  57.3225; atol=1e-3)
-true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/floating_utilities.jl#L277-L337">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.sandia_ac_power-Tuple{SolarInverter, DCComponents}"><a class="docstring-binding" href="#PVlib.sandia_ac_power-Tuple{SolarInverter, DCComponents}"><code>PVlib.sandia_ac_power</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">sandia_ac_power(
-    inverter, dc_power
-) -&gt; ac_power</code></pre><p>Compute the AC power from DC operating point(s) using the Sandia inverter model.</p><p><strong>Arguments:</strong></p><ul><li><code>inverter::SolarInverter</code>: Inverter properties</li><li><code>dc_power::DCComponents</code> or <code>AbstractVector{&lt;:DCComponents}</code>: DC operating point(s) for a photovoltaic system over time</li></ul><p><strong>Returns:</strong></p><ul><li><code>ac_power::ACPower</code> or <code>Vector{&lt;:ACPower}</code>: AC power over time (W)</li></ul><pre><code class="language-julia-repl hljs">julia&gt; using TimeZones
+julia&gt; isapprox(cell_temperature[1].cell_temperature, 57.3225; atol = 1e-3)
+true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/floating_utilities.jl#L315-L402">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.sandia_ac_power-Tuple{SolarInverter, DCComponents}"><a class="docstring-binding" href="#PVlib.sandia_ac_power-Tuple{SolarInverter, DCComponents}"><code>PVlib.sandia_ac_power</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">sandia_ac_power(
+    pv_inverter::SolarInverter,
+    dc_components::DCComponents
+) -&gt; ACPower</code></pre><p>Compute the AC power from DC operating point(s) using the Sandia inverter model.</p><p><strong>Arguments:</strong></p><ul><li><code>inverter::SolarInverter</code>: Inverter properties</li><li><code>dc_power::DCComponents</code> or <code>AbstractVector{&lt;:DCComponents}</code>: DC operating point(s) for a photovoltaic system over time</li></ul><p><strong>Returns:</strong></p><ul><li><code>ac_power::ACPower</code> or <code>Vector{&lt;:ACPower}</code>: AC power over time (W)</li></ul><pre><code class="language-julia-repl hljs">julia&gt; using TimeZones
 
 julia&gt; dc_power = DCComponents(
            ZonedDateTime(2023, 1, 1, tz&quot;America/Denver&quot;),
@@ -484,8 +490,8 @@ julia&gt; pv_inverter = read_solar_inverter(&quot;ABB: MICRO-0.25-I-OUTD-US-208 
 
 julia&gt; ac_power = sandia_ac_power(pv_inverter, dc_power);
 
-julia&gt; isapprox(ac_power.ac_power, 17.615580191975287; atol=1e-6)
-true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/inverter.jl#L150-L187">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.sapm_cell_temperature-Tuple{TotalIrradiance, WeatherSample}"><a class="docstring-binding" href="#PVlib.sapm_cell_temperature-Tuple{TotalIrradiance, WeatherSample}"><code>PVlib.sapm_cell_temperature</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">sapm_cell_temperature(
+julia&gt; isapprox(ac_power.ac_power, 17.615580191975287; atol = 1e-6)
+true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/inverter.jl#L166-L206">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.sapm_cell_temperature-Tuple{TotalIrradiance, WeatherSample}"><a class="docstring-binding" href="#PVlib.sapm_cell_temperature-Tuple{TotalIrradiance, WeatherSample}"><code>PVlib.sapm_cell_temperature</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">sapm_cell_temperature(
     total_irradiance::TotalIrradiance,
     weather_data::WeatherSample;
     a::Real=-3.47,
@@ -496,41 +502,40 @@ true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://
 
 sapm_cell_temperature(
     total_irradiance::AbstractVector{&lt;:TotalIrradiance},
-    weather_data::AbstractVector{&lt;:WeatherSample};
+    weather_data::Union{WeatherSample, AbstractVector{&lt;:WeatherSample}};
     a::Real=-3.47,
     b::Real=-0.0594,
     deltaT::Real=3.0,
     irrad_ref::Real=1000.0
-) -&gt; Vector{&lt;:CellTemperature}
+) -&gt; Vector{&lt;:CellTemperature}</code></pre><p>Compute SAPM cell temperature from SAPM module temperature and POA irradiance.</p><p>For vectorized calls, <code>total_irradiance</code> determines the output length. <code>weather_data</code> may be either a single <code>WeatherSample</code> reused for all entries or a vector matching the length of <code>total_irradiance</code>.</p><p><strong>Arguments:</strong></p><ul><li><code>total_irradiance</code>: POA irradiance input(s) containing at least <code>poa_global</code>, in W/m².</li><li><code>weather_data</code>: Weather input(s) containing at least <code>wind_speed</code>, in m/s, and <code>temp_air</code>, in °C.</li><li><code>a</code>, <code>b</code>: Empirical coefficients for the SAPM module temperature model.</li><li><code>deltaT</code>: Cell-to-module temperature difference at reference irradiance, in °C.</li><li><code>irrad_ref</code>: Reference irradiance used for scaling <code>deltaT</code>, in W/m².</li></ul><p><strong>Returns:</strong></p><ul><li>Cell temperature(s), in °C, as <code>CellTemperature</code> or <code>Vector{&lt;:CellTemperature}</code>.</li></ul><pre><code class="language-julia-repl hljs">julia&gt; using TimeZones
 
-sapm_cell_temperature(
-    total_irradiance::AbstractVector{&lt;:TotalIrradiance},
-    weather_data::WeatherSample;
-    a::Real=-3.47,
-    b::Real=-0.0594,
-    deltaT::Real=3.0,
-    irrad_ref::Real=1000.0
-) -&gt; Vector{&lt;:CellTemperature}</code></pre><p>Compute SAPM cell temperature from SAPM module temperature and POA irradiance.</p><p><strong>Arguments:</strong></p><ul><li><code>total_irradiance</code>: POA irradiance input(s) containing at least <code>poa_global</code> (W/m^2)</li><li><code>weather_data</code>: Weather input(s) containing at least <code>wind_speed</code> (m/s) and <code>temp_air</code> (°C)</li><li><code>a</code>, <code>b</code>: Empirical coefficients for the module temperature model</li><li><code>deltaT</code>: Cell-to-module temperature difference at reference irradiance (°C)</li><li><code>irrad_ref</code>: Reference irradiance used for scaling <code>deltaT</code> (W/m^2)</li></ul><p><strong>Returns:</strong></p><ul><li>Cell temperature(s) (°C), as <code>CellTemperature</code> or <code>Vector{&lt;:CellTemperature}</code></li></ul><pre><code class="language-julia-repl hljs">julia&gt; using TimeZones
-
-julia&gt; total_irradiance = TotalIrradiance(ZonedDateTime(2023, 1, 1, tz&quot;America/Denver&quot;),
-           1000.0, 0.0, 0.0, 0.0, 0.0);
+julia&gt; total_irradiance = TotalIrradiance(
+           ZonedDateTime(2023, 1, 1, tz&quot;America/Denver&quot;),
+           1000.0,
+           0.0,
+           0.0,
+           0.0,
+           0.0,
+       );
 
 julia&gt; weather_data = WeatherSample{Float64}(
-            ZonedDateTime(2023, 1, 1, tz&quot;America/Denver&quot;),
-            1.0, 1.0, 1.0,               # ghi, dni, dhi (unused here)
-            25.0,                        # temp_air (C)
-            1.0,                         # relative_humidity (unused here)
-            20.0,                        # temp_dewpoint (unused here)
-            101325.0,                    # pressure (unused here)
-            1.0,                         # wind_speed (m/s)
-            1.0,                         # wind_direction (unused here)
-            0.1,                         # albedo (unused here)
-        );
+           ZonedDateTime(2023, 1, 1, tz&quot;America/Denver&quot;),
+           1.0,        # ghi
+           1.0,        # dni
+           1.0,        # dhi
+           25.0,       # temp_air
+           20.0,       # temp_dew
+           1.0,        # relative_humidity
+           101325.0,   # pressure
+           1.0,        # wind_speed
+           1.0,        # wind_direction
+           0.1,        # albedo
+       );
 
 julia&gt; cell_temp = sapm_cell_temperature(total_irradiance, weather_data);
 
-julia&gt; isapprox(cell_temp.cell_temperature, 57.322504092500964; atol=1e-6)
-true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/temperature.jl#L158-L221">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.sapm_dc_components"><a class="docstring-binding" href="#PVlib.sapm_dc_components"><code>PVlib.sapm_dc_components</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">sapm_dc_components(
+julia&gt; isapprox(cell_temp.cell_temperature, 57.322504092500964; atol = 1e-6)
+true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/temperature.jl#L159-L227">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.sapm_dc_components"><a class="docstring-binding" href="#PVlib.sapm_dc_components"><code>PVlib.sapm_dc_components</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">sapm_dc_components(
     pv_module::SolarModule,
     effective_irradiance::EffectiveIrradiance,
     cell_temperature::CellTemperature,
@@ -542,8 +547,8 @@ true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://
 
 sapm_dc_components(
     pv_module::SolarModule,
-    effective_irradiance::Vector{&lt;:EffectiveIrradiance},
-    cell_temperature::Vector{&lt;:CellTemperature},
+    effective_irradiance::AbstractVector{&lt;:EffectiveIrradiance},
+    cell_temperature::AbstractVector{&lt;:CellTemperature},
     temperature_ref::Real=25.0,
     irradiance_ref::Real=1000.0,
     q::Real=1.602176634e-19,
@@ -552,17 +557,18 @@ sapm_dc_components(
 
 julia&gt; pv_module = read_solar_module(&quot;Canadian Solar CS5P-220M [ 2009]&quot;);
 
-julia&gt; effective_irradiance = EffectiveIrradiance(ZonedDateTime(2023, 1, 1, tz&quot;America/Denver&quot;), 800);  # effective irradiance (W/m^2)
+julia&gt; effective_irradiance =
+           EffectiveIrradiance(ZonedDateTime(2023, 1, 1, tz&quot;America/Denver&quot;), 800);  # effective irradiance (W/m^2)
 
 julia&gt; cell_temp = CellTemperature(ZonedDateTime(2023, 1, 1, tz&quot;America/Denver&quot;), 25);   # cell temperature (C)
 
 julia&gt; dc_components = sapm_dc_components(pv_module, effective_irradiance, cell_temp);
 
-julia&gt; fieldnames(typeof(dc_components)) == (:time,:i_sc,:i_mp,:v_oc,:v_mp,:p_mp,:i_x,:i_xx)
+julia&gt; fieldnames(typeof(dc_components)) == (:time, :i_sc, :i_mp, :v_oc, :v_mp, :p_mp, :i_x, :i_xx)
 true
 
 julia&gt; dc_components.i_sc
-4.07292</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/solar_module.jl#L703-L755">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.sapm_dc_components_shaded"><a class="docstring-binding" href="#PVlib.sapm_dc_components_shaded"><code>PVlib.sapm_dc_components_shaded</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">sapm_dc_components_shaded(
+4.07292</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/solar_module.jl#L499-L554">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.sapm_dc_components_shaded"><a class="docstring-binding" href="#PVlib.sapm_dc_components_shaded"><code>PVlib.sapm_dc_components_shaded</code></a> — <span class="docstring-category">Function</span></summary><section><div><pre><code class="language-julia hljs">sapm_dc_components_shaded(
     pv_module::SolarModule,
     effective_irradiance::EffectiveIrradiance,
     cell_temperature::CellTemperature,
@@ -588,25 +594,18 @@ julia&gt; power_norm = 0.9;
 
 julia&gt; pv_module = read_solar_module(&quot;Canadian Solar CS5P-220M [ 2009]&quot;);
 
-julia&gt; effective_irradiance = EffectiveIrradiance(ZonedDateTime(2023, 1, 1, tz&quot;America/Denver&quot;), 800);  # effective irradiance (W/m^2)
+julia&gt; effective_irradiance =
+           EffectiveIrradiance(ZonedDateTime(2023, 1, 1, tz&quot;America/Denver&quot;), 800);  # effective irradiance (W/m^2)
 
 julia&gt; cell_temperature = CellTemperature(ZonedDateTime(2023, 1, 1, tz&quot;America/Denver&quot;), 25);   # cell temperature (C)
 
-julia&gt; dc_unshaded = sapm_dc_components(
-           pv_module,
-           effective_irradiance,
-           cell_temperature
-       );
+julia&gt; dc_unshaded = sapm_dc_components(pv_module, effective_irradiance, cell_temperature);
 
-julia&gt; dc_shaded = sapm_dc_components_shaded(
-           pv_module,
-           effective_irradiance,
-           cell_temperature,
-           power_norm
-       );
+julia&gt; dc_shaded =
+           sapm_dc_components_shaded(pv_module, effective_irradiance, cell_temperature, power_norm);
 
 julia&gt; isapprox(dc_shaded.p_mp, dc_unshaded.p_mp * power_norm)
-true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/floating_utilities.jl#L655-L728">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.sapm_effective_irradiance-Tuple{TotalIrradiance, SolarModule, SolarPosition, Real, Real, Real}"><a class="docstring-binding" href="#PVlib.sapm_effective_irradiance-Tuple{TotalIrradiance, SolarModule, SolarPosition, Real, Real, Real}"><code>PVlib.sapm_effective_irradiance</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">sapm_effective_irradiance(
+true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/floating_utilities.jl#L734-L802">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.sapm_effective_irradiance-Tuple{TotalIrradiance, SolarModule, SolarPosition, Real, Real, Real}"><a class="docstring-binding" href="#PVlib.sapm_effective_irradiance-Tuple{TotalIrradiance, SolarModule, SolarPosition, Real, Real, Real}"><code>PVlib.sapm_effective_irradiance</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">sapm_effective_irradiance(
     total_irradiance::TotalIrradiance,
     pv_module::SolarModule,
     solar_position::SolarPosition,
@@ -616,78 +615,22 @@ true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://
 ) -&gt; EffectiveIrradiance
 
 sapm_effective_irradiance(
-    total_irradiance::Vector{&lt;:TotalIrradiance},
+    total_irradiance::AbstractVector{&lt;:TotalIrradiance},
     pv_module::SolarModule,
-    solar_position::Vector{&lt;:SolarPosition},
-    surface_tilt::Real,
-    surface_azimuth::Real,
+    solar_position::Union{SolarPosition, AbstractVector{&lt;:SolarPosition}},
+    surface_tilt::Union{Real, AbstractVector{&lt;:Real}},
+    surface_azimuth::Union{Real, AbstractVector{&lt;:Real}},
     altitude::Real
-) -&gt; Vector{&lt;:EffectiveIrradiance}
+) -&gt; Vector{&lt;:EffectiveIrradiance}</code></pre><p>Compute Sandia Array Performance Model (SAPM) effective irradiance from plane-of-array (POA) irradiance components, module parameters, and solar position.</p><p>For vectorized calls, <code>total_irradiance</code> determines the output length. <code>solar_position</code>, <code>surface_tilt</code>, and <code>surface_azimuth</code> may each be either scalar or vectors matching the length of <code>total_irradiance</code>.</p><p><strong>Arguments:</strong></p><ul><li><code>total_irradiance</code>: POA irradiance component(s), including <code>poa_direct</code> and <code>poa_diffuse</code>.</li><li><code>pv_module</code>: Sandia module parameters, including <code>a0:a4</code>, <code>b0:b5</code>, and <code>fd</code>.</li><li><code>solar_position</code>: Solar position input(s) containing at least <code>apparent_zenith</code> and <code>azimuth</code>.</li><li><code>surface_tilt</code>: Surface tilt angle(s), in degrees.</li><li><code>surface_azimuth</code>: Surface azimuth angle(s), in degrees.</li><li><code>altitude</code>: Site altitude, in meters.</li></ul><p><strong>Returns:</strong></p><ul><li>Effective irradiance value(s), in W/m²-equivalent scaling consistent with the SAPM formulation.</li></ul><pre><code class="language-julia-repl hljs">julia&gt; using TimeZones
 
-sapm_effective_irradiance(
-    total_irradiance::Vector{&lt;:TotalIrradiance},
-    pv_module::SolarModule,
-    solar_position::Vector{&lt;:SolarPosition},
-    surface_tilt::Vector{&lt;:Real},
-    surface_azimuth::Real,
-    altitude::Real
-) -&gt; Vector{&lt;:EffectiveIrradiance}
-
-sapm_effective_irradiance(
-    total_irradiance::Vector{&lt;:TotalIrradiance},
-    pv_module::SolarModule,
-    solar_position::Vector{&lt;:SolarPosition},
-    surface_tilt::Real,
-    surface_azimuth::Vector{&lt;:Real},
-    altitude::Real
-) -&gt; Vector{&lt;:EffectiveIrradiance}
-
-sapm_effective_irradiance(
-    total_irradiance::Vector{&lt;:TotalIrradiance},
-    pv_module::SolarModule,
-    solar_position::Vector{&lt;:SolarPosition},
-    surface_tilt::Vector{&lt;:Real},
-    surface_azimuth::Vector{&lt;:Real},
-    altitude::Real
-) -&gt; Vector{&lt;:EffectiveIrradiance}
-
-sapm_effective_irradiance(
-    total_irradiance::Vector{&lt;:TotalIrradiance},
-    pv_module::SolarModule,
-    solar_position::SolarPosition,
-    surface_tilt::Real,
-    surface_azimuth::Real,
-    altitude::Real
-) -&gt; Vector{&lt;:EffectiveIrradiance}
-
-sapm_effective_irradiance(
-    total_irradiance::Vector{&lt;:TotalIrradiance},
-    pv_module::SolarModule,
-    solar_position::SolarPosition,
-    surface_tilt::Vector{&lt;:Real},
-    surface_azimuth::Real,
-    altitude::Real
-) -&gt; Vector{&lt;:EffectiveIrradiance}
-
-sapm_effective_irradiance(
-    total_irradiance::Vector{&lt;:TotalIrradiance},
-    pv_module::SolarModule,
-    solar_position::SolarPosition,
-    surface_tilt::Real,
-    surface_azimuth::Vector{&lt;:Real},
-    altitude::Real
-) -&gt; Vector{&lt;:EffectiveIrradiance}
-
-sapm_effective_irradiance(
-    total_irradiance::Vector{&lt;:TotalIrradiance},
-    pv_module::SolarModule,
-    solar_position::SolarPosition,
-    surface_tilt::Vector{&lt;:Real},
-    surface_azimuth::Vector{&lt;:Real},
-    altitude::Real
-) -&gt; Vector{&lt;:EffectiveIrradiance}</code></pre><p>Compute Sandia Array Performance Model (SAPM) effective irradiance from plane-of-array (POA) irradiance components, module parameters, and solar position.</p><p><strong>Arguments:</strong></p><ul><li><code>total_irradiance</code>: POA irradiance components, including <code>poa_direct</code> and <code>poa_diffuse</code></li><li><code>pv_module</code>: Sandia module parameters (including <code>a0:a4</code>, <code>b0:b5</code>, and <code>fd</code>)</li><li><code>solar_position</code>: Solar position containing at least <code>apparent_zenith</code> and <code>azimuth</code></li><li><code>surface_tilt</code>: Surface tilt angle (degrees)</li><li><code>surface_azimuth</code>: Surface azimuth angle (degrees)</li><li><code>altitude</code>: Site altitude (meters)</li></ul><p><strong>Returns:</strong></p><ul><li>Effective irradiance value (W/m^2-equivalent scaling consistent with the SAPM formulation)</li></ul><pre><code class="language-julia-repl hljs">julia&gt; using TimeZones
-
-julia&gt; total_irradiance = TotalIrradiance(ZonedDateTime(2023, 1, 1, tz&quot;America/Denver&quot;), 0.0, 500.0, 100.0, 0.0, 0.0);
+julia&gt; total_irradiance = TotalIrradiance(
+           ZonedDateTime(2023, 1, 1, tz&quot;America/Denver&quot;),
+           0.0,
+           500.0,
+           100.0,
+           0.0,
+           0.0,
+       );
 
 julia&gt; solar_pos = SolarPosition(
            ZonedDateTime(2020, 6, 1, 12, 0, 0, tz&quot;UTC&quot;),
@@ -701,10 +644,11 @@ julia&gt; solar_pos = SolarPosition(
 
 julia&gt; pv_module = read_solar_module(&quot;Canadian Solar CS5P-220M [ 2009]&quot;);
 
-julia&gt; effective_irradiance = sapm_effective_irradiance(total_irradiance, pv_module, solar_pos, 30.0, 180.0, 1600.0);
+julia&gt; effective_irradiance =
+           sapm_effective_irradiance(total_irradiance, pv_module, solar_pos, 30.0, 180.0, 1600.0);
 
-julia&gt; isapprox(effective_irradiance.effective_irradiance, 586.1025479220853; atol=1e-6)
-true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/solar_module.jl#L326-L444">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.sapm_module_temperature-Tuple{TotalIrradiance, WeatherSample}"><a class="docstring-binding" href="#PVlib.sapm_module_temperature-Tuple{TotalIrradiance, WeatherSample}"><code>PVlib.sapm_module_temperature</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">sapm_module_temperature(
+julia&gt; isapprox(effective_irradiance.effective_irradiance, 586.1025479220853; atol = 1e-6)
+true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/solar_module.jl#L375-L444">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.sapm_module_temperature-Tuple{TotalIrradiance, WeatherSample}"><a class="docstring-binding" href="#PVlib.sapm_module_temperature-Tuple{TotalIrradiance, WeatherSample}"><code>PVlib.sapm_module_temperature</code></a> — <span class="docstring-category">Method</span></summary><section><div><pre><code class="language-julia hljs">sapm_module_temperature(
     total_irradiance::TotalIrradiance,
     weather_data::WeatherSample;
     a::Real=-3.47,
@@ -713,34 +657,35 @@ true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://
 
 sapm_module_temperature(
     total_irradiance::AbstractVector{&lt;:TotalIrradiance},
-    weather_data::AbstractVector{&lt;:WeatherSample};
+    weather_data::Union{WeatherSample, AbstractVector{&lt;:WeatherSample}};
     a::Real=-3.47,
     b::Real=-0.0594
-) -&gt; Vector{&lt;:ModuleTemperature}
+) -&gt; Vector{&lt;:ModuleTemperature}</code></pre><p>Compute module back-surface temperature using the Sandia Module Temperature Model.</p><p>For vectorized calls, <code>total_irradiance</code> determines the output length. <code>weather_data</code> may be either a single <code>WeatherSample</code> reused for all entries or a vector matching the length of <code>total_irradiance</code>.</p><p><strong>Arguments:</strong></p><ul><li><code>total_irradiance</code>: POA irradiance input(s) containing at least <code>poa_global</code>, in W/m².</li><li><code>weather_data</code>: Weather input(s) containing at least <code>wind_speed</code>, in m/s, and <code>temp_air</code>, in °C.</li><li><code>a</code>, <code>b</code>: Empirical coefficients for the SAPM module temperature model.</li></ul><p><strong>Returns:</strong></p><ul><li>Module back-surface temperature(s), in °C, as <code>ModuleTemperature</code> or <code>Vector{&lt;:ModuleTemperature}</code>.</li></ul><pre><code class="language-julia-repl hljs">julia&gt; using TimeZones
 
-sapm_module_temperature(
-    total_irradiance::AbstractVector{&lt;:TotalIrradiance},
-    weather_data::WeatherSample;
-    a::Real=-3.47,
-    b::Real=-0.0594
-) -&gt; Vector{&lt;:ModuleTemperature}</code></pre><p>Compute module back-surface temperature using the Sandia Module Temperature Model.</p><p><strong>Arguments:</strong></p><ul><li><code>total_irradiance</code>: POA irradiance input(s) containing at least <code>poa_global</code> (W/m^2)</li><li><code>weather_data</code>: Weather input(s) containing at least <code>wind_speed</code> (m/s) and <code>temp_air</code> (°C)</li><li><code>a</code>, <code>b</code>: Empirical coefficients for the temperature model</li></ul><p><strong>Returns:</strong></p><ul><li>Module temperature(s) (°C), as <code>ModuleTemperature</code> or <code>Vector{&lt;:ModuleTemperature}</code></li></ul><pre><code class="language-julia-repl hljs">julia&gt; using TimeZones
-
-julia&gt; total_irradiance = TotalIrradiance(ZonedDateTime(2023, 1, 1, tz&quot;America/Denver&quot;),
-           1000.0, 0.0, 0.0, 0.0, 0.0);
+julia&gt; total_irradiance = TotalIrradiance(
+           ZonedDateTime(2023, 1, 1, tz&quot;America/Denver&quot;),
+           1000.0,
+           0.0,
+           0.0,
+           0.0,
+           0.0,
+       );
 
 julia&gt; weather_data = WeatherSample{Float64}(
-            ZonedDateTime(2023, 1, 1, tz&quot;America/Denver&quot;),
-            1.0, 1.0, 1.0,               # ghi, dni, dhi (unused here)
-            25.0,                        # temp_air (C)
-            1.0,                         # relative_humidity (unused here)
-            20.0,                        # temp_dewpoint (unused here)
-            101325.0,                    # pressure (unused here)
-            1.0,                         # wind_speed (m/s)
-            1.0,                         # wind_direction (unused here)
-            0.1,                         # albedo (unused here)
-        );
+           ZonedDateTime(2023, 1, 1, tz&quot;America/Denver&quot;),
+           1.0,        # ghi
+           1.0,        # dni
+           1.0,        # dhi
+           25.0,       # temp_air
+           20.0,       # temp_dew
+           1.0,        # relative_humidity
+           101325.0,   # pressure
+           1.0,        # wind_speed
+           1.0,        # wind_direction
+           0.1,        # albedo
+       );
 
 julia&gt; module_temp = sapm_module_temperature(total_irradiance, weather_data);
 
-julia&gt; isapprox(module_temp.module_temperature, 54.322504092500964; atol=1e-6)
-true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/temperature.jl#L55-L110">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.ACPower"><a class="docstring-binding" href="#PVlib.ACPower"><code>PVlib.ACPower</code></a> — <span class="docstring-category">Type</span></summary><section><div><p>Sandia inverter-model AC power for a single timestamp.</p><p>Typically computed from DC operating point(s) and an inverter model using <code>sandia_ac_power</code>.</p><p><strong>Fields:</strong></p><ul><li><code>time</code>: Timestamp</li><li><code>ac_power</code>: AC power output (W)</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/inverter.jl#L45-L54">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.CellTemperature"><a class="docstring-binding" href="#PVlib.CellTemperature"><code>PVlib.CellTemperature</code></a> — <span class="docstring-category">Type</span></summary><section><div><pre><code class="language-julia hljs">CellTemperature{T}</code></pre><p>Cell temperature for a single timestamp.</p><p>Typically computed from module temperature and POA irradiance using <code>sapm_cell_temperature</code>.</p><p><strong>Fields:</strong></p><ul><li><code>time</code>: Timestamp</li><li><code>cell_temperature</code>: Cell temperature (°C)</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/temperature.jl#L28-L39">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.DCComponents"><a class="docstring-binding" href="#PVlib.DCComponents"><code>PVlib.DCComponents</code></a> — <span class="docstring-category">Type</span></summary><section><div><pre><code class="language-julia hljs">DCComponents{T}</code></pre><p>SAPM DC operating point summary for a single timestamp.</p><p>Typically computed using <code>sapm_dc_components</code>.</p><p><strong>Fields:</strong></p><ul><li><code>time</code>: Timestamp</li><li><code>i_sc</code>: Short-circuit current (A)</li><li><code>i_mp</code>: Current at maximum power (A)</li><li><code>v_oc</code>: Open-circuit voltage (V)</li><li><code>v_mp</code>: Voltage at maximum power (V)</li><li><code>p_mp</code>: Power at maximum power (W)</li><li><code>i_x</code>: Optional current at (V = 0.5 V_{oc}) (A) (may be <code>nothing</code>)</li><li><code>i_xx</code>: Optional current at (V = 0.5(V<em>{oc} + V</em>{mp})) (A) (may be <code>nothing</code>)</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/solar_module.jl#L103-L119">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.EffectiveIrradiance"><a class="docstring-binding" href="#PVlib.EffectiveIrradiance"><code>PVlib.EffectiveIrradiance</code></a> — <span class="docstring-category">Type</span></summary><section><div><pre><code class="language-julia hljs">EffectiveIrradiance{T}</code></pre><p>SAPM effective irradiance for a single timestamp.</p><p>Typically computed from POA irradiance components, module parameters, and solar position using <code>sapm_effective_irradiance</code>.</p><p><strong>Fields:</strong></p><ul><li><code>time</code>: Timestamp</li><li><code>effective_irradiance</code>: Effective irradiance (SAPM scaling), typically in W/m^2</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/solar_module.jl#L76-L87">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.ModuleTemperature"><a class="docstring-binding" href="#PVlib.ModuleTemperature"><code>PVlib.ModuleTemperature</code></a> — <span class="docstring-category">Type</span></summary><section><div><pre><code class="language-julia hljs">ModuleTemperature{T}</code></pre><p>Module back-surface temperature for a single timestamp.</p><p>Typically computed from POA irradiance and weather inputs using <code>sapm_module_temperature</code>.</p><p><strong>Fields:</strong></p><ul><li><code>time</code>: Timestamp</li><li><code>module_temperature</code>: Module temperature (°C)</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/temperature.jl#L1-L12">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.SolarInverter"><a class="docstring-binding" href="#PVlib.SolarInverter"><code>PVlib.SolarInverter</code></a> — <span class="docstring-category">Type</span></summary><section><div><pre><code class="language-julia hljs">SolarInverter{T}</code></pre><p>Container for CEC/SAM inverter parameters.</p><p>These parameters are typically loaded from the CEC/SAM inverter library CSV via <code>read_solar_inverter</code>.</p><p><strong>Fields:</strong></p><ul><li><code>name</code>: Inverter name</li><li><code>vac</code>: Nominal AC voltage (V)</li><li><code>pso</code>: Self-consumption / startup power (W)</li><li><code>paco</code>: Rated AC output power (W)</li><li><code>pdco</code>: Rated DC input power (W)</li><li><code>vdco</code>: DC voltage at rated power (V)</li><li><code>c0</code>, <code>c1</code>, <code>c2</code>, <code>c3</code>: Sandia inverter model coefficients</li><li><code>pnt</code>: Night tare / standby power (W)</li><li><code>vdcmax</code>: Maximum DC voltage (V)</li><li><code>idcmax</code>: Maximum DC current (A)</li><li><code>mppt_low</code>: MPPT minimum voltage (V)</li><li><code>mppt_high</code>: MPPT maximum voltage (V)</li><li><code>cec_date</code>: CEC library date string</li><li><code>cec_type</code>: CEC type string</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/inverter.jl#L1-L24">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.SolarModule"><a class="docstring-binding" href="#PVlib.SolarModule"><code>PVlib.SolarModule</code></a> — <span class="docstring-category">Type</span></summary><section><div><pre><code class="language-julia hljs">SolarModule{T}</code></pre><p>Container for SAM/Sandia PV module parameters.</p><p>These parameters are typically loaded from the SAM/Sandia module library CSV via <code>read_solar_module</code>.</p><p><strong>Fields:</strong></p><ul><li><code>name</code>: Module name</li><li><code>vintage</code>: Module vintage/year string</li><li><code>area</code>: Module area (m^2)</li><li><code>material</code>: Cell material description</li><li><code>cells_in_series</code>: Number of cells in series</li><li><code>parallel_strings</code>: Number of parallel strings</li><li><code>isco</code>, <code>voco</code>, <code>impo</code>, <code>vmpo</code>: Reference current/voltage points (A, V)</li><li><code>aisc</code>, <code>aimp</code>: Temperature coefficients for current</li><li><code>c0</code>, <code>c1</code>, <code>c2</code>, <code>c3</code>: SAPM empirical coefficients</li><li><code>bvoco</code>, <code>mbvoc</code>, <code>bvmpo</code>, <code>mbvmp</code>: Temperature/irradiance voltage coefficients</li><li><code>n</code>: Diode factor used in SAPM voltage terms</li><li><code>a0</code>–<code>a4</code>: Spectral-loss polynomial coefficients</li><li><code>b0</code>–<code>b5</code>: Incidence-angle modifier (IAM) polynomial coefficients</li><li><code>dtc</code>: Cell temperature difference parameter (SAPM)</li><li><code>fd</code>: Fraction of diffuse irradiance used by SAPM (unitless)</li><li><code>a</code>, <code>b</code>: SAPM temperature model coefficients (when applicable)</li><li><code>c4</code>, <code>c5</code>, <code>c6</code>, <code>c7</code>: Coefficients for optional <code>i_x</code> and <code>i_xx</code> terms</li><li><code>ixo</code>, <code>ixxo</code>: Reference values for optional <code>i_x</code> and <code>i_xx</code> terms</li><li><code>notes</code>: Freeform notes from the library</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/solar_module.jl#L1-L29">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.SolarPosition"><a class="docstring-binding" href="#PVlib.SolarPosition"><code>PVlib.SolarPosition</code></a> — <span class="docstring-category">Type</span></summary><section><div><pre><code class="language-julia hljs">SolarPosition{T}</code></pre><p>Solar position quantities at a single timestamp.</p><p>Typically computed from location and weather inputs using <code>get_solar_position</code>.</p><p><strong>Fields:</strong></p><ul><li><code>time</code>: Timestamp associated with this solution</li><li><code>apparent_zenith</code>: Apparent zenith angle (degrees)</li><li><code>zenith</code>: Geometric zenith angle (degrees)</li><li><code>apparent_elevation</code>: Apparent elevation angle (degrees)</li><li><code>elevation</code>: Geometric elevation angle (degrees)</li><li><code>azimuth</code>: Azimuth angle (degrees)</li><li><code>equation_of_time</code>: Equation of time (minutes)</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/solar_position.jl#L1-L16">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.TotalIrradiance"><a class="docstring-binding" href="#PVlib.TotalIrradiance"><code>PVlib.TotalIrradiance</code></a> — <span class="docstring-category">Type</span></summary><section><div><pre><code class="language-julia hljs">TotalIrradiance{T}</code></pre><p>Total plane-of-array (POA) irradiance components for a single timestamp.</p><p>Typically computed from weather inputs and solar position using <code>get_total_irradiance</code>.</p><p><strong>Fields:</strong></p><ul><li><code>time</code>: Timestamp</li><li><code>poa_global</code>: Total POA irradiance (W/m^2)</li><li><code>poa_direct</code>: POA direct component (W/m^2)</li><li><code>poa_diffuse</code>: POA diffuse component (W/m^2)</li><li><code>poa_sky_diffuse</code>: POA sky diffuse component (W/m^2)</li><li><code>poa_ground_diffuse</code>: POA ground-reflected diffuse component (W/m^2)</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/irradiance.jl#L1-L16">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.WeatherSample"><a class="docstring-binding" href="#PVlib.WeatherSample"><code>PVlib.WeatherSample</code></a> — <span class="docstring-category">Type</span></summary><section><div><pre><code class="language-julia hljs">WeatherSample{T}</code></pre><p>Meteorological inputs for a single timestamp.</p><p>Typically retrieved from the PVGIS TMY endpoint using <code>get_meteorological_data</code>.</p><p><strong>Fields:</strong></p><ul><li><code>time</code>: Timestamp as <code>ZonedDateTime</code></li><li><code>ghi</code>: Global horizontal irradiance (W/m^2)</li><li><code>dni</code>: Direct normal irradiance (W/m^2)</li><li><code>dhi</code>: Diffuse horizontal irradiance (W/m^2)</li><li><code>temp_air</code>: Ambient air temperature (°C)</li><li><code>relative_humidity</code>: Relative humidity (%)</li><li><code>temp_dew</code>: Dew point temperature (°C)</li><li><code>pressure</code>: Surface pressure (Pa)</li><li><code>wind_speed</code>: Wind speed (m/s)</li><li><code>wind_direction</code>: Wind direction (degrees)</li><li><code>albedo</code>: Surface albedo (-)</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/db3c299125d4716b656de391ba7b6323b87d7821/src/weather.jl#L31-L50">source</a></section></details></article></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../">« Home</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Monday 30 November 2026 22:26">Monday 30 November 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+julia&gt; isapprox(module_temp.module_temperature, 54.322504092500964; atol = 1e-6)
+true</code></pre></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/temperature.jl#L57-L119">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.ACPower"><a class="docstring-binding" href="#PVlib.ACPower"><code>PVlib.ACPower</code></a> — <span class="docstring-category">Type</span></summary><section><div><p>Sandia inverter-model AC power for a single timestamp.</p><p>Typically computed from DC operating point(s) and an inverter model using <code>sandia_ac_power</code>.</p><p><strong>Fields:</strong></p><ul><li><code>time</code>: Timestamp</li><li><code>ac_power</code>: AC power output (W)</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/inverter.jl#L46-L56">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.CellTemperature"><a class="docstring-binding" href="#PVlib.CellTemperature"><code>PVlib.CellTemperature</code></a> — <span class="docstring-category">Type</span></summary><section><div><pre><code class="language-julia hljs">CellTemperature{T}</code></pre><p>Cell temperature for a single timestamp.</p><p>Typically computed from module temperature and POA irradiance using <code>sapm_cell_temperature</code>.</p><p><strong>Fields:</strong></p><ul><li><code>time</code>: Timestamp</li><li><code>cell_temperature</code>: Cell temperature (°C)</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/temperature.jl#L29-L41">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.DCComponents"><a class="docstring-binding" href="#PVlib.DCComponents"><code>PVlib.DCComponents</code></a> — <span class="docstring-category">Type</span></summary><section><div><pre><code class="language-julia hljs">DCComponents{T}</code></pre><p>SAPM DC operating point summary for a single timestamp.</p><p>Typically computed using <code>sapm_dc_components</code>.</p><p><strong>Fields:</strong></p><ul><li><code>time</code>: Timestamp</li><li><code>i_sc</code>: Short-circuit current (A)</li><li><code>i_mp</code>: Current at maximum power (A)</li><li><code>v_oc</code>: Open-circuit voltage (V)</li><li><code>v_mp</code>: Voltage at maximum power (V)</li><li><code>p_mp</code>: Power at maximum power (W)</li><li><code>i_x</code>: Optional current at (V = 0.5 V_{oc}) (A) (may be <code>nothing</code>)</li><li><code>i_xx</code>: Optional current at (V = 0.5(V<em>{oc} + V</em>{mp})) (A) (may be <code>nothing</code>)</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/solar_module.jl#L105-L122">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.EffectiveIrradiance"><a class="docstring-binding" href="#PVlib.EffectiveIrradiance"><code>PVlib.EffectiveIrradiance</code></a> — <span class="docstring-category">Type</span></summary><section><div><pre><code class="language-julia hljs">EffectiveIrradiance{T}</code></pre><p>SAPM effective irradiance for a single timestamp.</p><p>Typically computed from POA irradiance components, module parameters, and solar position using <code>sapm_effective_irradiance</code>.</p><p><strong>Fields:</strong></p><ul><li><code>time</code>: Timestamp</li><li><code>effective_irradiance</code>: Effective irradiance (SAPM scaling), typically in W/m^2</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/solar_module.jl#L77-L89">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.ModuleTemperature"><a class="docstring-binding" href="#PVlib.ModuleTemperature"><code>PVlib.ModuleTemperature</code></a> — <span class="docstring-category">Type</span></summary><section><div><pre><code class="language-julia hljs">ModuleTemperature{T}</code></pre><p>Module back-surface temperature for a single timestamp.</p><p>Typically computed from POA irradiance and weather inputs using <code>sapm_module_temperature</code>.</p><p><strong>Fields:</strong></p><ul><li><code>time</code>: Timestamp</li><li><code>module_temperature</code>: Module temperature (°C)</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/temperature.jl#L1-L13">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.SolarInverter"><a class="docstring-binding" href="#PVlib.SolarInverter"><code>PVlib.SolarInverter</code></a> — <span class="docstring-category">Type</span></summary><section><div><pre><code class="language-julia hljs">SolarInverter{T}</code></pre><p>Container for CEC/SAM inverter parameters.</p><p>These parameters are typically loaded from the CEC/SAM inverter library CSV via <code>read_solar_inverter</code>.</p><p><strong>Fields:</strong></p><ul><li><code>name</code>: Inverter name</li><li><code>vac</code>: Nominal AC voltage (V)</li><li><code>pso</code>: Self-consumption / startup power (W)</li><li><code>paco</code>: Rated AC output power (W)</li><li><code>pdco</code>: Rated DC input power (W)</li><li><code>vdco</code>: DC voltage at rated power (V)</li><li><code>c0</code>, <code>c1</code>, <code>c2</code>, <code>c3</code>: Sandia inverter model coefficients</li><li><code>pnt</code>: Night tare / standby power (W)</li><li><code>vdcmax</code>: Maximum DC voltage (V)</li><li><code>idcmax</code>: Maximum DC current (A)</li><li><code>mppt_low</code>: MPPT minimum voltage (V)</li><li><code>mppt_high</code>: MPPT maximum voltage (V)</li><li><code>cec_date</code>: CEC library date string</li><li><code>cec_type</code>: CEC type string</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/inverter.jl#L1-L25">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.SolarModule"><a class="docstring-binding" href="#PVlib.SolarModule"><code>PVlib.SolarModule</code></a> — <span class="docstring-category">Type</span></summary><section><div><pre><code class="language-julia hljs">SolarModule{T}</code></pre><p>Container for SAM/Sandia PV module parameters.</p><p>These parameters are typically loaded from the SAM/Sandia module library CSV via <code>read_solar_module</code>.</p><p><strong>Fields:</strong></p><ul><li><code>name</code>: Module name</li><li><code>vintage</code>: Module vintage/year string</li><li><code>area</code>: Module area (m^2)</li><li><code>material</code>: Cell material description</li><li><code>cells_in_series</code>: Number of cells in series</li><li><code>parallel_strings</code>: Number of parallel strings</li><li><code>isco</code>, <code>voco</code>, <code>impo</code>, <code>vmpo</code>: Reference current/voltage points (A, V)</li><li><code>aisc</code>, <code>aimp</code>: Temperature coefficients for current</li><li><code>c0</code>, <code>c1</code>, <code>c2</code>, <code>c3</code>: SAPM empirical coefficients</li><li><code>bvoco</code>, <code>mbvoc</code>, <code>bvmpo</code>, <code>mbvmp</code>: Temperature/irradiance voltage coefficients</li><li><code>n</code>: Diode factor used in SAPM voltage terms</li><li><code>a0</code>–<code>a4</code>: Spectral-loss polynomial coefficients</li><li><code>b0</code>–<code>b5</code>: Incidence-angle modifier (IAM) polynomial coefficients</li><li><code>dtc</code>: Cell temperature difference parameter (SAPM)</li><li><code>fd</code>: Fraction of diffuse irradiance used by SAPM (unitless)</li><li><code>a</code>, <code>b</code>: SAPM temperature model coefficients (when applicable)</li><li><code>c4</code>, <code>c5</code>, <code>c6</code>, <code>c7</code>: Coefficients for optional <code>i_x</code> and <code>i_xx</code> terms</li><li><code>ixo</code>, <code>ixxo</code>: Reference values for optional <code>i_x</code> and <code>i_xx</code> terms</li><li><code>notes</code>: Freeform notes from the library</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/solar_module.jl#L1-L30">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.SolarPosition"><a class="docstring-binding" href="#PVlib.SolarPosition"><code>PVlib.SolarPosition</code></a> — <span class="docstring-category">Type</span></summary><section><div><pre><code class="language-julia hljs">SolarPosition{T}</code></pre><p>Solar position quantities at a single timestamp.</p><p>Typically computed from location and weather inputs using <code>get_solar_position</code>.</p><p><strong>Fields:</strong></p><ul><li><code>time</code>: Timestamp associated with this solution</li><li><code>apparent_zenith</code>: Apparent zenith angle (degrees)</li><li><code>zenith</code>: Geometric zenith angle (degrees)</li><li><code>apparent_elevation</code>: Apparent elevation angle (degrees)</li><li><code>elevation</code>: Geometric elevation angle (degrees)</li><li><code>azimuth</code>: Azimuth angle (degrees)</li><li><code>equation_of_time</code>: Equation of time (minutes)</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/solar_position.jl#L1-L17">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.TotalIrradiance"><a class="docstring-binding" href="#PVlib.TotalIrradiance"><code>PVlib.TotalIrradiance</code></a> — <span class="docstring-category">Type</span></summary><section><div><pre><code class="language-julia hljs">TotalIrradiance{T}</code></pre><p>Total plane-of-array (POA) irradiance components for a single timestamp.</p><p>Typically computed from weather inputs and solar position using <code>get_total_irradiance</code>.</p><p><strong>Fields:</strong></p><ul><li><code>time</code>: Timestamp</li><li><code>poa_global</code>: Total POA irradiance (W/m^2)</li><li><code>poa_direct</code>: POA direct component (W/m^2)</li><li><code>poa_diffuse</code>: POA diffuse component (W/m^2)</li><li><code>poa_sky_diffuse</code>: POA sky diffuse component (W/m^2)</li><li><code>poa_ground_diffuse</code>: POA ground-reflected diffuse component (W/m^2)</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/irradiance.jl#L1-L17">source</a></section></details></article><article><details class="docstring" open="true"><summary id="PVlib.WeatherSample"><a class="docstring-binding" href="#PVlib.WeatherSample"><code>PVlib.WeatherSample</code></a> — <span class="docstring-category">Type</span></summary><section><div><pre><code class="language-julia hljs">WeatherSample{T}</code></pre><p>Meteorological inputs for a single timestamp.</p><p>Typically retrieved from the PVGIS TMY endpoint using <code>get_meteorological_data</code>.</p><p><strong>Fields:</strong></p><ul><li><code>time</code>: Timestamp as <code>ZonedDateTime</code></li><li><code>ghi</code>: Global horizontal irradiance (W/m^2)</li><li><code>dni</code>: Direct normal irradiance (W/m^2)</li><li><code>dhi</code>: Diffuse horizontal irradiance (W/m^2)</li><li><code>temp_air</code>: Ambient air temperature (°C)</li><li><code>relative_humidity</code>: Relative humidity (%)</li><li><code>temp_dew</code>: Dew point temperature (°C)</li><li><code>pressure</code>: Surface pressure (Pa)</li><li><code>wind_speed</code>: Wind speed (m/s)</li><li><code>wind_direction</code>: Wind direction (degrees)</li><li><code>albedo</code>: Surface albedo (-)</li></ul></div><a class="docs-sourcelink" target="_blank" href="https://github.com/sandialabs/PVlib.jl/blob/9988edbd6a200ac9e2836b38ee261406e3712bd6/src/weather.jl#L31-L51">source</a></section></details></article></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../">« Home</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 1 December 2026 15:54">Tuesday 1 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
