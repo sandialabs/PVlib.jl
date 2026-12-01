@@ -123,12 +123,6 @@ function sapm_module_temperature(
     a::Real = -3.47,
     b::Real = -0.0594,
 )
-    total_irradiance.time == weather_data.time || throw(
-        ArgumentError(
-            "Time mismatch: total_irradiance=$(total_irradiance.time) weather_data=$(weather_data.time)",
-        ),
-    )
-
     module_temperature =
         total_irradiance.poa_global * exp(a + b * weather_data.wind_speed) +
         weather_data.temp_air
@@ -233,12 +227,6 @@ function sapm_cell_temperature(
     deltaT::Real = 3.0,
     irrad_ref::Real = 1000.0,
 )
-    total_irradiance.time == weather_data.time || throw(
-        ArgumentError(
-            "Time mismatch: total_irradiance=$(total_irradiance.time) weather_data=$(weather_data.time)",
-        ),
-    )
-
     module_temperature =
         sapm_module_temperature(total_irradiance, weather_data; a = a, b = b)
 
