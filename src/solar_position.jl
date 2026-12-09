@@ -122,7 +122,7 @@ function _solarposition_algorithm(
                 ArgumentError(
                     "`delta_t` and `atmos_refract` are only applied when `algorithm = :SPA`. " *
                     "When passing a SolarPosition.jl algorithm object, configure it directly, e.g. " *
-                    "`algorithm = SP.SPA(delta_t = 67.0, atmos_refract = -0.5667)`.",
+                    "`algorithm = SP.SPA(delta_t = 67.0, atmos_refract = 0.5667)`.",
                 ),
             )
         end
